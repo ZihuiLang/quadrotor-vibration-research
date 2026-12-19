@@ -3,8 +3,8 @@ import os
 import glob
 import pypdfium2 as pdfium
 
-BASE = r"c:\Users\home\Desktop\无人机振动问题\参考"
-OUT = r"c:\Users\home\Desktop\无人机振动问题\图"
+BASE = r"c:\Users\home\Desktop\无人机振动问题\文献与参考"
+OUT = r"c:\Users\home\Desktop\无人机振动问题\交付物\图"
 os.makedirs(OUT, exist_ok=True)
 
 def find_pdf(name):

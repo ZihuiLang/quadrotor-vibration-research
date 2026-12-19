@@ -2,7 +2,7 @@
 import sys, re, os, glob
 from pypdf import PdfReader
 
-BASE = r"c:\Users\home\Desktop\无人机振动问题\参考"
+BASE = r"c:\Users\home\Desktop\无人机振动问题\文献与参考"
 
 def find_pdf(name):
     """在 参考/ 及其子文件夹中递归查找 PDF(2026-12-18 分类后文件移入 01-04 子文件夹)"""

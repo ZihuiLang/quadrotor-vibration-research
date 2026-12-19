@@ -4,8 +4,8 @@
     <marker id="a7g" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#00b894"/></marker>
   </defs>
   <rect width="880" height="640" fill="#ffffff"/>
-  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑦ 四桨相位协调(Synchrophasing)</text>
-  <text x="440" y="56" text-anchor="middle" font-size="12" fill="#666666">零结构重量:锁各桨相位差,使 1P/BPF 力在机身中心反相抵消;涡桨客机同思想(DLR 极值搜索算法移植)</text>
+  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑦ 四桨相位协调"减振模式"(默认关闭,仅特定工况启用)</text>
+  <text x="440" y="56" text-anchor="middle" font-size="12" fill="#666666">v3 评审定位:类比飞机攻角限制器——功能存在、仅特定情况下使用;默认关闭,正常飞行不占控制裕度(悬停拍摄/定速测绘等稳态任务显式启用)</text>
 
   <!-- 俯视布局 -->
   <g>

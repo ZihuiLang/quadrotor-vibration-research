@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案③(修订)机臂:外贴约束层阻尼(CLD)——不进内腔、无死重</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#666666">替代被否决的"管内颗粒填充+内嵌 TMD"(死重 + 干涉走线);机臂保持空心走线、自身做刚,阻尼贴在管外</text>
+
+  <!-- 侧视:机臂带贴片 -->
+  <rect x="70" y="150" width="640" height="56" rx="8" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="390" y="185" text-anchor="middle" font-size="12" fill="#666666">碳管壁(内腔走线,不受影响)</text>
+  <!-- CLD 贴片区(中段,振型腹点) -->
+  <rect x="260" y="142" width="280" height="8" fill="#00b894" opacity="0.85" rx="3"/>
+  <rect x="260" y="206" width="280" height="8" fill="#00b894" opacity="0.85" rx="3"/>
+  <rect x="256" y="132" width="8" height="92" fill="#00b894" opacity="0.85" rx="3"/>
+  <rect x="536" y="132" width="8" height="92" fill="#00b894" opacity="0.85" rx="3"/>
+  <text x="400" y="120" text-anchor="middle" font-size="11.5" fill="#00775e">约束层阻尼贴片(0.1 mm 铝箔 + 0.1 mm 黏弹胶),包覆中段 ±(0.2–0.35)L</text>
+  <!-- 电机端/机身端 -->
+  <rect x="640" y="130" width="70" height="96" rx="6" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="675" y="180" text-anchor="middle" font-size="11" fill="#191919">电机端</text>
+  <rect x="30" y="140" width="40" height="76" fill="#bfbfbf" stroke="#444444" stroke-width="2"/>
+  <text x="50" y="180" text-anchor="middle" font-size="10.5" fill="#666666">臂根</text>
+  <!-- 一阶振型 -->
+  <path d="M 70 100 Q 390 265 710 100" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="390" y="285" text-anchor="middle" font-size="11" fill="#257de0">一阶弯曲振型:贴片覆盖腹点区(应变最大处,耗能最高);节点区不贴=省重量</text>
+
+  <!-- 横剖面 -->
+  <circle cx="200" cy="420" r="62" fill="#f7f7f7" stroke="#444444" stroke-width="3"/>
+  <circle cx="200" cy="420" r="48" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+  <text x="200" y="425" text-anchor="middle" font-size="10.5" fill="#666666">走线/LED</text>
+  <circle cx="200" cy="420" r="56" fill="none" stroke="#00b894" stroke-width="7" opacity="0.75"/>
+  <text x="290" y="395" font-size="12" fill="#00775e">剖面:管外整圈包覆 CLD(绿色环)</text>
+  <text x="290" y="415" font-size="11.5" fill="#444444">· 弯曲时外表面应变最大 → 黏弹层受剪耗能(约束箔强迫其剪切)</text>
+  <text x="290" y="435" font-size="11.5" fill="#444444">· 质量:Ø25 管、0.2 mm 总厚贴片 ≈ 2–4 g/臂(对比管内颗粒 5–15 g)</text>
+  <text x="290" y="455" font-size="11.5" fill="#444444">· 工艺:现成阻尼胶带(3M/尼得科类)螺旋包覆或裁片包贴,可揭除返工</text>
+
+  <!-- 右上:配刚度策略 -->
+  <rect x="700" y="90" width="230" height="200" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="716" y="116" font-size="13" font-weight="700" fill="#444444">配套:机臂做刚(用户哲学)</text>
+  <text x="716" y="142" font-size="11.5" fill="#444444">· 同重量下加外径优先于加壁厚</text>
+  <text x="716" y="162" font-size="11.5" fill="#444444">  (I ∝ D³,f₁ ∝ D)</text>
+  <text x="716" y="182" font-size="11.5" fill="#444444">· 大跨距机型:锥度管(根部粗)</text>
+  <text x="716" y="202" font-size="11.5" fill="#444444">· 目标:一阶弯曲 ≥ 1.5×BPF 上限,</text>
+  <text x="716" y="222" font-size="11.5" fill="#444444">  剩余共振峰交给 CLD 压平</text>
+  <text x="716" y="248" font-size="11" fill="#666666">与方案②(电机座隔)串联:</text>
+  <text x="716" y="266" font-size="11" fill="#666666">源头隔 + 路径阻,双层防线</text>
+
+  <text x="480" y="530" text-anchor="middle" font-size="11" fill="#999999">效果锚点:汽车车身/航空管道 CLD 同原理;具体降幅需装管对比测试(贴前/贴后锤击 FRF 半功率带宽)</text>
+</svg>

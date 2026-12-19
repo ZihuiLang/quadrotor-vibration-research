@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案①(修订)CPVA 能力边界:为什么降级,主推荐改成什么</text>
+  <text x="470" y="56" text-anchor="middle" font-size="12" fill="#666666">回应评审:CPVA 是"阶次跟踪窄带"吸振器,不是宽频宽载荷装置;两条硬限制(窄带阶次 / 吸收容量饱和)</text>
+
+  <!-- 左图:频域能力 -->
+  <rect x="50" y="80" width="420" height="290" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="70" y="106" font-size="13" font-weight="700" fill="#444444">任一转速下的频域能力(概念)</text>
+  <line x1="100" y1="320" x2="430" y2="320" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="100" y1="320" x2="100" y2="120" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="265" y="342" text-anchor="middle" font-size="10.5" fill="#666666">频率</text>
+  <text x="88" y="220" font-size="10.5" fill="#666666" transform="rotate(-90 88 220)">响应</text>
+  <!-- 宽带底(气动干扰+电磁) -->
+  <rect x="110" y="290" width="310" height="14" fill="#fde3d1" opacity="0.8"/>
+  <text x="118" y="286" font-size="10.5" fill="#b34a12">宽带底:气动干扰 2–6/rev + 电磁阶次(CPVA 完全不管)</text>
+  <!-- 1P 峰 -->
+  <rect x="130" y="180" width="14" height="130" fill="#f47230" opacity="0.85"/>
+  <text x="150" y="200" font-size="10.5" fill="#f47230">1P 不平衡峰(载荷/磨损增大→更高)</text>
+  <!-- 2P 峰 + CPVA 陷波 -->
+  <rect x="235" y="160" width="14" height="150" fill="#e8894c" opacity="0.85"/>
+  <path d="M 242 310 L 242 160" stroke="#00b894" stroke-width="3" stroke-dasharray="4 3"/>
+  <ellipse cx="242" cy="230" rx="26" ry="46" fill="none" stroke="#00b894" stroke-width="3"/>
+  <text x="272" y="230" font-size="10.5" fill="#00775e">CPVA 陷波:</text>
+  <text x="272" y="246" font-size="10.5" fill="#00775e">只切这一根线</text>
+  <text x="272" y="262" font-size="10.5" fill="#00775e">(调谐阶次 n=2)</text>
+  <text x="120" y="368" font-size="10.5" fill="#666666">它唯一的天赋:转速变→陷波点沿 2/rev 线自动跟踪;但任一瞬时是窄带</text>
+
+  <!-- 右图:容量饱和 -->
+  <rect x="500" y="80" width="420" height="290" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="520" y="106" font-size="13" font-weight="700" fill="#444444">吸收容量随不平衡增大而饱和(概念)</text>
+  <line x1="550" y1="320" x2="880" y2="320" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="550" y1="320" x2="550" y2="120" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="715" y="342" text-anchor="middle" font-size="10.5" fill="#666666">不平衡量 / 载荷工况 →</text>
+  <text x="538" y="220" font-size="10.5" fill="#666666" transform="rotate(-90 538 220)">减振效果</text>
+  <!-- 理想线 -->
+  <line x1="560" y1="300" x2="860" y2="140" stroke="#cccccc" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="800" y="150" font-size="10.5" fill="#999999">理想(随源头增大持续有效)</text>
+  <!-- 实际饱和曲线 -->
+  <path d="M 560 300 C 650 240, 700 190, 740 172 C 780 158, 850 165, 870 175" fill="none" stroke="#f47230" stroke-width="3"/>
+  <line x1="740" y1="120" x2="740" y2="320" stroke="#e7e7e7" stroke-dasharray="4 3"/>
+  <text x="752" y="138" font-size="10.5" fill="#444444">饱和点:摆行程用满</text>
+  <text x="752" y="154" font-size="10.5" fill="#444444">(吸收功率=质量×行程×ω²)</text>
+  <text x="566" y="286" font-size="10.5" fill="#b34a12">轻不平衡:有效</text>
+  <text x="566" y="196" font-size="10.5" fill="#b34a12">重不平衡/大载荷:失效</text>
+  <text x="520" y="368" font-size="10.5" fill="#666666">结论:吸振器治不了"变化的源头",只有源头平衡治得了——这正是评审的判断</text>
+
+  <!-- 底部:修订后的推荐 -->
+  <rect x="50" y="390" width="870" height="150" rx="10" fill="#f2faf7" stroke="#00b894"/>
+  <text x="70" y="418" font-size="14" font-weight="700" fill="#00775e">模块① 修订后的推荐:源头动平衡 + 自动磨损监测(CPVA 降级为可选研究件)</text>
+  <text x="70" y="446" font-size="12.5" fill="#444444">主推荐 1:出厂/维护级整桨动平衡(G6.3)——对不平衡"降 e",与载荷无关,力幅 ∝ e·Ω² 直接下降</text>
+  <text x="70" y="470" font-size="12.5" fill="#444444">主推荐 2:飞控自动不平衡监测与提示(1P 峰跟踪,类洗衣机偏心检测)——桨磨损/脏污后提示用户换桨,不指望用户测量</text>
+  <text x="70" y="494" font-size="12.5" fill="#444444">CPVA 新定位:仅在"长期定速巡航"工况的窄带调谐件(如测绘航线固定转速);多阶摆阵列(n=2/3/4)属论文级探索</text>
+  <text x="70" y="522" font-size="11" fill="#666666">配套证据:磨损使不平衡随时间增大(13 寸桨不平衡 +12% 振动速度);监测-换件是消费级唯一可行的闭环</text>
+</svg>

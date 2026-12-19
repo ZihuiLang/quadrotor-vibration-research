@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <pattern id="rub" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#e8f6f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#00b894" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="lam" patternUnits="userSpaceOnUse" width="22" height="9">
+      <rect width="22" height="9" fill="#e8f6f1"/><rect width="11" height="9" fill="#bfbfbf"/>
+    </pattern>
+    <marker id="aR4" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#f47230"/></marker>
+  </defs>
+  <rect width="960" height="640" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案④(修订)免维护硫化衬套铰链:永不产生间隙 + 接口隔离</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#666666">替代被否决的"锥销消隙+定期测隙"(消费级用户不可能维护);橡胶与金属化学粘接,无滑动面=无磨损=无 free-play,与整机同寿命</text>
+
+  <!-- 左:原方案为什么被否 -->
+  <rect x="40" y="85" width="280" height="250" rx="10" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="58" y="112" font-size="13.5" font-weight="700" fill="#444444">两条否决理由(已接受)</text>
+  <text x="58" y="140" font-size="12" fill="#444444">1. 消费级用户不会检查晃动量、</text>
+  <text x="58" y="160" font-size="12" fill="#444444">   不会调预紧 → 公差表路线死亡</text>
+  <text x="58" y="190" font-size="12" fill="#444444">2. 把铰链/臂根做刚 = 加剧传导,</text>
+  <text x="58" y="210" font-size="12" fill="#444444">   与"在机臂上做隔离"的方向相反</text>
+  <text x="58" y="245" font-size="12.5" font-weight="700" fill="#00775e">→ 新原则:</text>
+  <text x="58" y="268" font-size="12.5" fill="#00775e">机臂自身做刚(方案③)</text>
+  <text x="58" y="290" font-size="12.5" fill="#00775e">臂-身接口做柔+阻尼(本方案)</text>
+  <text x="58" y="312" font-size="12.5" fill="#00775e">隔离位置放在传导路径上,而非</text>
+  <text x="58" y="316" font-size="0.1" fill="#00775e"> </text>
+
+  <!-- 中:硫化衬套铰链剖面 -->
+  <text x="560" y="90" font-size="14" font-weight="700" fill="#444444">折叠铰链剖面(展开锁紧状态)</text>
+  <!-- 臂外段(左) -->
+  <rect x="330" y="140" width="180" height="120" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+  <text x="420" y="130" text-anchor="middle" font-size="11" fill="#666666">臂外段端(叉耳)</text>
+  <!-- 臂内段(右) -->
+  <rect x="510" y="165" width="220" height="70" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="620" y="155" text-anchor="middle" font-size="11" fill="#666666">臂内段端(舌片)</text>
+  <!-- 衬套(在舌片孔内) -->
+  <rect x="540" y="180" width="70" height="40" fill="url(#lam)" stroke="#00b894" stroke-width="2.5"/>
+  <text x="575" y="245" text-anchor="middle" font-size="10.5" fill="#00775e">叠层橡胶衬套</text>
+  <text x="575" y="259" text-anchor="middle" font-size="10" fill="#00775e">(橡胶-金属硫化粘接)</text>
+  <!-- 中心锁紧螺栓 -->
+  <rect x="560" y="172" width="30" height="56" fill="#cccccc" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="575" cy="172" r="7" fill="#444444"/><circle cx="575" cy="228" r="7" fill="#444444"/>
+  <text x="700" y="185" font-size="11" fill="#444444">中心锁紧螺栓</text>
+  <text x="700" y="201" font-size="11" fill="#444444">(轴向压紧叉耳-衬套)</text>
+  <!-- 隔离示意箭头 -->
+  <line x1="420" y1="290" x2="560" y2="290" stroke="#f47230" stroke-width="3" marker-end="url(#aR4)"/>
+  <text x="425" y="312" font-size="11.5" fill="#f47230">振动传导在此接口经橡胶层(受剪+挤压)衰减——隔离点,而不是刚化点</text>
+
+  <!-- 衬套放大 -->
+  <circle cx="380" cy="470" r="78" fill="#d9d9d9" stroke="#444444" stroke-width="3"/>
+  <circle cx="380" cy="470" r="62" fill="url(#lam)" stroke="#00b894" stroke-width="2"/>
+  <circle cx="380" cy="470" r="40" fill="url(#lam)" stroke="#00b894" stroke-width="2"/>
+  <circle cx="380" cy="470" r="24" fill="#cccccc" stroke="#444444" stroke-width="2.5"/>
+  <text x="380" y="474" text-anchor="middle" font-size="10" fill="#191919">螺栓</text>
+  <text x="475" y="430" font-size="12" fill="#444444">· 内外套均为金属,中间橡胶硫化粘接</text>
+  <text x="475" y="452" font-size="12" fill="#444444">· 无任何滑动配合面 → 物理上不可能</text>
+  <text x="475" y="472" font-size="12" fill="#444444">  产生磨损间隙(直升机弹性轴承同原理,</text>
+  <text x="475" y="492" font-size="12" fill="#444444">  Bo105/EC135 旋翼上用了 50 年免维护)</text>
+  <text x="475" y="516" font-size="12" fill="#444444">· 径向刚度:叠层设计可在"定心刚度"与</text>
+  <text x="475" y="536" font-size="12" fill="#444444">  "隔振柔度"间配平(设计变量=层数/角度)</text>
+  <text x="330" y="580" font-size="11" fill="#666666">消费级适配:出厂硫化、终身免调;折臂功能不受影响(绕衬套中心转动即可折叠)</text>
+
+  <!-- 右上:特性 -->
+  <rect x="760" y="120" width="180" height="215" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="776" y="146" font-size="12.5" font-weight="700" fill="#444444">与旧方案对比</text>
+  <text x="776" y="172" font-size="11" fill="#c0392b">旧(锥销+公差表):</text>
+  <text x="776" y="190" font-size="10.5" fill="#c0392b">需维护·接口刚化</text>
+  <text x="776" y="216" font-size="11" fill="#00775e">新(硫化衬套):</text>
+  <text x="776" y="234" font-size="10.5" fill="#00775e">零维护·接口隔离</text>
+  <text x="776" y="258" font-size="10.5" fill="#444444">间隙:永不出现</text>
+  <text x="776" y="278" font-size="10.5" fill="#444444">阻尼:橡胶内耗</text>
+  <text x="776" y="298" font-size="10.5" fill="#444444">刚度:可配平</text>
+  <text x="776" y="322" font-size="10" fill="#666666">失效模式:橡胶老化</text>
+  <text x="776" y="336" font-size="10" fill="#666666">(10 年级,超飞机寿命)</text>
+
+  <text x="480" y="620" text-anchor="middle" font-size="11" fill="#999999">与方案②(电机座隔)、③(外贴阻尼)构成三级防线:源头隔(电机座)→ 臂上阻(贴片)→ 接口隔(硫化铰链);臂本身保持高刚度空心管</text>
+</svg>

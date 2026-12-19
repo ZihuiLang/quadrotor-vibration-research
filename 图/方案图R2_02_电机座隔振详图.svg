@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="860" viewBox="0 0 1060 860" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <pattern id="pR2" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#e8f6f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#00b894" stroke-width="2"/>
+    </pattern>
+    <marker id="mR2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#f47230"/></marker>
+    <marker id="mR2b" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#257de0"/></marker>
+  </defs>
+  <rect width="1060" height="860" fill="#ffffff"/>
+  <text x="530" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案②(细化)电机座隔振:四点弹性支承 + 刚性止口 + 限位保护</text>
+  <text x="530" y="56" text-anchor="middle" font-size="12" fill="#666666">自由度分配:Z(推力)刚·X/Y(面内)隔·Rx/Ry(倾转)刚·Rz(扭矩)中阻;以下为 7510 级电机的设计示例(数值按实际装机调整)</text>
+
+  <!-- ============ 左上:轴测示意 ============ -->
+  <text x="260" y="90" font-size="14" font-weight="700" fill="#444444">轴测布置(爆炸未全剖)</text>
+  <g>
+    <!-- 机臂碳管(水平,向左延伸) -->
+    <rect x="40" y="330" width="330" height="34" rx="6" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+    <ellipse cx="370" cy="347" rx="12" ry="17" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+    <text x="60" y="384" font-size="11" fill="#666666">机臂碳管(外径 Ø25 示意)——内走线不受影响</text>
+
+    <!-- 抱箍( saddle clamp) -->
+    <path d="M 190 322 q 45 -26 90 0 l 0 14 q -45 -22 -90 0 z" fill="#c2c2c2" stroke="#444444" stroke-width="2"/>
+    <rect x="186" y="316" width="98" height="12" rx="4" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+    <circle cx="196" cy="322" r="4" fill="#444444"/><circle cx="274" cy="322" r="4" fill="#444444"/>
+    <text x="330" y="306" font-size="11" fill="#666666">抱箍式连接座</text>
+    <text x="330" y="320" font-size="10.5" fill="#666666">(双螺栓+防转平面)</text>
+
+    <!-- 底板(电机座板) -->
+    <polygon points="150,310 320,310 350,286 120,286" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+    <text x="120" y="280" font-size="11" fill="#666666">座板(铝,厚 3)</text>
+
+    <!-- 四个垫(轴测:两个前两个后,画前后各2) -->
+    <g>
+      <rect x="150" y="256" width="26" height="30" fill="url(#pR2)" stroke="#00b894" stroke-width="2"/>
+      <ellipse cx="163" cy="256" rx="13" ry="5" fill="#e8f6f1" stroke="#00b894" stroke-width="1.5"/>
+      <rect x="270" y="256" width="26" height="30" fill="url(#pR2)" stroke="#00b894" stroke-width="2"/>
+      <ellipse cx="283" cy="256" rx="13" ry="5" fill="#e8f6f1" stroke="#00b894" stroke-width="1.5"/>
+      <rect x="215" y="238" width="26" height="30" fill="url(#pR2)" stroke="#00b894" stroke-width="2"/>
+      <ellipse cx="228" cy="238" rx="13" ry="5" fill="#e8f6f1" stroke="#00b894" stroke-width="1.5"/>
+    </g>
+    <text x="60" y="238" font-size="11.5" fill="#00775e">Ø14×8 硅胶垫 ×4</text>
+    <text x="60" y="254" font-size="10.5" fill="#00775e">(石墨填充导热型)</text>
+
+    <!-- 电机法兰 -->
+    <polygon points="150,226 320,226 350,202 120,202" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+    <!-- 电机钟形壳 -->
+    <rect x="185" y="150" width="100" height="52" fill="#e8e8e8" stroke="#444444" stroke-width="2"/>
+    <ellipse cx="235" cy="150" rx="50" ry="12" fill="#f5f5f5" stroke="#444444" stroke-width="2"/>
+    <text x="235" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#191919">电机 7510</text>
+    <!-- 桨(示意) -->
+    <rect x="105" y="132" width="260" height="10" rx="4" fill="#cccccc" stroke="#444444"/>
+    <text x="375" y="140" font-size="11" fill="#666666">桨</text>
+
+    <!-- 中央止口 -->
+    <rect x="222" y="202" width="26" height="84" fill="#bfbfbf" stroke="#444444" stroke-width="2"/>
+    <text x="255" y="212" font-size="10.5" fill="#444444">中央刚性止口</text>
+    <text x="255" y="226" font-size="10" fill="#666666">(H7/g6 定心,</text>
+    <text x="255" y="240" font-size="10" fill="#666666"> 周向 0.5 mm 软限位)</text>
+
+    <!-- 限位螺钉 -->
+    <circle cx="163" cy="296" r="5" fill="#444444"/><circle cx="283" cy="296" r="5" fill="#444444"/>
+    <text x="60" y="300" font-size="10.5" fill="#444444">限位螺钉(坠机/硬着陆时兜底)</text>
+  </g>
+
+  <!-- ============ 右上:DOF 表 ============ -->
+  <rect x="560" y="76" width="470" height="300" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="580" y="102" font-size="14" font-weight="700" fill="#444444">六个自由度的约束分配(核心)</text>
+  <g font-size="11.5">
+    <text x="580" y="128" fill="#191919" font-weight="700">自由度</text><text x="680" y="128" fill="#191919" font-weight="700">刚度</text><text x="750" y="128" fill="#191919" font-weight="700">目标 fn</text><text x="850" y="128" fill="#191919" font-weight="700">原因</text>
+    <line x1="580" y1="136" x2="1010" y2="136" stroke="#e7e7e7"/>
+    <text x="580" y="156" fill="#257de0" font-weight="700">Z 平动(推力轴)</text><text x="680" y="156" fill="#257de0">刚</text><text x="750" y="156" fill="#257de0">≥400 Hz</text><text x="850" y="156" fill="#444444">姿态响应直达;</text>
+    <text x="850" y="172" fill="#444444">whirl 安全</text>
+    <text x="580" y="196" fill="#f47230" font-weight="700">X/Y 平动(面内)</text><text x="680" y="196" fill="#f47230">柔+阻尼</text><text x="750" y="196" fill="#f47230">80–150 Hz</text><text x="850" y="196" fill="#444444">1P 径向力/电</text>
+    <text x="850" y="212" fill="#444444">磁径向力在此隔</text>
+    <text x="580" y="236" fill="#257de0" font-weight="700">Rx/Ry 倾转</text><text x="680" y="236" fill="#257de0">刚</text><text x="750" y="236" fill="#257de0">≥1P 上限</text><text x="850" y="236" fill="#444444">保持桨轴对准,</text>
+    <text x="850" y="252" fill="#444444">防推力矢量耦合</text>
+    <text x="580" y="276" fill="#e8894c" font-weight="700">Rz 转动(扭矩)</text><text x="680" y="276" fill="#e8894c">中+阻尼</text><text x="750" y="276" fill="#e8894c">≥60 Hz</text><text x="850" y="276" fill="#444444">偏航带宽低,</text>
+    <text x="850" y="292" fill="#444444">容许滤波+阻尼</text>
+  </g>
+  <text x="580" y="322" font-size="11.5" fill="#666666">实现:圆柱硅胶垫"压刚剪柔"特性(压缩/剪切刚度比 3–8 倍)——</text>
+  <text x="580" y="340" font-size="11.5" fill="#666666">垂直加载=Z 刚;水平剪切=X/Y 柔;4 垫分布半径提供倾转刚度 k·r²</text>
+  <text x="580" y="360" font-size="11.5" fill="#666666">中央止口承担:精确定心 + 周向软限位 + 坠机载荷路径</text>
+
+  <!-- ============ 左下:垫的受力剖面 ============ -->
+  <text x="260" y="420" font-size="14" font-weight="700" fill="#444444">垫单元受力(剖面)</text>
+  <rect x="120" y="440" width="90" height="14" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <rect x="120" y="454" width="90" height="26" fill="url(#pR2)" stroke="#00b894" stroke-width="2"/>
+  <rect x="120" y="480" width="90" height="14" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+  <text x="222" y="452" font-size="11" fill="#666666">电机法兰</text>
+  <text x="222" y="470" font-size="11" fill="#00775e">硅胶垫(Ø14×8)</text>
+  <text x="222" y="488" font-size="11" fill="#666666">座板</text>
+  <!-- Z 刚 -->
+  <line x1="165" y1="412" x2="165" y2="436" stroke="#257de0" stroke-width="3" marker-end="url(#mR2b)"/>
+  <text x="178" y="416" font-size="11" fill="#257de0">Z 压缩:k≈75 N/mm(单垫)</text>
+  <!-- XY 柔 -->
+  <line x1="100" y1="467" x2="70" y2="467" stroke="#f47230" stroke-width="3" marker-end="url(#mR2)"/>
+  <line x1="230" y1="467" x2="260" y2="467" stroke="#f47230" stroke-width="3" marker-end="url(#mR2)"/>
+  <text x="60" y="450" font-size="11" fill="#f47230">X/Y 剪切:k≈15 N/mm</text>
+  <!-- 载荷线 -->
+  <text x="120" y="530" font-size="11.5" fill="#444444">设计示例(电机+桨 200 g,4 垫):fn,Z ≈ 435 Hz / fn,XY ≈ 87 Hz / fn,倾转 ≈ 100–150 Hz(垫距 Ø56)</text>
+  <text x="120" y="550" font-size="11.5" fill="#444444">→ X/Y 隔振区起于 87×√2≈123 Hz:1P(80–130)上段起隔、BPF(200–400)深隔 −(87/f)² 衰减</text>
+  <text x="120" y="570" font-size="11.5" fill="#666666">若 1P 下段(80–100 Hz)也要隔:垫加高到 12 mm 或换软一档(k≈10 N/mm)→ fn,XY≈65 Hz,复核倾转模式不落姿态带宽</text>
+
+  <!-- ============ 右下:装配与检查 ============ -->
+  <rect x="560" y="404" width="470" height="180" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="580" y="430" font-size="13.5" font-weight="700" fill="#444444">装配与验收要点</text>
+  <text x="580" y="456" font-size="12" fill="#444444">1. 座板-碳管:抱箍双螺栓(对角预紧到窗口值)+ 防转平面/销,扭矩经座板不直接经垫</text>
+  <text x="580" y="478" font-size="12" fill="#444444">2. 垫预压缩 10–15%(橡胶压缩永久变形补偿 + 防脱开);限位螺钉与法兰间隙 0.5 mm</text>
+  <text x="580" y="500" font-size="12" fill="#444444">3. 散热:导热硅胶垫(1–4 W/mK)或垫旁并联石墨箔桥(仅贴法兰不动部分)</text>
+  <text x="580" y="522" font-size="12" fill="#444444">4. 验收:① 锤击测 4 个刚体模态(对照上表 fn)② 悬停谱对比 1P/BPF 段降幅</text>
+  <text x="580" y="544" font-size="12" fill="#444444">   ③ 姿态阶跃响应无低频摇尾(rocking 未落带宽内)④ 温升 ΔT 检查</text>
+  <text x="580" y="568" font-size="11" fill="#666666">类比:汽车动力总成 4 点弹性悬置(图/Brach_p06.png 双频段表);M400 云台 8 球的同构放大版</text>
+
+  <!-- 底部警告 -->
+  <rect x="560" y="600" width="470" height="90" rx="8" fill="#fff8f3" stroke="#e8894c"/>
+  <text x="580" y="626" font-size="12.5" font-weight="700" fill="#b34a12">迭代规则(不是一次定死)</text>
+  <text x="580" y="650" font-size="11.5" fill="#444444">垫刚度是旋钮:先按本例装 → 测整机谱与刚体模态 → 若 1P 段隔不够,降 k 或加高垫;</text>
+  <text x="580" y="670" font-size="11.5" fill="#444444">若姿态出现 30–60 Hz 摇尾,加垫距/换硬一档。每个旋钮只动一个,复测再动下一个。</text>
+
+  <text x="530" y="730" text-anchor="middle" font-size="11" fill="#999999">数值为 7510 级(25 寸桨)设计示例;F450 级(10 寸桨,电机+桨约 60–80 g)垫取 Ø8×6、k 减半</text>
+</svg>

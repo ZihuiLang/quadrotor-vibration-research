@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <pattern id="core" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#e8f6f1"/><line x1="0" y1="0" x2="0" y2="10" stroke="#00b894" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="pad" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-45)">
+      <rect width="8" height="8" fill="#fdf1e8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f47230" stroke-width="2"/>
+    </pattern>
+    <marker id="a6" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#666666"/></marker>
+  </defs>
+  <rect width="940" height="600" fill="#ffffff"/>
+  <text x="470" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑥ 中心板约束层阻尼 + 电池"调谐安装" + 低振区布局</text>
+  <text x="470" y="56" text-anchor="middle" font-size="12" fill="#666666">中心板=四臂振动汇流点;电池=全机最大可控质量 → 三件事:夹层提阻尼、电池当吸振器、敏感件放低振区</text>
+
+  <!-- 左:中心板剖面(三明治) -->
+  <text x="230" y="95" font-size="14" font-weight="700" fill="#444444">中心板剖面:约束层阻尼(CLD)</text>
+  <rect x="80" y="130" width="300" height="18" fill="#cccccc" stroke="#444444" stroke-width="1.5"/>
+  <text x="392" y="144" font-size="11" fill="#666666">上碳板皮(约束层)</text>
+  <rect x="80" y="148" width="300" height="16" fill="url(#core)" stroke="#00b894" stroke-width="1.5"/>
+  <text x="392" y="161" font-size="11" fill="#00775e">黏弹性芯(剪切耗能)</text>
+  <rect x="80" y="164" width="300" height="18" fill="#cccccc" stroke="#444444" stroke-width="1.5"/>
+  <text x="392" y="179" font-size="11" fill="#666666">下碳板皮(约束层)</text>
+  <!-- 剪切变形示意 -->
+  <path d="M 150 130 L 170 182" stroke="#f47230" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M 230 130 L 218 182" stroke="#f47230" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="150" y="205" font-size="10.5" fill="#f47230">弯曲时芯层受剪 → 波峰波谷错动 → 机械能转热</text>
+  <text x="80" y="235" font-size="11.5" fill="#444444">· 贴阻尼约束层片(现成碳板改造)或直接做三明治板</text>
+  <text x="80" y="257" font-size="11.5" fill="#444444">· 类比:机床聚合物混凝土床身阻尼为铸铁 4–10× 的轻量版;</text>
+  <text x="80" y="277" font-size="11.5" fill="#444444">  汽车车身阻尼沥青片同原理</text>
+  <text x="80" y="299" font-size="11.5" fill="#444444">· 电池仓/走线开孔处:局部补强 + 孔边加阻尼圈</text>
+
+  <!-- 右:电池调谐安装 + 低振区俯视 -->
+  <text x="680" y="95" font-size="14" font-weight="700" fill="#444444">俯视:低振区布局 + 电池调谐</text>
+  <rect x="500" y="115" width="380" height="250" rx="10" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <!-- 中心板轮廓 -->
+  <rect x="540" y="150" width="300" height="180" rx="12" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+  <!-- 四臂位置 -->
+  <line x1="565" y1="165" x2="520" y2="128" stroke="#444444" stroke-width="6"/>
+  <line x1="815" y1="165" x2="860" y2="128" stroke="#444444" stroke-width="6"/>
+  <line x1="565" y1="315" x2="520" y2="352" stroke="#444444" stroke-width="6"/>
+  <line x1="815" y1="315" x2="860" y2="352" stroke="#444444" stroke-width="6"/>
+  <text x="508" y="120" font-size="10.5" fill="#666666">前左臂</text><text x="832" y="120" font-size="10.5" fill="#666666">前右臂</text>
+  <!-- 振动幅值分布(同心) -->
+  <circle cx="690" cy="240" r="88" fill="#fdf1e8" opacity="0.55"/>
+  <circle cx="690" cy="240" r="58" fill="#fde3d1" opacity="0.6"/>
+  <circle cx="690" cy="240" r="30" fill="#f9c9ae" opacity="0.7"/>
+  <text x="690" y="244" text-anchor="middle" font-size="10.5" fill="#b34a12">高振区(节线间)</text>
+  <!-- 低振区 -->
+  <rect x="600" y="168" width="70" height="30" rx="6" fill="#e8f6f1" stroke="#00b894" stroke-width="2"/>
+  <text x="635" y="187" text-anchor="middle" font-size="10" fill="#00775e">FMU/IMU</text>
+  <rect x="716" y="286" width="70" height="30" rx="6" fill="#e8f6f1" stroke="#00b894" stroke-width="2"/>
+  <text x="751" y="305" text-anchor="middle" font-size="10" fill="#00775e">相机/载荷</text>
+  <text x="690" y="352" text-anchor="middle" font-size="10.5" fill="#666666">低振区按实测/仿真 FRF 分布选(Verbeke 2016 中心板法);不同模态节线位置不同 → 折中选点</text>
+  <!-- 电池 -->
+  <rect x="640" y="210" width="100" height="60" rx="8" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="690" y="240" text-anchor="middle" font-size="12" fill="#191919">电池</text>
+  <text x="690" y="256" text-anchor="middle" font-size="9.5" fill="#666666">(满/亏电两状态)</text>
+  <rect x="628" y="270" width="124" height="10" fill="url(#pad)" stroke="#f47230" stroke-width="1.5"/>
+  <text x="762" y="280" font-size="10" fill="#f47230">硅胶垫+绑带</text>
+  <!-- TMD 箭头 -->
+  <path d="M 690 205 q 0 -14 14 -14" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#a6)"/>
+  <text x="712" y="196" font-size="10.5" fill="#f47230">作为吸振质量动作</text>
+
+  <!-- 底部:要点 -->
+  <rect x="60" y="395" width="820" height="175" rx="10" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="80" y="422" font-size="13.5" font-weight="700" fill="#444444">实施要点与类比</text>
+  <text x="80" y="448" font-size="12.5" fill="#444444">· 电池连接刚度是设计变量:中等刚度硅胶带+垫 → 对机臂一阶弯曲频段起分布式吸振(类飞机燃油晃动利用 + 副车架二级隔振)</text>
+  <text x="80" y="472" font-size="12.5" fill="#444444">· 必须按"满电/亏电/有无载荷"逐状态复核整机模态(适航"临界燃油装载"条款思想;25.629(d)(1))</text>
+  <text x="80" y="496" font-size="12.5" fill="#444444">· 约束:电池不能软到影响撞机安全与重心;IMU 与电池解耦(防晃动污染测量)</text>
+  <text x="80" y="520" font-size="12.5" fill="#444444">· 脚架同理:与主体隔振垫,着陆冲击不进主结构;GPS 杆顶端小配重调频避开 1P</text>
+  <text x="80" y="548" font-size="11.5" fill="#666666">低振区布局 = 零成本立即做;CLD 与电池调谐 = 改造级;M400 实证:全机唯一减振设计就是云台 8 减振球(末端隔离思想可推广)</text>
+</svg>

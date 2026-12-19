@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <pattern id="visco" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#e8f6f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#00b894" stroke-width="2"/>
+    </pattern>
+    <marker id="arr2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#f47230"/></marker>
+    <marker id="arr2b" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#257de0"/></marker>
+  </defs>
+  <rect width="900" height="640" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案② 电机座隔振垫(6DOF 解耦 + 散热兼容黏弹性)</text>
+  <text x="450" y="56" text-anchor="middle" font-size="12" fill="#666666">全链唯一隔振空白点;轴向保刚性(whirl 约束),切向/滚转解耦;fn 设计 100–200 Hz</text>
+
+  <!-- 左:剖示意 -->
+  <text x="215" y="92" font-size="14" font-weight="700" fill="#444444">电机-机臂接口剖面</text>
+  <!-- 机臂碳管 -->
+  <rect x="60" y="420" width="320" height="26" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="220" y="466" text-anchor="middle" font-size="11.5" fill="#666666">机臂碳管(悬臂,固定端在右侧机身)</text>
+  <!-- 电机座法兰 -->
+  <rect x="130" y="378" width="180" height="42" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="220" y="404" text-anchor="middle" font-size="11.5" fill="#191919">电机座法兰</text>
+  <!-- 隔振垫(两侧) -->
+  <rect x="110" y="386" width="18" height="26" fill="url(#visco)" stroke="#00b894" stroke-width="2"/>
+  <rect x="312" y="386" width="18" height="26" fill="url(#visco)" stroke="#00b894" stroke-width="2"/>
+  <text x="345" y="384" font-size="11.5" fill="#00775e">黏弹性垫×2</text>
+  <text x="345" y="400" font-size="10.5" fill="#00775e">(导热硅橡胶/</text>
+  <text x="345" y="414" font-size="10.5" fill="#00775e"> 石墨填充)</text>
+  <!-- 螺栓 -->
+  <g stroke="#444444" stroke-width="2.5"><line x1="119" y1="352" x2="119" y2="446"/><line x1="321" y1="352" x2="321" y2="446"/></g>
+  <circle cx="119" cy="349" r="5" fill="#444444"/><circle cx="321" cy="349" r="5" fill="#444444"/>
+  <text x="80" y="345" font-size="11" fill="#666666">螺栓(预紧窗口化)</text>
+  <!-- 电机 -->
+  <rect x="150" y="270" width="140" height="108" rx="6" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+  <text x="220" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#191919">电机(外转子)</text>
+  <text x="220" y="335" text-anchor="middle" font-size="10.5" fill="#666666">定子-机壳</text>
+  <!-- 桨 -->
+  <rect x="90" y="240" width="260" height="14" rx="3" fill="#cccccc" stroke="#444444"/>
+  <text x="370" y="250" font-size="11" fill="#666666">桨(2 叶)</text>
+  <!-- 轴向刚度箭头(刚性保持) -->
+  <line x1="220" y1="180" x2="220" y2="235" stroke="#257de0" stroke-width="3" marker-end="url(#arr2b)"/>
+  <text x="232" y="200" font-size="11.5" fill="#257de0">推力轴向:保持刚性</text>
+  <text x="232" y="216" font-size="10.5" fill="#257de0">(whirl/姿态响应约束,不隔)</text>
+  <!-- 切向解耦箭头 -->
+  <line x1="140" y1="300" x2="90" y2="300" stroke="#f47230" stroke-width="3" marker-end="url(#arr2)"/>
+  <line x1="300" y1="300" x2="350" y2="300" stroke="#f47230" stroke-width="3" marker-end="url(#arr2)"/>
+  <text x="60" y="285" font-size="11.5" fill="#f47230">切向/滚转:解耦隔振</text>
+  <!-- 1P 力小箭头 -->
+  <g stroke="#f47230" stroke-width="1.5"><line x1="205" y1="352" x2="205" y2="340" marker-end="url(#arr2)"/><line x1="235" y1="352" x2="235" y2="340" marker-end="url(#arr2)"/></g>
+  <text x="250" y="352" font-size="10" fill="#f47230">1P/电磁激励</text>
+
+  <!-- 右上:双频段设计逻辑小图 -->
+  <text x="650" y="92" font-size="14" font-weight="700" fill="#444444">双频段设计目标</text>
+  <rect x="480" y="105" width="390" height="240" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <line x1="530" y1="310" x2="840" y2="310" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="530" y1="310" x2="530" y2="130" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="685" y="332" text-anchor="middle" font-size="10.5" fill="#666666">频率(Hz,示意)</text>
+  <text x="516" y="128" font-size="10.5" fill="#666666" transform="rotate(-90 516 128)"></text>
+  <!-- 频段分隔 -->
+  <line x1="610" y1="130" x2="610" y2="310" stroke="#e7e7e7" stroke-dasharray="4 3"/>
+  <line x1="720" y1="130" x2="720" y2="310" stroke="#e7e7e7" stroke-dasharray="4 3"/>
+  <text x="570" y="348" text-anchor="middle" font-size="10" fill="#666666">&lt;30 Hz</text>
+  <text x="665" y="348" text-anchor="middle" font-size="10" fill="#666666">30–100</text>
+  <text x="780" y="348" text-anchor="middle" font-size="10" fill="#666666">&gt;100 Hz</text>
+  <text x="556" y="150" font-size="10.5" fill="#444444">要"稳":大阻尼</text>
+  <text x="556" y="166" font-size="10.5" fill="#444444">压瞬态/机动</text>
+  <text x="735" y="150" font-size="10.5" fill="#444444">要"隔":低刚度</text>
+  <text x="735" y="166" font-size="10.5" fill="#444444">衰减 1P/BPF/电磁</text>
+  <rect x="620" y="180" width="90" height="60" rx="6" fill="none" stroke="#00b894" stroke-dasharray="5 3"/>
+  <text x="665" y="215" text-anchor="middle" font-size="10.5" fill="#00775e">垫 fn 100–200 Hz</text>
+  <text x="665" y="230" text-anchor="middle" font-size="9.5" fill="#00775e">(共振峰避开工作点)</text>
+  <text x="735" y="255" font-size="10" fill="#666666">→ 高频段传递率 ∝ (fn/f)² 下降</text>
+
+  <!-- 右下:6DOF 解耦 -->
+  <rect x="480" y="365" width="390" height="180" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="498" y="392" font-size="13" font-weight="700" fill="#444444">实施顺序(先软件后硬件)</text>
+  <text x="498" y="418" font-size="12" fill="#444444">① 能量法 6DOF 解耦(零重量):电机-桨总成视为刚体,</text>
+  <text x="498" y="438" font-size="12" fill="#444444">  选 4 个支承位置/垫刚度主轴方向,使各模态动能解耦</text>
+  <text x="498" y="458" font-size="12" fill="#444444">② 垫片:fn=100–200 Hz(1P 已入隔振区,BPF 深隔振)</text>
+  <text x="498" y="478" font-size="12" fill="#444444">③ 散热兼容:导热硅橡胶/石墨垫,或垫+金属导热桥并联</text>
+  <text x="498" y="498" font-size="12" fill="#444444">④ 第二期:微液阻悬置(硅油+微流道,10 g 级)</text>
+  <text x="498" y="525" font-size="11" fill="#666666">类比实物:直升机同位置 LIVE 隔振 90–99%;汽车液阻悬置(图/Brach_p06.png 双频段表)</text>
+
+  <text x="450" y="590" text-anchor="middle" font-size="11" fill="#999999">绿色斜纹=黏弹性垫;蓝色箭头=保持刚性的自由度;橙色箭头=解耦隔振的自由度</text>
+</svg>

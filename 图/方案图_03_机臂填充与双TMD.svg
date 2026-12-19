@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#f47230"/></marker>
+  </defs>
+  <rect width="940" height="600" fill="#ffffff"/>
+  <text x="470" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案③ 机臂碳管:中段颗粒填充 + 电机端失谐双 TMD</text>
+  <text x="470" y="56" text-anchor="middle" font-size="12" fill="#666666">镗杆同构(工业背书:内藏阻尼器后悬伸能力 3–5×D → 10×D);变转速扫频 → 单 TMD 调不住,双 TMD 失谐 ±10% 覆盖扫掠带</text>
+
+  <!-- 机臂纵向剖面 -->
+  <rect x="60" y="250" width="700" height="64" fill="#f7f7f7" stroke="#444444" stroke-width="2"/>
+  <text x="410" y="345" text-anchor="middle" font-size="11.5" fill="#666666">碳管臂纵向剖面(左端=电机端,右端=机身/夹持端)</text>
+
+  <!-- 颗粒填充(中段) -->
+  <g fill="#f47230" opacity="0.75">
+    <circle cx="290" cy="270" r="4"/><circle cx="310" cy="282" r="4"/><circle cx="330" cy="268" r="4"/>
+    <circle cx="350" cy="280" r="4"/><circle cx="370" cy="266" r="4"/><circle cx="390" cy="284" r="4"/>
+    <circle cx="410" cy="270" r="4"/><circle cx="430" cy="282" r="4"/><circle cx="450" cy="268" r="4"/>
+    <circle cx="470" cy="280" r="4"/><circle cx="490" cy="270" r="4"/><circle cx="300" cy="292" r="4"/>
+    <circle cx="320" cy="294" r="4"/><circle cx="340" cy="292" r="4"/><circle cx="360" cy="294" r="4"/>
+    <circle cx="380" cy="292" r="4"/><circle cx="400" cy="294" r="4"/><circle cx="420" cy="292" r="4"/>
+    <circle cx="440" cy="294" r="4"/><circle cx="460" cy="292" r="4"/><circle cx="480" cy="294" r="4"/>
+  </g>
+  <text x="390" y="255" text-anchor="middle" font-size="11.5" fill="#f47230">微珠/砂 + 阻尼油填充(中段,5–15 g,免调谐宽带)</text>
+
+  <!-- TMD×2(电机端) -->
+  <g>
+    <rect x="120" y="262" width="34" height="40" rx="4" fill="#00b894" stroke="#00775e" stroke-width="2"/>
+    <text x="137" y="286" text-anchor="middle" font-size="10.5" fill="#ffffff">TMD-A</text>
+    <path d="M 137 302 q -8 12 0 24 q 8 12 0 24" fill="none" stroke="#00775e" stroke-width="2.5"/>
+    <text x="137" y="372" text-anchor="middle" font-size="10.5" fill="#00775e">调谐 0.9×f₁</text>
+    <rect x="170" y="262" width="34" height="40" rx="4" fill="#00b894" stroke="#00775e" stroke-width="2"/>
+    <text x="187" y="286" text-anchor="middle" font-size="10.5" fill="#ffffff">TMD-B</text>
+    <path d="M 187 302 q -8 12 0 24 q 8 12 0 24" fill="none" stroke="#00775e" stroke-width="2.5"/>
+    <text x="187" y="372" text-anchor="middle" font-size="10.5" fill="#00775e">调谐 1.1×f₁</text>
+  </g>
+
+  <!-- 电机端质量 -->
+  <rect x="55" y="230" width="60" height="104" rx="6" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="85" y="270" text-anchor="middle" font-size="11.5" fill="#191919">电机+桨</text>
+  <text x="85" y="288" text-anchor="middle" font-size="10" fill="#666666">(端部质量)</text>
+
+  <!-- 夹持端 -->
+  <rect x="760" y="230" width="46" height="104" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="818" y="270" font-size="11.5" fill="#666666">机身夹持</text>
+  <text x="818" y="288" font-size="11.5" fill="#666666">(边界)</text>
+
+  <!-- 一阶模态形 -->
+  <path d="M 85 210 Q 420 360 783 210" fill="none" stroke="#257de0" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="420" y="398" text-anchor="middle" font-size="11.5" fill="#257de0">一阶弯曲模态振型(f₁:整机臂 17–30 Hz / 夹持组件 ~130 Hz,按装机实测取值)</text>
+
+  <!-- 上方:阻尼原理小图 -->
+  <rect x="60" y="80" width="400" height="120" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="76" y="105" font-size="13" font-weight="700" fill="#444444">失谐双 TMD 为什么覆盖扫频带</text>
+  <line x1="100" y1="180" x2="440" y2="180" stroke="#c2c2c2"/><line x1="100" y1="180" x2="100" y2="120" stroke="#c2c2c2"/>
+  <text x="270" y="196" text-anchor="middle" font-size="10" fill="#666666">频率</text>
+  <!-- 无TMD尖峰 vs 双TMD双谷 -->
+  <path d="M 130 178 L 240 178 L 255 130 L 270 178 L 440 178" fill="none" stroke="#cccccc" stroke-width="2"/>
+  <path d="M 130 176 L 200 176 L 225 148 L 250 162 L 275 146 L 300 176 L 440 176" fill="none" stroke="#00b894" stroke-width="2.5"/>
+  <text x="255" y="122" font-size="10" fill="#999999">无 TMD:尖峰(放大 30–70×)</text>
+  <text x="330" y="150" font-size="10" fill="#00775e">双 TMD:峰劈双谷,带内压平</text>
+
+  <!-- 右上:实施要点 -->
+  <rect x="480" y="80" width="400" height="120" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="496" y="105" font-size="13" font-weight="700" fill="#444444">实施要点</text>
+  <text x="496" y="128" font-size="12" fill="#444444">· 总质量比 5–8%(每臂 10–30 g);置于电机端附近(振型腹点,</text>
+  <text x="496" y="148" font-size="12" fill="#444444">  镗杆经验"阻尼器靠近刀尖最有效")</text>
+  <text x="496" y="170" font-size="12" fill="#444444">· 调谐按装机状态(带电机/桨/垫)实测模态定,不按自由梁计算</text>
+  <text x="496" y="190" font-size="12" fill="#444444">· 改完必须复核模态:端部增质量会降 f₁(+2562% 反例警示)</text>
+
+  <text x="470" y="470" text-anchor="middle" font-size="12.5" fill="#444444">类比实物:Sandvik Silent Tools 阻尼镗杆(图/Sandvik_p48.png,内部调谐机构见手册 3.8 节 PDF);颗粒阻尼器 −50% @5% 质量(Bapat 2024)</text>
+  <text x="470" y="560" text-anchor="middle" font-size="11" fill="#999999">绿块=TMD 质量块+弹簧;橙点=颗粒填充;蓝虚线=一阶振型;与撑杆互连(方案⑦)可叠加使用</text>
+</svg>

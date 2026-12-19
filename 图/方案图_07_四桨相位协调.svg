@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="640" viewBox="0 0 880 640" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a7" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#ec4647"/></marker>
+    <marker id="a7g" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#00b894"/></marker>
+  </defs>
+  <rect width="880" height="640" fill="#ffffff"/>
+  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑦ 四桨相位协调(Synchrophasing)</text>
+  <text x="440" y="56" text-anchor="middle" font-size="12" fill="#666666">零结构重量:锁各桨相位差,使 1P/BPF 力在机身中心反相抵消;涡桨客机同思想(DLR 极值搜索算法移植)</text>
+
+  <!-- 俯视布局 -->
+  <g>
+    <!-- 机身中心板 -->
+    <rect x="370" y="270" width="140" height="100" rx="14" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+    <text x="440" y="318" text-anchor="middle" font-size="12" fill="#191919">中心板</text>
+    <text x="440" y="336" text-anchor="middle" font-size="10" fill="#666666">(振动汇流点)</text>
+
+    <!-- 四个旋翼 -->
+    <!-- 前左 0° -->
+    <g transform="translate(250,190)">
+      <circle r="88" fill="#f7f7f7" stroke="#cccccc" stroke-width="1.5"/>
+      <line x1="-80" y1="0" x2="80" y2="0" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#444444" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <circle r="10" fill="#d9d9d9" stroke="#444444"/>
+      <text y="-98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b34a12">M1 · 相位 0°</text>
+      <text y="106" text-anchor="middle" font-size="10" fill="#666666">前左(CCW)</text>
+      <line x1="60" y1="60" x2="130" y2="130" stroke="#ec4647" stroke-width="2.5" marker-end="url(#a7)"/>
+    </g>
+    <!-- 前右 180° -->
+    <g transform="translate(630,190)">
+      <circle r="88" fill="#f7f7f7" stroke="#cccccc" stroke-width="1.5"/>
+      <line x1="-80" y1="0" x2="80" y2="0" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#444444" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <circle r="10" fill="#d9d9d9" stroke="#444444"/>
+      <text y="-98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b34a12">M2 · 相位 180°</text>
+      <text y="106" text-anchor="middle" font-size="10" fill="#666666">前右(CW)</text>
+      <line x1="-60" y1="60" x2="-130" y2="130" stroke="#00b894" stroke-width="2.5" marker-end="url(#a7g)"/>
+    </g>
+    <!-- 后左 180° -->
+    <g transform="translate(250,450)">
+      <circle r="88" fill="#f7f7f7" stroke="#cccccc" stroke-width="1.5"/>
+      <line x1="-80" y1="0" x2="80" y2="0" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#444444" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <circle r="10" fill="#d9d9d9" stroke="#444444"/>
+      <text y="-98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b34a12">M3 · 相位 180°</text>
+      <text y="106" text-anchor="middle" font-size="10" fill="#666666">后左(CW)</text>
+      <line x1="60" y1="-60" x2="130" y2="-130" stroke="#00b894" stroke-width="2.5" marker-end="url(#a7g)"/>
+    </g>
+    <!-- 后右 0° -->
+    <g transform="translate(630,450)">
+      <circle r="88" fill="#f7f7f7" stroke="#cccccc" stroke-width="1.5"/>
+      <line x1="-80" y1="0" x2="80" y2="0" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#444444" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <circle r="10" fill="#d9d9d9" stroke="#444444"/>
+      <text y="-98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b34a12">M4 · 相位 0°</text>
+      <text y="106" text-anchor="middle" font-size="10" fill="#666666">后右(CCW)</text>
+      <line x1="-60" y1="-60" x2="-130" y2="-130" stroke="#ec4647" stroke-width="2.5" marker-end="url(#a7)"/>
+    </g>
+  </g>
+  <!-- 中心抵消示意 -->
+  <text x="440" y="248" text-anchor="middle" font-size="11.5" fill="#444444">红/绿 = 相位相反的 1P 力分量 → 在中心板反相叠加抵消(对角同相、左右反相为初始猜测)</text>
+
+  <!-- 侧栏:实现路径 -->
+  <rect x="620" y="520" width="240" height="100" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="636" y="545" font-size="12.5" font-weight="700" fill="#444444">实现路径</text>
+  <text x="636" y="567" font-size="11" fill="#444444">· 相位估计:ESC 反电动势过零</text>
+  <text x="636" y="585" font-size="11" fill="#444444">  或克级磁编码器</text>
+  <text x="636" y="603" font-size="11" fill="#444444">· 目标:中心板加速度 RMS 最小</text>
+
+  <text x="80" y="545" font-size="12" fill="#444444">· 前提:四电机转速同步(消除拍频)→ 再锁相位差;两者共用同一控制框架</text>
+  <text x="80" y="568" font-size="12" fill="#444444">· 与前后臂撑杆(方案③叠加)互补:一个治反对称模态激励,一个治源相位</text>
+  <text x="80" y="591" font-size="12" fill="#444444">· 声学域类比 5–10 dB(待核);结构域无先例 = 论文级空白</text>
+  <text x="80" y="618" font-size="11" fill="#999999">粗桨叶线=当前相位;淡线=参考位置;此图为初始策略示意,实际最优相位差由在线寻优给出</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="920" height="600" fill="#ffffff"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑨ IMU/FMU 隔振:惯组"频率窗口法"</text>
+  <text x="460" y="56" text-anchor="middle" font-size="12" fill="#666666">航空惯组惯例移植:隔振器 fn 卡在"控制带宽之上、振源主频之下"的窗口里(45–100 Hz,ζ=0.1–0.3),共振峰受控 + 高频快滚降 + 抑振动整流</text>
+
+  <!-- 传递率曲线图 -->
+  <line x1="130" y1="480" x2="850" y2="480" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="130" y1="480" x2="130" y2="100" stroke="#c2c2c2" stroke-width="1.5"/>
+  <g font-size="11" fill="#666666" text-anchor="middle">
+    <text x="130" y="500">1</text><text x="290" y="500">10</text><text x="470" y="500">100</text>
+    <text x="650" y="500">1000</text><text x="810" y="500">10⁴</text>
+    <text x="490" y="528" fill="#444444" font-size="12">频率(Hz,对数)</text>
+  </g>
+  <text x="106" y="300" font-size="12" fill="#444444" transform="rotate(-90 106 300)">传递率 T(对数)</text>
+  <!-- T=1 线 -->
+  <line x1="130" y1="330" x2="850" y2="330" stroke="#e7e7e7" stroke-dasharray="4 3"/>
+  <text x="838" y="324" font-size="10" fill="#999999">T=1</text>
+
+  <!-- 频段标注 -->
+  <rect x="150" y="100" width="60" height="380" fill="#eef4fc" opacity="0.6"/>
+  <text x="180" y="118" text-anchor="middle" font-size="10.5" fill="#1757ac">姿态环带宽</text>
+  <text x="180" y="132" text-anchor="middle" font-size="10" fill="#1757ac">&lt;10 Hz</text>
+  <rect x="380" y="100" width="110" height="380" fill="#e8f6f1" opacity="0.7"/>
+  <text x="435" y="118" text-anchor="middle" font-size="10.5" fill="#00775e" font-weight="700">隔振器窗口</text>
+  <text x="435" y="132" text-anchor="middle" font-size="10" fill="#00775e">fn=45–100 Hz</text>
+  <rect x="560" y="100" width="90" height="380" fill="#fdf1e8" opacity="0.6"/>
+  <text x="605" y="118" text-anchor="middle" font-size="10.5" fill="#b34a12">1P 带宽</text>
+  <text x="605" y="132" text-anchor="middle" font-size="10" fill="#b34a12">80–130 Hz</text>
+  <rect x="680" y="100" width="100" height="380" fill="#fdf1e8" opacity="0.45"/>
+  <text x="730" y="118" text-anchor="middle" font-size="10.5" fill="#b34a12">BPF 带宽</text>
+  <text x="730" y="132" text-anchor="middle" font-size="10" fill="#b34a12">200–400 Hz</text>
+
+  <!-- 传递率曲线(ζ 中等) -->
+  <path d="M 140 331 C 300 332, 380 333, 420 320 C 452 306, 458 210, 472 210 C 486 210, 492 306, 524 320 C 570 333, 660 358, 760 386 C 800 398, 830 412, 848 424"
+        fill="none" stroke="#00b894" stroke-width="3.5"/>
+  <!-- 峰值限 -->
+  <line x1="420" y1="185" x2="524" y2="185" stroke="#ec4647" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="472" y="176" text-anchor="middle" font-size="10.5" fill="#c0392b">峰值 ≤ 5–6(ζ≈0.1–0.3 限定)</text>
+  <!-- 滚降标注 -->
+  <text x="700" y="360" font-size="11" fill="#00775e">高频滚降 T≈(fn/f)²:</text>
+  <text x="700" y="376" font-size="11" fill="#00775e">fn=70 Hz 时 200 Hz 处 T≈0.12,</text>
+  <text x="700" y="392" font-size="11" fill="#00775e">400 Hz 处 T≈0.03</text>
+
+  <!-- 要点框 -->
+  <rect x="60" y="90" width="40" height="0" fill="none"/>
+  <g>
+    <rect x="130" y="545" width="720" height="42" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+    <text x="146" y="563" font-size="12" fill="#444444">三条硬约束:① 共振峰必须在窗口内且受控(不能落进 1P 带宽) ② 高频对 1P/BPF 快滚降 ③ 低频段足够刚(姿态耦合/整流可控)——M400 云台 8 减振球即此思想的商用先例</text>
+    <text x="146" y="580" font-size="11" fill="#666666">配套:飞控对结构模态留 6 dB/±60° 裕度(陷波滤波器+相位检查,适航 ASE 口径);振动整流(VRE)是 MEMS 特有失效——峰值受限即可压住</text>
+  </g>
+</svg>

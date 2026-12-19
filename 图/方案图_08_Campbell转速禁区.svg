@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="920" height="620" fill="#ffffff"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑧ 整机 Campbell 图与飞控转速禁区</text>
+  <text x="460" y="56" text-anchor="middle" font-size="12" fill="#666666">机床颤振叶瓣图(SLD)思想移植:不改结构,让激励线避开模态线;悬停配平转速选在禁带之间(示意数据,装机实测后替换)</text>
+
+  <!-- 绘图区 -->
+  <g>
+    <!-- 坐标轴 -->
+    <line x1="120" y1="500" x2="850" y2="500" stroke="#c2c2c2" stroke-width="1.5"/>
+    <line x1="120" y1="500" x2="120" y2="90" stroke="#c2c2c2" stroke-width="1.5"/>
+    <g font-size="11" fill="#666666" text-anchor="middle">
+      <text x="120" y="520">2000</text><text x="255" y="520">3000</text><text x="390" y="520">4000</text>
+      <text x="525" y="520">5000</text><text x="660" y="520">6000</text><text x="795" y="520">7000</text>
+      <text x="485" y="548" fill="#444444" font-size="12">电机转速(rpm)</text>
+    </g>
+    <g font-size="11" fill="#666666" text-anchor="end">
+      <text x="112" y="504">50</text><text x="112" y="414">100</text><text x="112" y="324">150</text>
+      <text x="112" y="234">200</text><text x="112" y="144">250</text><text x="112" y="100">300</text>
+      <text x="98" y="300" fill="#444444" font-size="12" transform="rotate(-90 98 300)">频率(Hz)</text>
+    </g>
+    <!-- 网格 -->
+    <g stroke="#efefef" stroke-width="1">
+      <line x1="120" y1="410" x2="850" y2="410"/><line x1="120" y1="320" x2="850" y2="320"/>
+      <line x1="120" y1="230" x2="850" y2="230"/><line x1="120" y1="140" x2="850" y2="140"/>
+      <line x1="255" y1="500" x2="255" y2="90"/><line x1="390" y1="500" x2="390" y2="90"/>
+      <line x1="525" y1="500" x2="525" y2="90"/><line x1="660" y1="500" x2="660" y2="90"/><line x1="795" y1="500" x2="795" y2="90"/>
+    </g>
+
+    <!-- 激励线:1P = rpm/60 (橙色系) -->
+    <line x1="120" y1="470" x2="850" y2="152" stroke="#f47230" stroke-width="2.5"/>
+    <text x="852" y="158" font-size="11.5" fill="#f47230">1P(不平衡)</text>
+    <!-- BPF = 2×1P -->
+    <line x1="240" y1="500" x2="850" y2="77" stroke="#e8894c" stroke-width="2.5"/>
+    <text x="700" y="92" font-size="11.5" fill="#e8894c">BPF=2P(气动干扰)</text>
+    <!-- 4P -->
+    <line x1="580" y1="500" x2="850" y2="242" stroke="#f2c9a0" stroke-width="2.5"/>
+    <text x="806" y="262" font-size="11.5" fill="#d99a5b">4P(谐波)</text>
+
+    <!-- 结构模态线(青色,近似水平微斜) -->
+    <line x1="120" y1="368" x2="850" y2="352" stroke="#00b894" stroke-width="2.5"/>
+    <text x="130" y="360" font-size="11.5" fill="#00775e">整机臂一阶弯曲(扫描范围内 ~85–90 Hz)</text>
+    <line x1="120" y1="205" x2="850" y2="192" stroke="#00b894" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <text x="130" y="198" font-size="11.5" fill="#00775e">中心板/二阶模态(~175–185 Hz)</text>
+
+    <!-- 交点与禁带 -->
+    <!-- 1P 与整机一阶交点: 1P=88Hz → rpm=5280 → x≈566, y≈362 -->
+    <circle cx="566" cy="362" r="7" fill="#ec4647"/>
+    <!-- BPF 与中心板模态交点: BPF=178 → rpm=5340 → x≈570 y≈199 -->
+    <circle cx="570" cy="199" r="7" fill="#ec4647"/>
+    <text x="585" y="372" font-size="11" fill="#c0392b">BPF×模态交点(危险)</text>
+    <!-- 禁带阴影 -->
+    <rect x="535" y="90" width="80" height="410" fill="#fdecea" opacity="0.65"/>
+    <text x="575" y="108" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="700">禁速带</text>
+    <text x="575" y="124" text-anchor="middle" font-size="10" fill="#c0392b">≈5100–5500 rpm</text>
+    <!-- 悬停配平点 -->
+    <line x1="435" y1="90" x2="435" y2="500" stroke="#257de0" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="435" cy="500" r="6" fill="#257de0"/>
+    <text x="435" y="478" text-anchor="middle" font-size="11.5" fill="#257de0" font-weight="700">悬停配平转速 4400</text>
+    <text x="435" y="494" text-anchor="middle" font-size="10" fill="#257de0">(选在禁带之外)</text>
+    <!-- 机动穿越箭头 -->
+    <path d="M 300 530 Q 575 570 850 530" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="575" y="565" text-anchor="middle" font-size="11" fill="#666666">机动需穿越禁带时限加速率快速通过(洗衣机策略),必要时驻留让振动衰减</text>
+  </g>
+
+  <!-- 侧栏 -->
+  <rect x="60" y="90" width="0" height="0" fill="none"/>
+  <g font-size="12.5" fill="#444444">
+    <text x="120" y="596">· 实现:装机实测模态(锤击+运行谱)→ 画图 → 飞控 mixer 设禁速带(悬停配平避开;穿越限速率)——纯软件零重量</text>
+  </g>
+  <text x="460" y="616" font-size="11" fill="#999999">数据为示意(F450 级换算);真实禁带以整机实测为准。该方法为文献空白(转速规划无同行评审文献)= 低风险高确定性收益</text>
+</svg>

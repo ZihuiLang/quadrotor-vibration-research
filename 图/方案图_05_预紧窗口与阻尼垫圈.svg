@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <pattern id="vw" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#e8f6f1"/><line x1="0" y1="0" x2="0" y2="10" stroke="#00b894" stroke-width="2.4"/>
+    </pattern>
+    <marker id="a5" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#f47230"/></marker>
+  </defs>
+  <rect width="900" height="580" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑤ 接口预紧"最大阻尼窗口" + 阻尼垫圈</text>
+  <text x="450" y="56" text-anchor="middle" font-size="12" fill="#666666">机床定律:结合部贡献整机刚度 60–80%、阻尼 >90%——最大的免费阻尼库在接口,不在材料;预紧不是越紧越好</text>
+
+  <!-- 左:螺栓连接剖面 -->
+  <text x="210" y="92" font-size="14" font-weight="700" fill="#444444">电机座/锁紧/连接件接口(通用)</text>
+  <!-- 上件(电机座法兰) -->
+  <rect x="100" y="120" width="220" height="44" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="210" y="146" text-anchor="middle" font-size="11.5" fill="#191919">电机座法兰(上件)</text>
+  <!-- 下件(碳管夹持座) -->
+  <rect x="100" y="208" width="220" height="44" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="210" y="235" text-anchor="middle" font-size="11.5" fill="#191919">夹持座/连接件(下件)</text>
+  <!-- 结合面 -->
+  <line x1="100" y1="164" x2="320" y2="164" stroke="#f47230" stroke-width="3"/>
+  <text x="332" y="158" font-size="11.5" fill="#f47230">结合面:微滑移摩擦</text>
+  <text x="332" y="174" font-size="11" fill="#f47230">= 主要阻尼来源</text>
+  <!-- 波形垫圈 -->
+  <path d="M 130 186 q 10 -14 20 0 q 10 -14 20 0" fill="none" stroke="#00b894" stroke-width="4"/>
+  <text x="118" y="272" font-size="11.5" fill="#00775e">波形/黏弹性垫圈</text>
+  <text x="118" y="288" font-size="10.5" fill="#00775e">(滞回耗能+防松)</text>
+  <!-- 螺栓 -->
+  <rect x="176" y="98" width="16" height="160" fill="#eeeeee" stroke="#444444" stroke-width="2"/>
+  <rect x="164" y="92" width="40" height="12" rx="2" fill="#444444"/>
+  <!-- 预紧箭头 -->
+  <line x1="240" y1="86" x2="240" y2="112" stroke="#f47230" stroke-width="3" marker-end="url(#a5)"/>
+  <line x1="240" y1="262" x2="240" y2="236" stroke="#f47230" stroke-width="3" marker-end="url(#a5)"/>
+  <text x="252" y="102" font-size="11.5" fill="#f47230">预紧力 F</text>
+  <text x="252" y="256" font-size="11.5" fill="#f47230">(窗口化设定)</text>
+
+  <!-- 右:阻尼-预紧关系 -->
+  <rect x="480" y="80" width="400" height="260" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="680" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">结合部阻尼 vs 预紧力(概念)</text>
+  <line x1="540" y1="300" x2="840" y2="300" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="540" y1="300" x2="540" y2="130" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="690" y="322" text-anchor="middle" font-size="11" fill="#666666">预紧力 F →</text>
+  <text x="528" y="215" font-size="11" fill="#666666" transform="rotate(-90 528 215)">阻尼</text>
+  <!-- 曲线 -->
+  <path d="M 545 295 C 590 150, 640 140, 690 145 C 740 152, 800 260, 835 292" fill="none" stroke="#f47230" stroke-width="3"/>
+  <!-- 左端间隙区 -->
+  <rect x="540" y="130" width="45" height="170" fill="#fff5f5" opacity="0.7"/>
+  <text x="552" y="150" font-size="10" fill="#c0392b">过松:</text>
+  <text x="552" y="164" font-size="10" fill="#c0392b">间隙/</text>
+  <text x="552" y="178" font-size="10" fill="#c0392b">刚度骤降</text>
+  <!-- 窗口 -->
+  <rect x="630" y="130" width="95" height="170" fill="#e8f6f1" opacity="0.8"/>
+  <text x="677" y="126" text-anchor="middle" font-size="11" fill="#00775e" font-weight="700">最优阻尼窗口</text>
+  <text x="677" y="285" text-anchor="middle" font-size="10" fill="#00775e">微滑移活跃</text>
+  <!-- 右端 -->
+  <rect x="760" y="130" width="80" height="170" fill="#f7f7f7" opacity="0.8"/>
+  <text x="792" y="150" font-size="10" fill="#666666">过紧:</text>
+  <text x="792" y="164" font-size="10" fill="#666666">接触粘死</text>
+  <text x="792" y="178" font-size="10" fill="#666666">阻尼反而降</text>
+
+  <!-- 底部:实施 -->
+  <rect x="60" y="370" width="820" height="180" rx="10" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="80" y="398" font-size="13.5" font-weight="700" fill="#444444">实施做法</text>
+  <text x="80" y="424" font-size="12.5" fill="#444444">① 逐接口做预紧扫频试验(锤击 FRF 或运行谱 vs 扭矩),记录每阶模态的阻尼比-扭矩曲线,取峰定窗口</text>
+  <text x="80" y="448" font-size="12.5" fill="#444444">② 扭矩扳手 + 记录台账:装配按窗口值,维护按"复紧到窗口"而不是"拧到头"</text>
+  <text x="80" y="472" font-size="12.5" fill="#444444">③ 螺纹胶/双螺母防松;关键界面加波形垫圈或黏弹性垫圈(滞回耗能)</text>
+  <text x="80" y="496" font-size="12.5" fill="#444444">④ 建模口径:结合面用虚拟材料/薄层单元(机床方法),而不是理想刚性连接</text>
+  <text x="80" y="528" font-size="11.5" fill="#666666">证据:机床结合部占整机阻尼>90%(G 文件 G1.3);轴承预紧同构规律("刚度↑阻尼↓"权衡);零增重,立即可做</text>
+</svg>

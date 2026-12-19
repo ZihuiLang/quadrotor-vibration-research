@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1240" viewBox="0 0 920 1240" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="920" height="1240" fill="#ffffff"/>
+  <text x="460" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#191919">四旋翼:变转速 + 直驱 + 无隔振的"裸结构"</text>
+  <text x="460" y="66" text-anchor="middle" font-size="13" fill="#666666">直升机四层治理环节在多旋翼上全部缺失(数据出处:Verbeke 2016;Zhou 2017;Piccoli 2014;Tofan-Negru 2024)</text>
+
+  <!-- 源头层 -->
+  <rect x="40" y="90" width="840" height="360" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="60" y="118" font-size="16" font-weight="700" fill="#b34a12">① 源头层:4 × 电机-螺旋桨直驱单元(激励复杂且无任何就地抑制)</text>
+
+  <rect x="70" y="135" width="380" height="150" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="160" font-size="14" font-weight="700" fill="#191919">外转子 BLDC 电机直驱(无减速器)</text>
+  <text x="90" y="182" font-size="12" fill="#444444">· 桨直接装在电机壳上,转速 = 电机转速(数千至上万 rpm)</text>
+  <text x="90" y="202" font-size="12" fill="#444444">· 电磁激励:齿槽纹波 ≈ 极对数×转频(7×/14×);ESC 六步换相纹波 = 6×极对数×转频(42×)</text>
+  <text x="90" y="222" font-size="12" fill="#444444">· 齿槽纹波可被位置补偿消除约 69%,但商品机普遍不补偿</text>
+  <text x="90" y="247" font-size="12" fill="#666666">→ 不随工况变、只随转速移动的固定阶次谱线</text>
+  <text x="90" y="267" font-size="12" fill="#666666">→ 对照直升机:电机对应"涡轴+81:1 主减",但无 GMF 治理环节</text>
+
+  <rect x="470" y="135" width="380" height="150" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="490" y="160" font-size="14" font-weight="700" fill="#191919">2 叶定距桨(塑料/碳纤,无变距)</text>
+  <text x="490" y="182" font-size="12" fill="#444444">· 无铰链、无阻尼器、无自动倾斜器:周期气动载荷直入电机座</text>
+  <text x="490" y="202" font-size="12" fill="#444444">· 注塑公差 → 质量不平衡:1P 离心力 ∝ Ω²</text>
+  <text x="490" y="222" font-size="12" fill="#444444">· 实测 8 寸桨径向力 0.1 N@500rpm → 5.9 N@4000rpm;&lt;2% 质量缺陷即产生清晰 1P 峰</text>
+  <text x="490" y="247" font-size="12" fill="#666666">→ 无出厂逐桨动平衡工序(直升机有 track &amp; balance)</text>
+
+  <rect x="70" y="300" width="380" height="130" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="325" font-size="14" font-weight="700" fill="#191919">四电机独立变速(定距 → 变速调推力)</text>
+  <text x="90" y="347" font-size="12" fill="#444444">· 姿态控制 = 持续差动转速指令:四源频率相近但不相等</text>
+  <text x="90" y="367" font-size="12" fill="#444444">· 拍频:ΔN=50 rpm → 4.17 Hz;ΔN=300 → 25 Hz(声学实测)</text>
+  <text x="90" y="387" font-size="12" fill="#444444">· 激励频率随转速持续扫掠,而非固定线谱</text>
+  <text x="90" y="412" font-size="12" fill="#666666">→ 对照直升机:NR 恒定 + 变距调推力 → 线谱位置固定</text>
+
+  <rect x="470" y="300" width="380" height="130" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="490" y="325" font-size="14" font-weight="700" fill="#191919">旋翼间气动干扰(间距 &lt; 0.2D 常态)</text>
+  <text x="490" y="347" font-size="12" fill="#444444">· 悬停时持续尾流掺混:推力波动达孤立旋翼 2–4 倍</text>
+  <text x="490" y="367" font-size="12" fill="#444444">· 载荷呈 N/rev 周期(2 叶桨 = 2/rev)及其谐波(2–6/rev)</text>
+  <text x="490" y="387" font-size="12" fill="#444444">· 平均推力损失 3–8%;间距 ≥0.75D 干扰消失(但结构不允许)</text>
+  <text x="490" y="412" font-size="12" fill="#666666">→ 对照直升机:悬停时无相邻旋翼干扰场</text>
+
+  <line x1="460" y1="450" x2="460" y2="500" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="460,508 453,494 467,494" fill="#c2c2c2"/>
+
+  <!-- 路径层 -->
+  <rect x="40" y="515" width="840" height="330" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="60" y="543" font-size="16" font-weight="700" fill="#b34a12">② 路径层:螺栓刚性直连 —— 没有任何隔振/阻尼环节</text>
+
+  <rect x="70" y="560" width="380" height="130" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="585" font-size="14" font-weight="700" fill="#191919">电机座 → 机臂:螺栓硬连接</text>
+  <text x="90" y="607" font-size="12" fill="#444444">· 路径 = 电机壳 → 螺栓 → 机臂 → 臂-机身连接 → 中心板</text>
+  <text x="90" y="627" font-size="12" fill="#444444">· 简短、刚性、无衰减;振动传递最敏感节点 = 电机座与臂身连接处</text>
+  <text x="90" y="652" font-size="12" fill="#666666">→ 对照直升机:此处正是 DAVI/LIVE 反共振隔振层(90–99%)所在</text>
+
+  <rect x="470" y="560" width="380" height="130" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="490" y="585" font-size="14" font-weight="700" fill="#191919">机臂 = 悬臂梁 + 端部质量</text>
+  <text x="490" y="607" font-size="12" fill="#444444">· 一阶弯曲模态:小型碳管机架 ~130 Hz;F450 整机臂 ~17–30 Hz(预印本待核)</text>
+  <text x="490" y="627" font-size="12" fill="#444444">· 模态阻尼比仅 0.72–1.58% → 共振放大 1/2ζ ≈ 30–70 倍</text>
+  <text x="490" y="652" font-size="12" fill="#666666">→ 激励频带与机臂模态频带重叠 = "共振放大器"</text>
+
+  <rect x="70" y="700" width="780" height="125" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="90" y="725" font-size="14" font-weight="700" fill="#b34a12">直升机有、四旋翼没有的四个环节(系统性缺失)</text>
+  <text x="90" y="749" font-size="13" fill="#444444">✗ 铰链释放周期载荷(挥舞/摆振铰)&nbsp;&nbsp;&nbsp;✗ 摆振阻尼器 / 桨毂吸振器&nbsp;&nbsp;&nbsp;✗ 电机-机臂接口隔振(反共振/液弹性)</text>
+  <text x="90" y="773" font-size="13" fill="#444444">✗ 频率规划规范(直升机设计流程含频率图 + ADS-27A 振动规范;多旋翼仅零星"避频"研究 Tullu 2018)</text>
+  <text x="90" y="803" font-size="12" fill="#666666">唯一普遍存在的减振:末端隔振垫(仅保护 IMU/云台,不治机架本体)</text>
+
+  <line x1="460" y1="845" x2="460" y2="895" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="460,903 453,889 467,889" fill="#c2c2c2"/>
+
+  <!-- 响应层 -->
+  <rect x="40" y="910" width="840" height="180" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="60" y="938" font-size="16" font-weight="700" fill="#b34a12">③ 响应层:中心板 / 机臂末端</text>
+  <rect x="70" y="955" width="780" height="115" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="980" font-size="14" font-weight="700" fill="#191919">振动水平:0.1–0.5 g 宽带(几十–数百 Hz),谱成分复杂且随转速漂移</text>
+  <text x="90" y="1004" font-size="12" fill="#444444">· 实测:DJI M300 载荷处飞行中约 ±5 m/s²(≈0.5 g);某四旋翼 50% 推力时 IMU 处 2.8 g@300 Hz 峰</text>
+  <text x="90" y="1024" font-size="12" fill="#444444">· 整机模态 86–672 Hz;10 寸桨 5160 rpm 转频 86 Hz 与整机一阶模态 86 Hz 数值重合(Verbeke 2016)</text>
+  <text x="90" y="1048" font-size="12" fill="#666666">→ "中等幅值宽带、系统性未治理";反例警示:机臂加件设计不当振幅反增 +2562%(Tofan-Negru 2024)</text>
+
+  <!-- 底部结论条 -->
+  <rect x="40" y="1115" width="840" height="100" rx="10" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="60" y="1143" font-size="15" font-weight="700" fill="#191919">因果链:变转速(线谱漂移)+ 直驱刚性桨(载荷无释放)+ 无隔振路径 + 低阻尼悬臂机臂</text>
+  <text x="60" y="1168" font-size="13" fill="#444444">= 激励宽带复杂 × 结构共振放大 × 传递无衰减 —— 三个环节同时处于劣势,且互相叠加</text>
+  <text x="60" y="1193" font-size="13" font-weight="700" fill="#b34a12">研究切入点:机臂模态-扫频共振的定量表征 + 把"路径隔振"思想轻量化移植</text>
+</svg>

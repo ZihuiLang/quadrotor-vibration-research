@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1240" viewBox="0 0 920 1240" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="920" height="1240" fill="#ffffff"/>
+  <text x="460" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#191919">直升机:恒转速 + 分层减振体系</text>
+  <text x="460" y="66" text-anchor="middle" font-size="13" fill="#666666">每一个功能环节同时是振动治理环节(数据出处:Reichert 1980;NASA CR-4031;Scheidler &amp; Asnani 2016;Verbeke 2016)</text>
+
+  <!-- 源头层:旋翼系统 -->
+  <rect x="40" y="90" width="840" height="330" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="60" y="118" font-size="16" font-weight="700" fill="#1757ac">① 源头层:旋翼系统(在产生振动的位置就地限制)</text>
+
+  <rect x="70" y="135" width="380" height="120" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="90" y="160" font-size="14" font-weight="700" fill="#191919">桨叶(2–8 叶,复合材料)</text>
+  <text x="90" y="182" font-size="12" fill="#444444">· 多翼型分段 + 5°–16° 负扭转 + 后掠/BERP 桨尖</text>
+  <text x="90" y="202" font-size="12" fill="#444444">· 铺层剪刚度 = 桨叶各阶频率"调频"避开采振频率</text>
+  <text x="90" y="222" font-size="12" fill="#444444">· 出厂质量配平 + 外场 track &amp; balance 压低 1/rev</text>
+  <text x="90" y="242" font-size="12" fill="#666666">→ 治理对象:1/rev 不平衡线谱(4–9 Hz)</text>
+
+  <rect x="470" y="135" width="380" height="120" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="490" y="160" font-size="14" font-weight="700" fill="#191919">桨毂(全铰接 → 无铰 → 无轴承)</text>
+  <text x="490" y="182" font-size="12" fill="#444444">· 挥舞铰/摆振铰:释放周期交变载荷,不入桨毂</text>
+  <text x="490" y="202" font-size="12" fill="#444444">· 摆振阻尼器(液压/弹性体/液弹性):耗散面内载荷</text>
+  <text x="490" y="222" font-size="12" fill="#444444">· 摆式/双线摆吸振器:4Ω 滚转力矩 → 约 1/3</text>
+  <text x="490" y="242" font-size="12" fill="#666666">→ 治理对象:N/rev 气动载荷(旋翼滤波器只传 nΩ、2nΩ)</text>
+
+  <rect x="70" y="270" width="780" height="128" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="90" y="295" font-size="14" font-weight="700" fill="#191919">变距操纵:自动倾斜器(不转环 → 旋转环 → 变距拉杆)</text>
+  <text x="90" y="317" font-size="12" fill="#444444">· 总距升降 + 周期变距倾斜:拉力调节靠桨距而非转速 → 转速可锁定恒定</text>
+  <text x="90" y="337" font-size="12" fill="#444444">· HHC/IBC 主动高阶变距:叠加 ±0.33° 的 4Ω 输入,座椅振动 0.25 g → 0.04 g(NASA CR-4031, OH-6A 飞行试验)</text>
+  <text x="90" y="357" font-size="12" fill="#444444">· 尾桨/Fenestron:仅总距,Fenestron 桨尖速度 187 m/s 降载降噪</text>
+  <text x="90" y="379" font-size="12" fill="#666666">→ 治理对象:把周期气动激励"锁"在可预测的操纵通道内</text>
+
+  <line x1="460" y1="420" x2="460" y2="470" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="460,478 453,464 467,464" fill="#c2c2c2"/>
+
+  <!-- 路径层:传动系统 -->
+  <rect x="40" y="485" width="840" height="300" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="60" y="513" font-size="16" font-weight="700" fill="#1757ac">② 路径层:传动系统 + 隔振接口(振动的"收费站")</text>
+
+  <rect x="70" y="530" width="250" height="105" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="90" y="555" font-size="14" font-weight="700" fill="#191919">涡轴发动机</text>
+  <text x="90" y="577" font-size="12" fill="#444444">· 市场份额 82–87%</text>
+  <text x="90" y="597" font-size="12" fill="#444444">· FADEC/调速器锁定自由涡轮转速</text>
+  <text x="90" y="617" font-size="12" fill="#666666">· 输出 ~20,900 rpm(UH-60 T700)</text>
+
+  <line x1="320" y1="582" x2="360" y2="582" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="368,582 354,575 354,589" fill="#c2c2c2"/>
+  <text x="344" y="570" font-size="10" fill="#666666">自由轮</text>
+
+  <rect x="370" y="530" width="230" height="105" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="390" y="555" font-size="14" font-weight="700" fill="#191919">主减速器(81:1)</text>
+  <text x="390" y="577" font-size="12" fill="#444444">· 三级减速 20,900 → 258 rpm</text>
+  <text x="390" y="597" font-size="12" fill="#444444">· 齿轮啮合频率(GMF)= 中高频振源</text>
+  <text x="390" y="617" font-size="12" fill="#666666">· 音线可超 100 dB(结构声主导)</text>
+
+  <line x1="600" y1="582" x2="640" y2="582" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="648,582 634,575 634,589" fill="#c2c2c2"/>
+
+  <rect x="650" y="530" width="200" height="105" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="670" y="555" font-size="14" font-weight="700" fill="#1757ac">隔振层(核心)</text>
+  <text x="670" y="577" font-size="12" fill="#444444">· DAVI 反共振隔振器</text>
+  <text x="670" y="597" font-size="12" fill="#444444">· LIVE 液体惯性消振器</text>
+  <text x="670" y="617" font-size="12" fill="#666666">· N/rev 隔振效率 90–99%</text>
+
+  <rect x="70" y="650" width="780" height="115" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="90" y="675" font-size="14" font-weight="700" fill="#191919">尾传动:主减 → 传动轴 → 中间减 → 尾减速器 → 尾桨</text>
+  <text x="90" y="697" font-size="12" fill="#444444">· R22 尾桨 ~3,395 rpm(2 叶 → 113 Hz 线谱);H135 Fenestron ~3,570 rpm(10 叶)</text>
+  <text x="90" y="717" font-size="12" fill="#444444">· 旋翼刹车 + 离合器:地面/自转状态管理</text>
+  <text x="90" y="739" font-size="12" fill="#666666">→ 治理对象:GMF 及其边带(齿轮修形、主动撑杆降噪 11–19.5 dB)</text>
+
+  <line x1="460" y1="785" x2="460" y2="835" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="460,843 453,829 467,829" fill="#c2c2c2"/>
+
+  <!-- 响应层 -->
+  <rect x="40" y="850" width="840" height="180" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="60" y="878" font-size="16" font-weight="700" fill="#1757ac">③ 响应层:机身 / 座舱</text>
+  <rect x="70" y="895" width="780" height="115" rx="6" fill="#ffffff" stroke="#84b9f3"/>
+  <text x="90" y="920" font-size="14" font-weight="700" fill="#191919">振动水平:机舱 ~0.1 g(规范上限量级),频率集中在单一 N/rev 线谱</text>
+  <text x="90" y="944" font-size="12" fill="#444444">· UH-60:258 rpm × 4 叶 = 17.2 Hz;AH-64:19.3 Hz;H135:26.3 Hz;R22:17.7 Hz</text>
+  <text x="90" y="964" font-size="12" fill="#444444">· 1955–1980 年从 0.3–0.6 g 治理到 ~0.1 g(Reichert 1980);NASA 目标 0.02 g</text>
+  <text x="90" y="988" font-size="12" fill="#666666">→ "高幅值单频、充分治理"的典型线谱振动</text>
+
+  <!-- 底部结论条 -->
+  <rect x="40" y="1055" width="840" height="150" rx="10" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="60" y="1083" font-size="15" font-weight="700" fill="#191919">为什么这套体系成立:恒定转速是前提</text>
+  <text x="60" y="1108" font-size="13" fill="#444444">NR 恒定(调速器/FADEC,带宽百分之几)⇒ 激励频率固定为 N/rev、2N/rev 的位置不变线谱</text>
+  <text x="60" y="1131" font-size="13" fill="#444444">⇒ 所有调谐式装置(摆式吸振器、双线摆、DAVI/LIVE 反共振隔振)可以精确对频设计</text>
+  <text x="60" y="1154" font-size="13" fill="#444444">⇒ 配平工序压 1P、吸振器压 N/rev、隔振器阻断传递、HHC 做最后修正 —— 各司其职</text>
+  <text x="60" y="1185" font-size="13" font-weight="700" fill="#1757ac">对照:四旋翼转速随姿态控制持续变化 → 线谱漂移 → 这套"对频"思路整体失效</text>
+</svg>

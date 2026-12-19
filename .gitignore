@@ -1,0 +1,12 @@
+# Python 工具
+tools/__pycache__/
+*.pyc
+
+# 系统杂物
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 临时文件
+*_render_test*
+~$*

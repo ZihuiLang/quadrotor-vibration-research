@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1240" viewBox="0 0 1000 1240" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="1000" height="1240" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#191919">每模块推荐减振方案总览</text>
+  <text x="500" y="58" text-anchor="middle" font-size="12" fill="#666666">主推荐一项决策 + 特征匹配理由;★=优先干预;落地顺序与详述见《每模块推荐减振方案.md》</text>
+
+  <!-- 列头 -->
+  <rect x="20" y="76" width="170" height="30" fill="#f2f2f2"/><text x="105" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">模块</text>
+  <rect x="194" y="76" width="470" height="30" fill="#f2f2f2"/><text x="429" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">主推荐方案</text>
+  <rect x="768" y="76" width="212" height="30" fill="#f2f2f2"/><text x="874" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">效果锚点 / 出处类比</text>
+
+  <g font-size="12" fill="#191919">
+    <!-- 0 -->
+    <rect x="20" y="112" width="170" height="66" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="140" text-anchor="middle" font-weight="700">0 气动界面</text>
+    <rect x="194" y="112" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="138">四桨相位协调 Synchrophasing(飞控)</text><text x="208" y="158" fill="#666666">多源近同频 → 相位是唯一零重量自由度</text>
+    <rect x="768" y="112" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="140" fill="#444444">DLR 极值搜索移植</text><text x="780" y="160" fill="#666666">可发表空白</text>
+    <!-- 1 -->
+    <rect x="20" y="182" width="170" height="66" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="210" text-anchor="middle" font-weight="700">1 桨叶</text>
+    <rect x="194" y="182" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="208">逐桨 G6.3 动平衡(先做)+ 桨毂克级 CPVA</text><text x="208" y="228" fill="#666666">1P∝Ω² 最大低频源;CPVA 转速自适应跟踪 2/rev</text>
+    <rect x="768" y="182" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="210" fill="#444444">残余≈6 g·mm;汽车 1kg 摆消阶次</text><text x="780" y="230" fill="#666666">创新件</text>
+    <!-- 2 -->
+    <rect x="20" y="252" width="170" height="60" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="278" text-anchor="middle" font-weight="700">2 桨夹</text>
+    <rect x="194" y="252" width="470" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="278">对称化(CG 上轴)+ 折叠桨铰链碟簧预载消隙</text><text x="208" y="296" fill="#666666">舵面质量配平 + 锥销消隙思想</text>
+    <rect x="768" y="252" width="212" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="284" fill="#444444">消装配附加 1P</text>
+    <!-- 3 -->
+    <rect x="20" y="316" width="170" height="66" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="344" text-anchor="middle" font-weight="700">3 电机转子/轴承</text>
+    <rect x="194" y="316" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="342">anticogging 标定 + FOC 选型 + 轴承 C0 游隙</text><text x="208" y="362" fill="#666666">零机械代价消电磁阶次;游隙消隙防 LCO</text>
+    <rect x="768" y="316" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="344" fill="#444444">齿槽 −69%;消 6 阶换相族</text>
+    <!-- 4 -->
+    <rect x="20" y="386" width="170" height="72" fill="#ffe3d1" stroke="#f47230" stroke-width="2"/><text x="105" y="414" text-anchor="middle" font-weight="700" fill="#b34a12">4 电机座 ★</text>
+    <rect x="194" y="386" width="470" height="72" fill="#fff8f3" stroke="#f47230"/><text x="208" y="412">6DOF 解耦布置 + 散热兼容黏弹性垫(fn≈100–200 Hz)</text><text x="208" y="432" fill="#666666">轴向保刚性(whirl 约束),切向/滚转解耦;双频段逻辑小型化</text>
+    <rect x="768" y="386" width="212" height="72" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="414" fill="#444444">直升机同位置 90–99%</text><text x="780" y="434" fill="#666666">小型化目标>50%</text>
+    <!-- 5 -->
+    <rect x="20" y="462" width="170" height="72" fill="#ffe3d1" stroke="#f47230" stroke-width="2"/><text x="105" y="490" text-anchor="middle" font-weight="700" fill="#b34a12">5 机臂碳管 ★</text>
+    <rect x="194" y="462" width="470" height="72" fill="#fff8f3" stroke="#f47230"/><text x="208" y="488">中段颗粒填充 + 电机端失谐双 TMD(5–8% 质量比)</text><text x="208" y="508" fill="#666666">镗杆同构;失谐 ±10% 覆盖扫频带;按装机实测模态调谐</text>
+    <rect x="768" y="462" width="212" height="72" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="490" fill="#444444">镗杆 3–5×D→10×D</text><text x="780" y="510" fill="#666666">颗粒阻尼 −50%@5%</text>
+    <!-- 6 -->
+    <rect x="20" y="538" width="170" height="72" fill="#ffe3d1" stroke="#e8894c" stroke-width="2" stroke-dasharray="6 3"/><text x="105" y="566" text-anchor="middle" font-weight="700" fill="#b34a12">6 折叠铰链 ★</text>
+    <rect x="194" y="538" width="470" height="72" fill="#ffffff" stroke="#e8894c" stroke-dasharray="6 3"/><text x="208" y="564">锥销/涨套消隙 + 黏弹性阻尼衬套 + free-play 磨损极限表</text><text x="208" y="584" fill="#666666">间隙=刚度退化=LCO;"越飞越抖"正反馈的根治点</text>
+    <rect x="768" y="538" width="212" height="72" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="566" fill="#444444">AC 25.629-1C 方法论</text><text x="780" y="586" fill="#666666">定性重大,需装机对比</text>
+    <!-- 7 -->
+    <rect x="20" y="614" width="170" height="60" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="640" text-anchor="middle" font-weight="700">7 锁紧结构</text>
+    <rect x="194" y="614" width="470" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="640">预紧窗口化(非越紧越好)+ 阻尼垫圈 + 螺纹胶</text><text x="208" y="658" fill="#666666">结合部占整机阻尼>90%</text>
+    <rect x="768" y="614" width="212" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="644" fill="#444444">零增重提整机阻尼</text>
+    <!-- 8 -->
+    <rect x="20" y="678" width="170" height="60" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="704" text-anchor="middle" font-weight="700">8 臂-身连接件</text>
+    <rect x="194" y="678" width="470" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="704">液压衬套式连接垫 + 圆角加筋(疲劳首位)</text><text x="208" y="722" fill="#666666">汇流节点,兼做测点/健康监测位</text>
+    <rect x="768" y="678" width="212" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="708" fill="#444444">汽车控制臂衬套缩尺</text>
+    <!-- 9 -->
+    <rect x="20" y="742" width="170" height="66" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="770" text-anchor="middle" font-weight="700">9 中框/中心板</text>
+    <rect x="194" y="742" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="768">低振区布局(先做)+ 双层碳板黏弹性芯约束层</text><text x="208" y="788" fill="#666666">FRF 选位零成本;开孔局部复核模态</text>
+    <rect x="768" y="742" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="770" fill="#444444">聚合物混凝土 4–10× 的轻量版</text>
+    <!-- 10 -->
+    <rect x="20" y="812" width="170" height="66" fill="#fdf1e8" stroke="#e7e7e7"/><text x="105" y="840" text-anchor="middle" font-weight="700">10 大质量块</text>
+    <rect x="194" y="812" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="838">电池"调谐安装"(软带+垫)+ 满/亏电双状态复核</text><text x="208" y="858" fill="#666666">最大可控质量=天然 TMD;脚架隔振、GPS 杆配重</text>
+    <rect x="768" y="812" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="840" fill="#444444">适航"临界燃油"思想</text>
+    <!-- 11 -->
+    <rect x="20" y="882" width="170" height="60" fill="#e8f6f1" stroke="#e7e7e7"/><text x="105" y="908" text-anchor="middle" font-weight="700">11 前后臂耦合</text>
+    <rect x="194" y="882" width="470" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="908">前后臂撑杆互连 + 前后相位差设置</text><text x="208" y="926" fill="#666666">提反对称(俯仰)模态频率;拍频转抵消</text>
+    <rect x="768" y="882" width="212" height="60" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="912" fill="#444444">撑杆 +120% 频率类比</text>
+    <!-- 12 -->
+    <rect x="20" y="946" width="170" height="66" fill="#e8f6f1" stroke="#e7e7e7"/><text x="105" y="974" text-anchor="middle" font-weight="700">12 四臂整体</text>
+    <rect x="194" y="946" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="972">整机 Campbell 图 + 飞控转速禁区(洗衣机式快速穿越)</text><text x="208" y="992" fill="#666666">纯软件零重量;悬停配平转速避开 BPF-模态交点</text>
+    <rect x="768" y="946" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="974" fill="#444444">SLD 百年实践;文献空白</text>
+    <!-- 13 -->
+    <rect x="20" y="1016" width="170" height="66" fill="#f7f7f7" stroke="#e7e7e7"/><text x="105" y="1044" text-anchor="middle" font-weight="700">13 IMU/FMU/载荷</text>
+    <rect x="194" y="1016" width="470" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="208" y="1042">惯组频率窗口法(fn=45–100 Hz, ζ=0.1–0.3)+ 陷波 6dB/60° 裕度</text><text x="208" y="1062" fill="#666666">抑振动整流(VRE);与 M400 云台 8 减振球同思想</text>
+    <rect x="768" y="1016" width="212" height="66" fill="#ffffff" stroke="#e7e7e7"/><text x="780" y="1044" fill="#444444">航空惯组现成规范</text>
+  </g>
+
+  <!-- 底部:落地顺序 -->
+  <rect x="20" y="1100" width="960" height="118" rx="10" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="40" y="1128" font-size="14" font-weight="700" fill="#191919">落地顺序(单机 6 周试验台,每步只改一个变量并复测谱)</text>
+  <text x="40" y="1152" font-size="12" fill="#444444">W1 基线模态+悬停谱(建 Campbell 图)→ W2 动平衡+预紧窗口+低振区布局+IMU 垫 → W3 油门禁速带上线</text>
+  <text x="40" y="1174" font-size="12" fill="#444444">→ W4 颗粒填充+铰链消隙阻尼套 → W5 失谐双 TMD+电池调谐 → W6 电机座黏弹性垫 → 之后 CPVA/相位协调/微液阻(论文级)</text>
+  <text x="40" y="1198" font-size="11" fill="#666666">注:任何结构修改后必须重做模态校核(+2562% 反例警示);推荐基于文献锚点+特征类比,均需装机验证。</text>
+</svg>

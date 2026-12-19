@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="780" viewBox="0 0 960 780" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="780" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#191919">频谱全景对比:直升机(线谱·已治理)vs 多旋翼(宽带·未治理)</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#666666">对数频率轴;条带=该类激励/模态出现的频率范围。数据出处见文末(机型换算:D2-2 / E2-2 / B1)</text>
+
+  <!-- 共振重叠区(背景) -->
+  <rect x="410" y="95" width="42" height="565" fill="#f2f2f2" stroke="#c2c2c2" stroke-dasharray="4 3"/>
+  <rect x="541" y="95" width="102" height="565" fill="#f2f2f2" stroke="#c2c2c2" stroke-dasharray="4 3"/>
+  <text x="431" y="654" text-anchor="middle" font-size="11" fill="#666666">重叠区B</text>
+  <text x="592" y="654" text-anchor="middle" font-size="11" fill="#666666">重叠区A</text>
+
+  <!-- 网格线 -->
+  <g stroke="#e7e7e7" stroke-width="1">
+    <line x1="201" y1="95" x2="201" y2="672"/><line x1="371" y1="95" x2="371" y2="672"/>
+    <line x1="541" y1="95" x2="541" y2="672"/><line x1="711" y1="95" x2="711" y2="672"/>
+    <line x1="881" y1="95" x2="881" y2="672"/>
+  </g>
+
+  <!-- Lane 1: 直升机 -->
+  <text x="140" y="104" text-anchor="end" font-size="14" font-weight="700" fill="#1757ac">直升机激励</text>
+  <text x="150" y="104" font-size="12" fill="#666666">恒转速 → 位置固定的线谱;机舱 ~0.1 g(数十年治理)</text>
+  <g fill="#257de0">
+    <rect x="309" y="118" width="52" height="24" rx="4"/>
+    <rect x="411" y="150" width="31" height="24" rx="4"/>
+    <rect x="462" y="182" width="31" height="24" rx="4"/>
+    <rect x="550" y="214" width="122" height="24" rx="4"/>
+    <rect x="622" y="246" width="259" height="24" rx="4"/>
+  </g>
+  <g font-size="12" fill="#444444" text-anchor="end">
+    <text x="140" y="134">1/rev 不平衡</text>
+    <text x="140" y="166">N/rev 主线谱</text>
+    <text x="140" y="198">2N/rev</text>
+    <text x="140" y="230">尾桨 N/rev</text>
+    <text x="140" y="262">齿轮啮合 GMF</text>
+  </g>
+  <g font-size="11" fill="#666666">
+    <text x="367" y="134">4.3–8.8 Hz</text>
+    <text x="448" y="166">17–26 Hz</text>
+    <text x="500" y="198">34–53 Hz</text>
+    <text x="678" y="230">113–595 Hz</text>
+    <text x="887" y="262">0.3–数十 kHz</text>
+  </g>
+
+  <!-- Lane 2: 多旋翼 -->
+  <text x="140" y="320" text-anchor="end" font-size="14" font-weight="700" fill="#b34a12">多旋翼激励</text>
+  <text x="150" y="320" font-size="12" fill="#666666">变转速 → 扫频宽带;机架 0.1–0.5 g(基本未治理)</text>
+  <g fill="#f47230">
+    <rect x="150" y="334" width="288" height="24" rx="4"/>
+    <rect x="432" y="366" width="129" height="24" rx="4"/>
+    <rect x="541" y="398" width="102" height="24" rx="4"/>
+    <rect x="659" y="430" width="81" height="24" rx="4"/>
+    <rect x="804" y="462" width="19" height="24" rx="4"/>
+  </g>
+  <g font-size="12" fill="#444444" text-anchor="end">
+    <text x="140" y="350">拍频(1P/BPF)</text>
+    <text x="140" y="382">1P 不平衡</text>
+    <text x="140" y="414">BPF 气动干扰</text>
+    <text x="140" y="446">电磁阶次</text>
+    <text x="140" y="478">换相纹波</text>
+  </g>
+  <g font-size="11" fill="#666666">
+    <text x="444" y="350">0.5–25 Hz</text>
+    <text x="567" y="382">23–133 Hz</text>
+    <text x="649" y="414">100–400 Hz</text>
+    <text x="746" y="446">0.5–1.5 kHz</text>
+    <text x="829" y="478">3.6–4.6 kHz</text>
+  </g>
+  <line x1="823" y1="498" x2="870" y2="498" stroke="#f47230" stroke-width="2"/>
+  <polygon points="878,498 866,493 866,503" fill="#f47230"/>
+  <text x="884" y="502" font-size="11" fill="#666666">PWM 30–60 kHz(结构频带外)</text>
+
+  <!-- Lane 3: 结构模态 -->
+  <text x="140" y="536" text-anchor="end" font-size="14" font-weight="700" fill="#00775e">四旋翼结构模态</text>
+  <text x="150" y="536" font-size="12" fill="#666666">阻尼比 0.7–1.6% → 共振放大 1/2ζ ≈ 30–70 倍</text>
+  <g fill="#00b894">
+    <rect x="410" y="550" width="42" height="24" rx="4"/>
+    <rect x="557" y="582" width="6" height="24" rx="3"/>
+    <rect x="529" y="614" width="152" height="24" rx="4"/>
+  </g>
+  <g font-size="12" fill="#444444" text-anchor="end">
+    <text x="140" y="566">F450 臂一阶*</text>
+    <text x="140" y="598">机臂一阶(组件)</text>
+    <text x="140" y="630">整机前 7 阶模态</text>
+  </g>
+  <g font-size="11" fill="#666666">
+    <text x="458" y="566">~17–30 Hz</text>
+    <text x="569" y="598">~130 Hz</text>
+    <text x="687" y="630">86–672 Hz</text>
+  </g>
+
+  <!-- X 轴 -->
+  <line x1="150" y1="672" x2="881" y2="672" stroke="#c2c2c2" stroke-width="1.5"/>
+  <g font-size="11" fill="#666666" text-anchor="middle">
+    <text x="150" y="694">0.5</text><text x="201" y="694">1</text><text x="371" y="694">10</text>
+    <text x="541" y="694">100</text><text x="711" y="694">1000</text><text x="881" y="694">10000</text>
+    <text x="516" y="716" fill="#444444">频率(Hz,对数刻度)</text>
+  </g>
+
+  <!-- 注释 -->
+  <text x="150" y="742" font-size="11" fill="#666666">重叠区A(100–400 Hz):多旋翼 BPF 气动干扰带 ∩ 整机模态带 → 悬停共振放大;重叠区B(17–30 Hz):大桨 1P ∩ 低阶整机弯曲模态。</text>
+  <text x="150" y="760" font-size="11" fill="#666666">*F450 臂一阶来自未经同行评审的预印本(引用前需核实)。5 寸/15 寸机悬停转速为估算值(标注于 E2-2 表);直升机换算自 D2-2 机型表;结构模态引自 Verbeke 2016。</text>
+</svg>

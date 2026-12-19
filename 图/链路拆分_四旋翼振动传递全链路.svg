@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="2180" viewBox="0 0 940 2180" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="940" height="2180" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="23" font-weight="700" fill="#191919">四旋翼振动传递全链路拆分:从空气到输出</text>
+  <text x="470" y="61" text-anchor="middle" font-size="12.5" fill="#666666">每个环节:引入什么振动 / 动力学特性 / 减振选项(⚡=激励注入点;[借鉴]=跨领域方案,详见《跨领域减振方案借鉴.md》)</text>
+
+  <!-- ========== 激励层 ========== -->
+  <rect x="40" y="80" width="860" height="120" rx="10" fill="#f7f7f7" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="60" y="105" font-size="15" font-weight="700" fill="#444444">⚡ 0. 空气 ↔ 桨叶气动作用(最外层输入)</text>
+  <text x="60" y="128" font-size="12" fill="#444444">· 悬停:相邻旋翼尾流掺混(桨尖间距&lt;0.2D → 推力波动 2–4×,N/rev 周期)+ 残余入流湍流/地面效应</text>
+  <text x="60" y="148" font-size="12" fill="#444444">· 前飞:斜流入流不均 → 1P 面内载荷(方位 90° 峰/270° 谷),入流角越大越强;2 叶桨大入流角下 2×BPF 可反超 BPF</text>
+  <text x="60" y="171" font-size="12" fill="#666666">减振选项:桨间距≥0.75D(结构不允许→只能下游治理)/ 前飞姿态与转速管理;直升机对照:悬停无相邻旋翼干扰</text>
+
+  <line x1="470" y1="200" x2="470" y2="225" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="470,233 463,220 477,220" fill="#c2c2c2"/>
+
+  <!-- ========== 单臂链路容器 ========== -->
+  <rect x="40" y="238" width="860" height="1310" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="60" y="264" font-size="15" font-weight="700" fill="#b34a12">单臂链路(以一条臂为例:桨 → 电机 → 机臂 → 中框)</text>
+
+  <!-- 1 桨叶 -->
+  <rect x="70" y="280" width="800" height="112" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="304" font-size="13.5" font-weight="700" fill="#191919">⚡ 1. 桨叶(柔性体,第一放大环节)</text>
+  <text x="90" y="326" font-size="12" fill="#444444">· 特性:质量不平衡 1P 离心力 ∝ Ω²(8寸桨 0.1→5.9 N @500→4000 rpm;&lt;2% 质量缺陷即可测);大桨气弹(29寸 &gt;3600 rpm 实测发作)</text>
+  <text x="90" y="346" font-size="12" fill="#444444">· 减振:逐桨动平衡(ISO 21940 工序)[借鉴:发动机/传动轴动平衡]、压电分流桨叶(直升机摆振阻尼器类比)、桨叶频率配置</text>
+  <text x="90" y="368" font-size="12" fill="#666666">· 直升机对照:复合材料铺层调频 + 出厂/外场 track &amp; balance</text>
+
+  <!-- 2 桨夹 -->
+  <rect x="70" y="402" width="800" height="92" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="426" font-size="13.5" font-weight="700" fill="#191919">⚡ 2. 桨夹 / 桨压帽(桨-电机接口)</text>
+  <text x="90" y="448" font-size="12" fill="#444444">· 特性:接口偏心/端面跳动叠加为附加 1P;折叠桨此处还有铰链间隙(定量文献空白);刚性直传无衰减</text>
+  <text x="90" y="470" font-size="12" fill="#666666">· 减振:同心度公差控制、动平衡垫片、桨夹轻量化(降低端部质量→机臂频率上移)</text>
+
+  <!-- 3 电机转子 -->
+  <rect x="70" y="504" width="800" height="112" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="528" font-size="13.5" font-weight="700" fill="#191919">⚡ 3. 电机转子(外转子壳)</text>
+  <text x="90" y="550" font-size="12" fill="#444444">· 特性:电磁阶次线 = 极对数×转频(7×/14× 齿槽/磁阻)与换相纹波 6×极对数×转频(42×),不随工况变、只随转速移;转子残余不平衡</text>
+  <text x="90" y="570" font-size="12" fill="#444444">· 减振:anticogging 位置补偿(-69%)、FOC 替代六步换相、转子动平衡</text>
+  <text x="90" y="592" font-size="12" fill="#666666">· 直升机对照:发动机谐波经主减+隔振衰减;四旋翼电磁激励零衰减直连</text>
+
+  <!-- 4 轴承气隙 -->
+  <rect x="70" y="626" width="800" height="92" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="650" font-size="13.5" font-weight="700" fill="#191919">4. 轴承 + 气隙 → 电机定子-机壳(转子到静子的两条路径)</text>
+  <text x="90" y="672" font-size="12" fill="#444444">· 特性:机械路径(轴承,缺陷频率 BPFO/BPFI/BSF 为高频线谱,健康时低)+ 电磁路径(径向磁拉力波动);定子铁芯-绕组内阻尼高于结构件</text>
+  <text x="90" y="694" font-size="12" fill="#666666">· 减振:轴承预紧与选型、FOC 平滑磁拉力;此环节主要为"透传"性质</text>
+
+  <!-- 5 电机座 -->
+  <rect x="70" y="728" width="800" height="112" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+  <text x="90" y="752" font-size="13.5" font-weight="700" fill="#b34a12">5. 电机座(安装法兰)——★ 全链最佳隔振插入点</text>
+  <text x="90" y="774" font-size="12" fill="#444444">· 特性:螺栓刚性连接 = 全部激励(1P/N·rev/电磁/拍频)无衰减直入机臂;直升机同位置是 LIVE/DAVI 隔振层(N/rev 隔振 90–99%)</text>
+  <text x="90" y="794" font-size="12" fill="#444444">· 减振:黏弹性隔振垫、小型反共振/液阻悬置 [借鉴:汽车液阻发动机悬置]——注意与控制带宽权衡(隔振太软影响姿态响应)</text>
+  <text x="90" y="816" font-size="12" fill="#666666">· 现状:商品机仅 IMU/云台有隔振垫,电机座普遍裸连</text>
+
+  <!-- 6 机臂 -->
+  <rect x="70" y="850" width="800" height="130" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+  <text x="90" y="874" font-size="13.5" font-weight="700" fill="#b34a12">6. 机臂碳管(悬臂梁)——★ 核心"共振放大器"</text>
+  <text x="90" y="896" font-size="12" fill="#444444">· 特性:一阶弯曲 130 Hz(夹持组件级)/整机臂 17–30 Hz(F450 级,预印本待核);模态阻尼比 0.72–1.58% → 共振放大 1/2ζ ≈ 30–70 倍;激励带与模态带重叠(频谱图重叠区 A/B)</text>
+  <text x="90" y="916" font-size="12" fill="#444444">· 减振:交叉撑杆(扭转频率 +120%)[借鉴:建筑/桥梁斜撑]、颗粒冲击阻尼器(-50% @5% 质量)、翼型罩变截面(-42%~ -90%,警惕 +2562% 反例)</text>
+  <text x="90" y="936" font-size="12" fill="#444444">· 减振(续):内嵌调谐质量阻尼器 TMD [借鉴:镗杆 TMD]、碳管内填充阻尼材料 [借鉴:机床聚合物混凝土/填充床身]、铺层优化</text>
+  <text x="90" y="958" font-size="12" fill="#666666">· 直升机对照:大梁/机身有频率规划(Reichert Fig.7 频率配置图)+ 阻尼器体系</text>
+
+  <!-- 7 锁紧结构 -->
+  <rect x="70" y="990" width="800" height="92" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="1014" font-size="13.5" font-weight="700" fill="#191919">7. 机臂锁紧结构(夹持端)</text>
+  <text x="90" y="1036" font-size="12" fill="#444444">· 特性:夹持刚度 = 悬臂梁的边界条件(夹不紧 = 有效长度变长 → 频率下移 + 非线性);装配松动 → 非同步谱线(Lostaunau 2024 诊断指纹)</text>
+  <text x="90" y="1058" font-size="12" fill="#666666">· 减振:夹持长度/面压设计、阻尼套筒、定期复紧扭矩 [借鉴:飞机舵面 free-play 公差管理]</text>
+
+  <!-- 8 连接件 -->
+  <rect x="70" y="1092" width="800" height="92" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="1116" font-size="13.5" font-weight="700" fill="#191919">8. 机臂-中框连接件</text>
+  <text x="90" y="1138" font-size="12" fill="#444444">· 特性:四臂交变载荷的汇聚节点;大型机实测疲劳失效首位位置(焊缝开裂/螺栓松动,Chen 2023);OTPA 实测 Z 向传递最强</text>
+  <text x="90" y="1160" font-size="12" fill="#666666">· 减振:连接件加阻尼(黏弹性夹层)、加筋提高局部刚度、防松设计(Loctite/双螺母)</text>
+
+  <!-- 9 中框 -->
+  <rect x="70" y="1194" width="800" height="112" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="1218" font-size="13.5" font-weight="700" fill="#191919">9. 中框 / 中心板(振动汇流点)</text>
+  <text x="90" y="1240" font-size="12" fill="#444444">· 特性:四臂振动在此叠加(含拍频干涉);板上振动幅值分布不均匀(Verbeke 2016 中心板 FRF 分布图 → 存在"低振动区");部分构型中心有通管/立柱(附加路径)</text>
+  <text x="90" y="1260" font-size="12" fill="#444444">· 减振:敏感设备(FMU/IMU)按 FRF 图选低振区安装、板厚/夹层材料阻尼 [借鉴:机床聚合物混凝土]</text>
+  <text x="90" y="1284" font-size="12" fill="#666666">· 直升机对照:机身有 ADS-27A 振动规范 + 设备安装隔振标准</text>
+
+  <!-- 10 电池等 -->
+  <rect x="70" y="1316" width="800" height="112" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="90" y="1340" font-size="13.5" font-weight="700" fill="#191919">⚡ 10. 挂接大质量块(电池 / 脚架 / 云台 / 载荷)</text>
+  <text x="90" y="1362" font-size="12" fill="#444444">· 特性:电池=中心板上的集中质量 → 改变整机模态,位置得当时天然 TMD(可利用!);脚架=悬挂质量 + 着陆冲击输入;云台/相机已有隔振球</text>
+  <text x="90" y="1382" font-size="12" fill="#444444">· 减振:电池位置/连接刚度优化(当调谐质量用)[借鉴:飞机舵面质量配平]、脚架与主体隔振、载荷接口 free-play 控制</text>
+  <text x="90" y="1406" font-size="12" fill="#666666">· 注:每个新增质量块都会移动整机模态——加件后必须重新做模态校核(Tofan 反例教训)</text>
+
+  <line x1="470" y1="1548" x2="470" y2="1573" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="470,1581 463,1568 477,1568" fill="#c2c2c2"/>
+
+  <!-- ========== 耦合扩展 ========== -->
+  <rect x="40" y="1594" width="860" height="180" rx="10" fill="#e8f6f1" stroke="#00b894" stroke-width="1.5"/>
+  <text x="60" y="1620" font-size="15" font-weight="700" fill="#00775e">耦合扩展:单臂 → 双臂对 → 四臂 → 整机(弹性耦合经中心板发生)</text>
+  <text x="80" y="1648" font-size="12.5" fill="#444444">· 前-后 / 左-右臂对:中心板弹性耦合使单臂模态分裂为对称/反对称模态对(实测例:71.2/82.2 Hz、93.7/117.6 Hz,Akyıldız 2020)</text>
+  <text x="80" y="1672" font-size="12.5" fill="#444444">· 四臂整机:整机模态 86–672 Hz,与 1P/BPF 激励带重叠(见频谱全景图重叠区 A/B);各电机相位随机 → 非平稳宽带</text>
+  <text x="80" y="1696" font-size="12.5" fill="#444444">· 减振:相邻臂撑杆互连(Chen 2023 建议)、整机频率规划(Tullu 准则:最低阶固有频率 > 最大激励频率)</text>
+  <text x="80" y="1724" font-size="12.5" fill="#666666">· 直升机对照:整机级频率图 + 摆式吸振器/隔振器按 N/rev 统一调谐</text>
+
+  <line x1="470" y1="1774" x2="470" y2="1799" stroke="#c2c2c2" stroke-width="2"/>
+  <polygon points="470,1807 463,1794 477,1794" fill="#c2c2c2"/>
+
+  <!-- ========== 输出层 ========== -->
+  <rect x="40" y="1818" width="860" height="130" rx="10" fill="#f7f7f7" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="60" y="1844" font-size="15" font-weight="700" fill="#444444">输出端:振动的三类后果</text>
+  <text x="80" y="1872" font-size="12.5" fill="#444444">· 传感器:IMU 噪声/饱和 → 姿态估计退化(ArduPilot 合格线:合成加速度 &lt;30 m/s²;某机 50% 推力实测 2.8 g@300 Hz);载荷(粒子计数器/相机)精度下降</text>
+  <text x="80" y="1896" font-size="12.5" fill="#444444">· 结构:电机座与臂-身连接处疲劳(大型机焊缝开裂首因);锁紧松动 → 振动加速恶化的正反馈</text>
+  <text x="80" y="1920" font-size="12.5" fill="#444444">· 控制:拍频落在姿态环带宽附近 → 与控制环耦合风险</text>
+
+  <!-- ========== 直升机对照条 ========== -->
+  <rect x="40" y="1980" width="860" height="170" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="60" y="2006" font-size="15" font-weight="700" fill="#1757ac">同链路的直升机做法(逐环节对照,详见《可视化_直升机篇》)</text>
+  <text x="80" y="2034" font-size="12.5" fill="#444444">桨叶:复材调频+出厂/外场动平衡 → 桨毂:挥舞/摆振铰释放+摆振阻尼器+摆式吸振器 → 变距:自动倾斜器+HHC(0.25→0.04 g)</text>
+  <text x="80" y="2058" font-size="12.5" fill="#444444">传动:主减 81:1(GMF 治理:齿轮修形/隔声)→ 机身接口:DAVI/LIVE 反共振隔振(90–99%)→ 机身:频率规划+ADS-27A 规范</text>
+  <text x="80" y="2086" font-size="12.5" fill="#444444">转速:NR 恒定 → 线谱固定可精确对频(四旋翼变速 → 全链路调谐思路失效,必须转向宽带/阻尼/结构路线)</text>
+  <text x="80" y="2122" font-size="12" fill="#666666">数据出处:A/B/C/D/E 文献调研文件;⚡ 标记 = 该环节自身引入激励;★ = 减振干预优先级最高的两个环节</text>
+</svg>

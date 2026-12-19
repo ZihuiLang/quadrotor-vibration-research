@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="2480" viewBox="0 0 980 2480" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="2480" fill="#ffffff"/>
+  <text x="490" y="36" text-anchor="middle" font-size="23" font-weight="700" fill="#191919">四旋翼振动链路 v2:完整部件清单 × 每部件特征(以折叠臂机架为范本)</text>
+  <text x="490" y="61" text-anchor="middle" font-size="12.5" fill="#666666">链路对齐 DJI M400 类折叠臂机型;每框:部件 → 特征标签(运动/受力/变速行为/接口)→ 特征匹配的同类设备(方案出处见方案库)</text>
+
+  <!-- ===== 界面层 ===== -->
+  <rect x="30" y="80" width="920" height="120" rx="10" fill="#f7f7f7" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="50" y="105" font-size="15" font-weight="700" fill="#444444">⚡ 0. 空气 ↔ 桨叶气动界面(最外层输入)</text>
+  <text x="50" y="128" font-size="12" fill="#444444">· 特征:周期性气动载荷(N/rev,悬停 2–4× 推力波动)+ 前飞斜流 1P 面内载荷;随姿态/桨间距/风界变化</text>
+  <text x="50" y="150" font-size="12" fill="#444444">· 特征匹配设备:风机叶片入流湍流(1P/3P)| 直升机前行/后行不对称 | 涡桨滑流</text>
+  <text x="50" y="175" font-size="12" fill="#666666">→ 类比方案:风机独立变距/叶根阻尼、直升机高阶变距(变桨构型才可用)</text>
+
+  <!-- ===== 旋转段 ===== -->
+  <rect x="30" y="215" width="920" height="700" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="50" y="241" font-size="15" font-weight="700" fill="#b34a12">旋转段(随桨一起转的部件:桨叶 → 桨夹 → 电机转子)</text>
+
+  <rect x="60" y="258" width="860" height="150" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+  <text x="80" y="282" font-size="14" font-weight="700" fill="#b34a12">⚡ 1. 桨叶</text>
+  <text x="80" y="305" font-size="12" fill="#444444">· 特征标签:高速旋转(2000–15000 rpm)| 受单方向较大力(推力+离心张紧)| 变速时产生挥舞与摆振(气弹耦合)</text>
+  <text x="80" y="327" font-size="12" fill="#444444">  | 轻质柔性(低阻尼)| 注塑公差→残余不平衡 | 2 叶定距无铰链</text>
+  <text x="80" y="352" font-size="12" fill="#444444">· 特征匹配设备:发动机涡轮/压气机叶片(高速+气弹+叶尖摩擦阻尼器)| 风机叶片(变转速+1P/3P+叶根阻尼/调频)</text>
+  <text x="80" y="374" font-size="12" fill="#444444">  | 直升机桨叶(铰链释放+调频+配平)| 洗衣机偏心转子(自动平衡)</text>
+  <text x="80" y="398" font-size="12" fill="#666666">→ 类比方案:叶片干摩擦阻尼器、桨叶频率配置(调频图)、逐桨动平衡、CPVA 桨毂离心摆(变速自适应)</text>
+
+  <rect x="60" y="420" width="860" height="110" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="444" font-size="14" font-weight="700" fill="#191919">⚡ 2. 桨夹 / 桨压帽(含折叠桨铰链)</text>
+  <text x="80" y="467" font-size="12" fill="#444444">· 特征标签:旋转接口件 | 偏心叠加源(安装偏心跳动)| 折叠桨铰链=附加自由度+间隙 | 离心力锁直</text>
+  <text x="80" y="489" font-size="12" fill="#444444">· 特征匹配设备:发动机飞轮/联轴器(端面跳动管理)| 汽车传动轴万向节(平衡工艺)</text>
+  <text x="80" y="513" font-size="12" fill="#666666">→ 类比方案:G 级动平衡验收(ISO 21940)、配平垫片、铰链预载与公差</text>
+
+  <rect x="60" y="542" width="860" height="150" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+  <text x="80" y="566" font-size="14" font-weight="700" fill="#b34a12">⚡ 3. 电机转子(外转子壳)+ 轴承 + 定子</text>
+  <text x="80" y="589" font-size="12" fill="#444444">· 特征标签:高速旋转 | 电磁阶次激励(7×/14×/42×,随转速平移)| 旋转→静止界面(轴承+气隙两条路径)</text>
+  <text x="80" y="611" font-size="12" fill="#444444">  | 变速时阶次扫频 | 转子自身残余不平衡 | 轴承游隙=内部间隙</text>
+  <text x="80" y="636" font-size="12" fill="#444444">· 特征匹配设备:机床主轴(轴承预紧"刚度-阻尼-发热"三角)| HDD 转子(流体动压轴承 FDB 消振动)</text>
+  <text x="80" y="658" font-size="12" fill="#444444">  | 洗衣机转子(流体平衡环自动抵消偏心)| 电动工具高速转子</text>
+  <text x="80" y="682" font-size="12" fill="#666666">→ 类比方案:FDB/预紧轴承选型、anticogging(-69%)/FOC、平衡环思想(克级流体/颗粒环)</text>
+
+  <rect x="60" y="704" width="860" height="100" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="728" font-size="14" font-weight="700" fill="#191919">⚡ 4. 电机定子/机壳 + 电机座(散热结构)</text>
+  <text x="80" y="751" font-size="12" fill="#444444">· 特征标签:静止 | 双路径受激(轴承机械+气隙电磁)| 机壳兼散热(约束隔振垫选型)| ★全链最佳隔振插入点</text>
+  <text x="80" y="773" font-size="12" fill="#444444">· 特征匹配设备:汽车/飞机发动机悬置(液阻/橡胶)| 机床主轴箱-床身接口 | 电机端盖阻尼设计</text>
+  <text x="80" y="793" font-size="12" fill="#666666">→ 类比方案:液阻悬置双频段逻辑小型化、能量法 6DOF 解耦、散热兼容的黏弹性垫</text>
+
+  <!-- ===== 静止结构段 ===== -->
+  <rect x="30" y="930" width="920" height="900" rx="10" fill="#fdf1e8" stroke="#f47230" stroke-width="1.5"/>
+  <text x="50" y="956" font-size="15" font-weight="700" fill="#b34a12">静止结构段(机臂 → 折叠铰链 → 锁紧 → 中框)</text>
+
+  <rect x="60" y="973" width="860" height="150" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+  <text x="80" y="997" font-size="14" font-weight="700" fill="#b34a12">5. 机臂碳管外段(电机端)</text>
+  <text x="80" y="1020" font-size="12" fill="#444444">· 特征标签:悬臂梁+端部集中质量(电机+桨)| 低刚度(整机臂一阶 17–130 Hz)| 低阻尼(0.72–1.58%→放大 30–70×)</text>
+  <text x="80" y="1042" font-size="12" fill="#444444">  | 空腔结构(可填充)| 变速激励扫频扫过其模态 | Z 向(推力方向)响应最强</text>
+  <text x="80" y="1067" font-size="12" fill="#444444">· 特征匹配设备:机床镗杆(悬臂+端部刀头,几何完全同构!内藏 TMD 后悬伸 3–5×D→10×D)| 建筑悬臂/桥梁(拉索阻尼器)</text>
+  <text x="80" y="1089" font-size="12" fill="#444444">  | 机床立柱空腔填充(砂/聚合物)</text>
+  <text x="80" y="1113" font-size="12" fill="#666666">→ 类比方案:内嵌 TMD(10–30 g,靠电机端)、颗粒/砂填充(免调谐宽带)、变截面提刚度、交叉撑杆</text>
+
+  <rect x="60" y="1135" width="860" height="150" rx="6" fill="#ffffff" stroke="#e8894c" stroke-width="2" stroke-dasharray="7 3"/>
+  <text x="80" y="1159" font-size="14" font-weight="700" fill="#b34a12">6. ★折叠铰链 / 转轴 + 锁紧销(臂中段)——被忽视的关键环节</text>
+  <text x="80" y="1182" font-size="12" fill="#444444">· 特征标签:旋转副(展开/折叠用)| 间隙(free-play)集中地 | 预紧销+孔配合 | 磨损→间隙增长→非线性刚度→"越飞越抖"正反馈</text>
+  <text x="80" y="1204" font-size="12" fill="#444444">  | 展开锁紧后仍存在微动 | 折叠臂一阶频率低于刚性臂</text>
+  <text x="80" y="1229" font-size="12" fill="#444444">· 特征匹配设备:飞机舵面铰链(free-play→嗡鸣 LCO,适航按磨损极限管理,AC 25.629-1C)| 起落架折叠机构</text>
+  <text x="80" y="1251" font-size="12" fill="#444444">  | 汽车门铰链磨损管理 | 机床结合部(微滑移阻尼)</text>
+  <text x="80" y="1275" font-size="12" fill="#666666">→ 类比方案:间隙公差表+定期测隙、锥销/涨套消隙、铰链黏弹性阻尼衬套、"间隙=刚度折减"纳入模态核算</text>
+
+  <rect x="60" y="1297" width="860" height="110" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="1321" font-size="14" font-weight="700" fill="#191919">7. 机臂内段 + 锁紧结构(臂-身夹持)</text>
+  <text x="80" y="1344" font-size="12" fill="#444444">· 特征标签:夹持边界条件(决定悬臂频率)| 螺栓/抱箍预紧 | 松动→频率漂移+异步谱线 | 疲劳关键</text>
+  <text x="80" y="1366" font-size="12" fill="#444444">· 特征匹配设备:机床结合部(占整机阻尼>90%、刚度 60–80%!"盯接口不盯材料")| 汽车副车架螺栓接口</text>
+  <text x="80" y="1390" font-size="12" fill="#666666">→ 类比方案:预紧力设在"最大阻尼窗口"、阻尼垫圈/厌氧胶、结合部虚拟材料建模</text>
+
+  <rect x="60" y="1419" width="860" height="110" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="1443" font-size="14" font-weight="700" fill="#191919">8. 臂-机身连接件(力矩汇聚节点)</text>
+  <text x="80" y="1466" font-size="12" fill="#444444">· 特征标签:四臂交变载荷汇流 | 大型机疲劳失效首位(焊缝/螺栓)| Z 向传递最强 | 温升/走线穿孔削弱局部刚度</text>
+  <text x="80" y="1488" font-size="12" fill="#444444">· 特征匹配设备:汽车副车架-车身接口(二级隔振+液压衬套)| 机床床身-立柱结合面</text>
+  <text x="80" y="1512" font-size="12" fill="#666666">→ 类比方案:液压衬套式连接垫、加筋、防松;布点测传递的理想位置</text>
+
+  <rect x="60" y="1541" width="860" height="130" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="1565" font-size="14" font-weight="700" fill="#191919">9. 中框 / 中心板(汇流与分配)+ 内埋走线/立柱</text>
+  <text x="80" y="1588" font-size="12" fill="#444444">· 特征标签:板壳结构 | 振动叠加+拍频干涉地 | 幅值分布不均(存在低振区)| 中心通孔/立柱=附加路径 | 电池仓/设备孔削弱刚度</text>
+  <text x="80" y="1610" font-size="12" fill="#444444">· 特征匹配设备:机床床身(聚合物混凝土阻尼 4–10× 铸铁)| 汽车车身地板(阻尼沥青片)</text>
+  <text x="80" y="1634" font-size="12" fill="#444444">→ 类比方案:中心板聚合物灌注/阻尼约束层、FMU/IMU 按低振区布局(零成本)</text>
+  <text x="80" y="1658" font-size="12" fill="#666666">· 注:M400 类机型的双电池仓/散热风道均在机身——每个开孔都要重新核算局部模态</text>
+
+  <rect x="60" y="1683" width="860" height="125" rx="6" fill="#ffffff" stroke="#f8b58a"/>
+  <text x="80" y="1707" font-size="14" font-weight="700" fill="#191919">⚡ 10. 挂接大质量块:电池 / 脚架 / 云台 / GPS 杆 / 载荷</text>
+  <text x="80" y="1730" font-size="12" fill="#444444">· 特征标签:集中质量改变整机模态 | 电池=天然 TMD(位置可控)| 脚架=悬挂质量+着陆冲击输入 | GPS 杆=细长悬臂 | 云台已有主动稳定</text>
+  <text x="80" y="1752" font-size="12" fill="#444444">· 特征匹配设备:汽车动力总成(悬置对象本体)| 飞机燃油(晃动阻尼+按满/亏油逐状态评估)| 车载激光雷达(敏感件隔振)</text>
+  <text x="80" y="1776" font-size="12" fill="#666666">→ 类比方案:电池软安装(二级隔振+类晃动耗能)、脚架隔振、GPS 杆顶部加小配重/TMD、载荷隔振垫(车载 LiDAR 惯例)</text>
+
+  <!-- ===== 耦合段 ===== -->
+  <rect x="30" y="1845" width="920" height="330" rx="10" fill="#e8f6f1" stroke="#00b894" stroke-width="1.5"/>
+  <text x="50" y="1871" font-size="15" font-weight="700" fill="#00775e">耦合段(经中心板弹性耦合的整机行为)</text>
+
+  <rect x="60" y="1888" width="860" height="118" rx="6" fill="#ffffff" stroke="#7ed6c0"/>
+  <text x="80" y="1912" font-size="13.5" font-weight="700" fill="#191919">11. 前后臂对耦合(俯仰平面)</text>
+  <text x="80" y="1934" font-size="12" fill="#444444">· 特征:前-后臂经中心板反对称耦合 → 俯仰模态对;俯仰机动时前后电机差动=反对称激励;拍频在前后臂间最明显</text>
+  <text x="80" y="1956" font-size="12" fill="#444444">· 匹配设备:汽车动力总成悬置的俯仰解耦(能量法6DOF)| 涡桨双发相位管理</text>
+  <text x="80" y="1980" font-size="12" fill="#666666">→ 方案:前后臂撑杆互连、悬置式解耦布置、synchrophasing 相位差设置</text>
+
+  <rect x="60" y="2018" width="860" height="118" rx="6" fill="#ffffff" stroke="#7ed6c0"/>
+  <text x="80" y="2042" font-size="13.5" font-weight="700" fill="#191919">12. 左右臂对耦合(滚转平面)+ 13. 四臂整体耦合</text>
+  <text x="80" y="2064" font-size="12" fill="#444444">· 特征:左-右对称模态(滚转);四臂整机模态 86–672 Hz,与 1P/BPF 带重叠(频谱图重叠区 A/B);四电机相位随机→非平稳宽带</text>
+  <text x="80" y="2086" font-size="12" fill="#444444">· 匹配设备:汽车整车模态解耦 | 桥梁多阶 TMD(MTMD)| 机床整机动态刚度设计</text>
+  <text x="80" y="2110" font-size="12" fill="#666666">→ 方案:整机频率规划(Tullu 准则)、MTMD、飞控转速禁区(Campbell 图)</text>
+
+  <rect x="60" y="2146" width="860" height="100" rx="6" fill="#ffffff" stroke="#7ed6c0"/>
+  <text x="80" y="2170" font-size="13.5" font-weight="700" fill="#191919">14. 输出敏感件:IMU / 飞控 / 载荷 / 结构疲劳</text>
+  <text x="80" y="2192" font-size="12" fill="#444444">· 特征:高精度敏感件(IMU 带宽受限、抗混叠)| 载荷(光学件)| 疲劳节点(电机座/铰链/连接件)</text>
+  <text x="80" y="2214" font-size="12" fill="#444444">· 匹配设备:惯导/激光雷达隔振(H 域)| 精密仪器主动隔振平台</text>
+  <text x="80" y="2238" font-size="12" fill="#666666">→ 方案:IMU 隔振器选型(fn 与带宽权衡的航空惯例)、载荷主动隔振台、ζ≥1% 验收线+free-play 公差表</text>
+
+  <!-- ===== 底注 ===== -->
+  <rect x="30" y="2195" width="920" height="90" rx="10" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="50" y="2222" font-size="12.5" font-weight="700" fill="#191919">读图要点</text>
+  <text x="50" y="2245" font-size="12" fill="#444444">· 类比逻辑:部件特征标签(运动/受力/变速行为/接口)→ 搜索共享标签的设备 → 引用其成熟方案(详见《部件特征与类比方案库.md》各品类表)</text>
+  <text x="50" y="2267" font-size="12" fill="#444444">· ⚡=自身注入激励;★=优先干预环节(电机座、折叠铰链、机臂);v2 新增:折叠铰链/转轴、前后/左右臂耦合分开、GPS 杆与走线等细节</text>
+</svg>

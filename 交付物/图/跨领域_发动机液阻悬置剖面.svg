@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="640" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">跨领域图版:汽车液阻发动机悬置(Hydraulic Engine Mount)剖面</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#666666">发动机减震的核心部件:橡胶主簧承力 + 液体惯性通道产生频变阻尼 + 解耦膜切换大小振幅工况 —— 一套件实现"低频高阻、高频低刚"</text>
+
+  <!-- ===== 左:剖面图 ===== -->
+  <!-- 上法兰(接发动机) -->
+  <rect x="150" y="90" width="260" height="18" fill="#bfbfbf" stroke="#444444" stroke-width="2"/>
+  <text x="280" y="82" text-anchor="middle" font-size="12" fill="#191919">上法兰 ← 接发动机(激励源)</text>
+  <!-- 橡胶主簧 -->
+  <path d="M 190 108 L 220 170 L 200 170 L 250 235 L 230 235 L 280 300 L 330 235 L 310 235 L 360 170 L 340 170 L 370 108 Z"
+        fill="#f4b28a" stroke="#d95f20" stroke-width="2.5"/>
+  <text x="280" y="205" text-anchor="middle" font-size="11.5" fill="#a34310">橡胶主簧</text>
+  <text x="280" y="220" text-anchor="middle" font-size="10" fill="#a34310">(承静载·提供主刚度)</text>
+  <!-- 上液室 -->
+  <path d="M 200 300 Q 280 268 360 300 L 360 360 Q 280 388 200 360 Z" fill="#cfe4fa" stroke="#257de0" stroke-width="2"/>
+  <text x="280" y="335" text-anchor="middle" font-size="11.5" fill="#14568c">上液室(乙二醇液)</text>
+  <text x="280" y="350" text-anchor="middle" font-size="10" fill="#14568c">受振像泵一样吸/排液</text>
+  <!-- 中间隔板:惯性通道 + 解耦膜 -->
+  <rect x="195" y="388" width="170" height="46" fill="#e8e8e8" stroke="#444444" stroke-width="1.5"/>
+  <!-- 惯性通道(环形蛇形) -->
+  <path d="M 210 398 h 140 a 6 6 0 0 1 6 6 v 4 h -146 v 6 h 146 v 6 h -146"
+        fill="none" stroke="#257de0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 214 394 l 7 -4 l -1.5 5 z" fill="#257de0"/>
+  <text x="383" y="408" font-size="11.5" fill="#14568c">惯性通道(螺旋细管)</text>
+  <text x="383" y="423" font-size="10" fill="#14568c">液体往返共振=大阻尼</text>
+  <!-- 解耦膜 -->
+  <rect x="322" y="412" width="34" height="16" rx="3" fill="#00b894" opacity="0.9"/>
+  <text x="383" y="447" font-size="11.5" fill="#00775e">解耦膜(柔性小孔板)</text>
+  <text x="383" y="462" font-size="10" fill="#00775e">小振幅时旁通·大振幅时关闭</text>
+  <!-- 下液室 -->
+  <path d="M 200 434 Q 280 462 360 434 L 360 486 Q 280 514 200 486 Z" fill="#cfe4fa" stroke="#257de0" stroke-width="2" opacity="0.75"/>
+  <text x="280" y="478" text-anchor="middle" font-size="11.5" fill="#14568c">下液室(补偿容积)</text>
+  <!-- 下法兰(接副车架/车身) -->
+  <rect x="150" y="514" width="260" height="18" fill="#bfbfbf" stroke="#444444" stroke-width="2"/>
+  <text x="280" y="552" text-anchor="middle" font-size="12" fill="#191919">下法兰 → 接副车架/车身(受护结构)</text>
+  <!-- 隔振效果箭头 -->
+  <path d="M 120 120 v 380" stroke="#f47230" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#arrO)"/>
+  <text x="100" y="310" font-size="12" fill="#b34711" transform="rotate(-90 100 310)" text-anchor="middle">振动输入(大幅衰减)→</text>
+  <defs>
+    <marker id="arrO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 右上:两种工况 ===== -->
+  <rect x="560" y="90" width="390" height="180" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="576" y="116" font-size="13.5" font-weight="700" fill="#444444">工况自适应:同一部件·两种行为</text>
+  <text x="576" y="144" font-size="12" fill="#b34711">① 低频·大振幅(怠速抖动/换挡冲击 5–25 Hz)</text>
+  <text x="592" y="164" font-size="11.5" fill="#444444">解耦膜关闭 → 液体全部被迫走惯性通道</text>
+  <text x="592" y="182" font-size="11.5" fill="#444444">液柱往复共振产生大阻尼,把冲击能量耗掉</text>
+  <text x="576" y="212" font-size="12" fill="#00775e">② 高频·小振幅(巡航噪声/路面纹理 &gt;100 Hz)</text>
+  <text x="592" y="232" font-size="11.5" fill="#444444">解耦膜自由旁通 → 液体几乎不流动</text>
+  <text x="592" y="250" font-size="11.5" fill="#444444">动刚度回落到接近纯胶,避免"高频动态硬化"漏振</text>
+
+  <!-- ===== 右中:动刚度-频率特性 ===== -->
+  <rect x="560" y="286" width="390" height="180" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="576" y="312" font-size="13.5" font-weight="700" fill="#444444">动刚度 / 阻尼 vs 频率(示意图)</text>
+  <!-- 坐标 -->
+  <line x1="600" y1="440" x2="920" y2="440" stroke="#999999" stroke-width="1.5"/>
+  <line x1="600" y1="440" x2="600" y2="330" stroke="#999999" stroke-width="1.5"/>
+  <text x="592" y="448" font-size="10" fill="#666666" text-anchor="end">0</text>
+  <text x="920" y="456" font-size="10" fill="#666666" text-anchor="end">频率 f (Hz,对数)</text>
+  <text x="588" y="338" font-size="10" fill="#666666" text-anchor="end" transform="rotate(-90 588 338)">刚度</text>
+  <!-- 纯胶基准 -->
+  <path d="M 600 400 Q 760 396 920 392" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+  <text x="898" y="384" font-size="10" fill="#8a8a8a">纯橡胶悬置(平直)</text>
+  <!-- 液阻悬置:峰+回落 -->
+  <path d="M 600 404 Q 660 400 700 388 Q 750 340 790 352 Q 840 372 920 368" stroke="#f47230" stroke-width="3" fill="none"/>
+  <text x="736" y="330" font-size="10.5" fill="#b34711">惯性通道共振峰(≈20 Hz)</text>
+  <text x="736" y="344" font-size="10" fill="#b34711">高阻尼区·隔低频冲击</text>
+  <text x="838" y="396" font-size="10.5" fill="#00775e">解耦膜旁通区</text>
+  <text x="838" y="410" font-size="10" fill="#00775e">刚度回落·不漏高频</text>
+
+  <!-- ===== 底部:多旋翼映射 ===== -->
+  <rect x="40" y="575" width="910" height="46" rx="8" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
+  <text x="56" y="594" font-size="12" font-weight="700" fill="#14568c">→ 多旋翼映射:</text>
+  <text x="56" y="612" font-size="11.5" fill="#444444">电机座隔振(方案②R2_02)同源逻辑——Z 向(推力静载)用刚性主簧承载;X·Y 面内"压刚剪柔"用橡胶剪切低刚度;对应"解耦"思想:不同方向/频段给不同刚度,一件两用</text>
+</svg>

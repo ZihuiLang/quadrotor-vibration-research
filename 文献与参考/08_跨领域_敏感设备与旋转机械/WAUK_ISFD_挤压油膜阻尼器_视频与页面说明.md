@@ -1,6 +1,6 @@
 # Waukesha Bearings ISFD® 整体式挤压油膜阻尼器(资料条目)
 
-> **状态说明**:官网页面 https://www.waukbearing.com/zh/products/fluid-film-bearings/integral-squeeze-film-damper.html 被站点 WAF 拦截(脚本/无头浏览器/存档站均 403 或超时),未能抓取正文;2026-12-21 用户提供官方动画视频替代。
+> **状态说明**:官网页面 https://www.waukbearing.com/zh/products/fluid-film-bearings/integral-squeeze-film-damper.html 被站点 WAF 拦截(脚本/无头浏览器/存档站均 403 或超时);2026-12-21 用户提供**官方动画视频链接**与**官网页面另存 PDF**(`WAUK_ISFD_官网页面_用户另存.pdf`,6 页,含:领先的振动解决方案/性能优化/移位临界转速降低放大系数等小节)。
 
 ## 官方动画视频(用户提供)
 

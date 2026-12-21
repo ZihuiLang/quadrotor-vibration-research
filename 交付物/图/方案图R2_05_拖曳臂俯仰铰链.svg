@@ -78,8 +78,8 @@
   <text x="836" y="146" font-size="9.5" fill="#b34711">±1.5°</text>
   <!-- 模态 -->
   <line x1="818" y1="178" x2="918" y2="140" stroke="#257de0" stroke-width="2" stroke-dasharray="8 5"/>
-  <text x="770" y="252" font-size="10.5" fill="#257de0">外段+电机 = 拖曳臂:fn≈10 Hz(−90% 目标所需 r≈5@50 Hz), ζ≥0.35</text>
-  <text x="770" y="268" font-size="10.5" fill="#444444">悬停预载平衡后机动摆幅 ±2.2°(预算 ±2.5°);稳态动态行程仅 0.09°</text>
+  <text x="770" y="252" font-size="10.5" fill="#257de0">外段+电机 = 拖曳臂:fn 待实测谱定(10–25 Hz 窗), ζ≥0.3</text>
+  <text x="770" y="268" font-size="10.5" fill="#444444">以 fn=10 Hz 为例:预载后机动摆幅 ±2.2°(预算内);稳态动态行程 0.09°</text>
   <text x="770" y="284" font-size="10.5" fill="#00775e">内段/折叠铰不参与减振 → 原厂折叠交互零改动</text>
   <rect x="616" y="298" width="310" height="42" rx="6" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
   <text x="628" y="316" font-size="10.5" fill="#14568c">与方案②串联:桨→电机座(Z刚/X·Y隔)→拖曳臂俯仰(隔)→</text>
@@ -115,9 +115,9 @@
   <!-- 参数框 -->
   <rect x="56" y="516" width="510" height="108" rx="6" fill="#f7f7f7" stroke="#c2c2c2"/>
   <text x="68" y="536" font-size="11" font-weight="700" fill="#444444">设计参数(M400 实尺:L=0.4 m,铰链@0.3L→力臂 0.28 m,电机+桨 150 g,悬停 20 N/臂)</text>
-  <text x="68" y="556" font-size="10.5" fill="#444444">· fn = 10 Hz → kθ ≈ 60 N·m/rad;悬停预载 5.6 N·m,机动 ±40% → 摆幅 ±2.2°(贴 ±2.5° 预算)</text>
-  <text x="68" y="574" font-size="10.5" fill="#444444">· cθ ≈ 0.7 N·m·s/rad → ζ≈0.35(摩擦片对/油叶片/RC避震器+摇臂原型均可)</text>
-  <text x="68" y="592" font-size="10.5" fill="#444444">· 力传递率:50 Hz ≈ −20 dB(=−90%),80 Hz −21 dB,133 Hz −25 dB;耗散仅 ~0.3 mW</text>
+  <text x="68" y="556" font-size="10.5" fill="#444444">· fn 由实测 G 谱定:80G pp 住高频端(≥100 Hz,位移等效 0.035–0.3 mm)→ 取 20–25 Hz;</text>
+  <text x="68" y="574" font-size="10.5" fill="#444444">  仅当谱含 40–60 Hz 大峰才压到 10–15 Hz(fn=10 例:kθ≈60,预载 5.6 N·m,cθ≈0.7)</text>
+  <text x="68" y="592" font-size="10.5" fill="#444444">· 传递率(fn=20, ζ=0.3):133 Hz −20 dB(=−90%),267 Hz −26 dB,533 Hz −33 dB</text>
   <text x="68" y="610" font-size="10.5" fill="#444444">· 稳态动态行程 0.09°(tip 0.4 mm)=隔离生效的证明;±2.5° 只被瞬态消耗(见 D①)</text>
 
   <!-- ============ D 布局权衡与评审 ============ -->

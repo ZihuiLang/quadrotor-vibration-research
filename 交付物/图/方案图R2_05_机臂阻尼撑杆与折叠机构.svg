@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="730" viewBox="0 0 980 730" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="730" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑩(草案)机臂阻尼撑杆:仿汽车悬架的"接地阻尼"+ 折叠兼容机构</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#666666">不搬频率、只插阻尼(0.5L 处 cb≈75 N·s/m → ζ+5%);阻尼元件=碟簧组+干摩擦(全金属零维护);折叠冲突用"锥销接地+偏心凸轮锁紧"解——展开即锁定,单手免工具</text>
+
+  <defs>
+    <marker id="aO5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#f47230"/>
+    </marker>
+    <marker id="aB5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/>
+    </marker>
+    <marker id="aG5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#00b894"/>
+    </marker>
+  </defs>
+
+  <!-- ============ A 展开状态(侧视) ============ -->
+  <rect x="40" y="72" width="560" height="290" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="56" y="94" font-size="13" font-weight="700" fill="#444444">A · 展开状态(侧视,水平轴折叠式)</text>
+  <!-- 中框 -->
+  <rect x="60" y="120" width="160" height="120" rx="6" fill="#e9eff7" stroke="#257de0" stroke-width="2"/>
+  <line x1="60" y1="142" x2="220" y2="142" stroke="#257de0" stroke-width="1.5"/>
+  <line x1="60" y1="226" x2="220" y2="226" stroke="#257de0" stroke-width="1.5"/>
+  <text x="140" y="118" text-anchor="middle" font-size="10.5" fill="#14568c">中框(上板/下板)</text>
+  <!-- 下板耳片(锥销座) -->
+  <rect x="128" y="226" width="24" height="26" fill="#9aa7b5" stroke="#444444" stroke-width="1.5"/>
+  <text x="140" y="268" text-anchor="middle" font-size="10" fill="#444444">下板耳片</text>
+  <text x="140" y="281" text-anchor="middle" font-size="10" fill="#444444">(锥销座+凸轮)</text>
+  <!-- 臂根折叠铰 -->
+  <circle cx="238" cy="172" r="9" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="238" cy="172" r="2.6" fill="#444444"/>
+  <text x="238" y="152" text-anchor="middle" font-size="10.5" fill="#444444">臂根折叠铰(轴⊥纸面)</text>
+  <!-- 臂 -->
+  <rect x="244" y="161" width="300" height="22" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="300" y="176" font-size="10.5" fill="#666666">Ø25×1.5 碳管(内腔走线,不动)</text>
+  <!-- 电机+桨 -->
+  <rect x="520" y="130" width="42" height="62" rx="4" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <line x1="498" y1="124" x2="586" y2="124" stroke="#666666" stroke-width="2.5" stroke-dasharray="9 5"/>
+  <text x="541" y="205" text-anchor="middle" font-size="10" fill="#666666">电机+桨</text>
+  <!-- 一阶振型 -->
+  <path d="M 244 140 Q 394 252 544 136" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="394" y="262" text-anchor="middle" font-size="10" fill="#257de0">一阶振型:撑杆接在大位移区(φ²≈0.1),阻尼插入效率高</text>
+  <!-- 臂卡箍 -->
+  <rect x="372" y="153" width="26" height="38" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <text x="410" y="148" font-size="10.5" fill="#444444">全环抱卡箍 @0.45–0.55L(弹性内衬,不点接触)</text>
+  <!-- 撑杆:锥销座→杆→阻尼元件→球铰→卡箍 -->
+  <circle cx="140" cy="226" r="5" fill="#00b894"/>
+  <line x1="142" y1="222" x2="330" y2="198" stroke="#b8c4d0" stroke-width="8" stroke-linecap="round"/>
+  <rect x="328" y="189" width="46" height="17" rx="4" fill="#f4b28a" stroke="#d95f20" stroke-width="2.5"/>
+  <line x1="374" y1="194" x2="384" y2="184" stroke="#b8c4d0" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="385" cy="182" r="5" fill="#00b894"/>
+  <text x="300" y="228" font-size="10.5" fill="#a34310">阻尼元件盒(碟簧组+干摩擦,行程±1.5 mm,两端限位挡圈)</text>
+  <text x="300" y="242" font-size="10" fill="#666666">球铰=硫化橡胶(消隙+滤高频,方案⑥同源)</text>
+  <!-- 振动路径 -->
+  <path d="M 415 176 Q 300 240 165 236" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aB5)"/>
+  <text x="262" y="286" font-size="10" fill="#14568c">接地阻尼路径:臂→卡箍→球铰→碟簧元件→锥销座→中框(与臂根⑥衬套并联,双路径均处理)</text>
+  <!-- 折叠弧 -->
+  <path d="M 545 148 A 330 330 0 0 1 268 288" fill="none" stroke="#f47230" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#aO5)"/>
+  <text x="452" y="316" font-size="10.5" fill="#b34711">折叠:解锁凸轮→锥销脱开接地→臂绕根部下收,撑杆随动贴身</text>
+
+  <!-- ============ B 折叠/运输状态 ============ -->
+  <rect x="620" y="72" width="320" height="290" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="636" y="94" font-size="13" font-weight="700" fill="#444444">B · 折叠/运输态(撑杆随臂)</text>
+  <!-- 中框 -->
+  <rect x="650" y="112" width="110" height="86" rx="6" fill="#e9eff7" stroke="#257de0" stroke-width="2"/>
+  <!-- 臂根铰 -->
+  <circle cx="662" cy="160" r="8" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="662" cy="160" r="2.4" fill="#444444"/>
+  <!-- 臂竖直向下 -->
+  <rect x="652" y="168" width="20" height="128" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <rect x="648" y="296" width="28" height="30" rx="4" fill="#cccccc" stroke="#444444" stroke-width="1.5"/>
+  <text x="640" y="342" text-anchor="middle" font-size="10" fill="#666666">电机贴身</text>
+  <!-- 撑杆随臂 -->
+  <circle cx="662" cy="250" r="4.5" fill="#00b894"/>
+  <line x1="666" y1="252" x2="700" y2="286" stroke="#b8c4d0" stroke-width="6" stroke-linecap="round"/>
+  <rect x="682" y="262" width="20" height="12" rx="3" fill="#f4b28a" stroke="#d95f20" stroke-width="2"/>
+  <circle cx="704" cy="290" r="7" fill="#00b894" opacity="0.75"/>
+  <text x="726" y="294" font-size="10.5" fill="#00775e">磁吸定位座:锥销端</text>
+  <text x="726" y="308" font-size="10.5" fill="#00775e">收拢防晃(免工具)</text>
+  <text x="700" y="130" font-size="10.5" fill="#444444">接地已断开:</text>
+  <text x="700" y="145" font-size="10.5" fill="#444444">锥销弹簧回缩,不勾机身</text>
+  <text x="700" y="170" font-size="10" fill="#666666">折叠平面共面:折叠轴/</text>
+  <text x="700" y="185" font-size="10" fill="#666666">锥销/球铰轴线互相平行</text>
+  <text x="700" y="210" font-size="10" fill="#666666">(竖直轴折叠的机型:整套</text>
+  <text x="700" y="225" font-size="10" fill="#666666">机构转 90° 布置,逻辑不变)</text>
+
+  <!-- ============ C 撑杆本体剖面 ============ -->
+  <rect x="40" y="378" width="560" height="268" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
+  <text x="56" y="400" font-size="13" font-weight="700" fill="#444444">C · 撑杆本体剖面(锁索单元细节)</text>
+  <!-- 中心线 -->
+  <line x1="70" y1="490" x2="560" y2="490" stroke="#e0e0e0" stroke-width="1"/>
+  <!-- 臂端球铰 -->
+  <circle cx="96" cy="490" r="17" fill="#f7f7f7" stroke="#444444" stroke-width="2"/>
+  <circle cx="96" cy="490" r="8" fill="#00b894" opacity="0.8"/>
+  <text x="96" y="532" text-anchor="middle" font-size="10" fill="#00775e">臂端硫化球铰</text>
+  <text x="96" y="545" text-anchor="middle" font-size="9.5" fill="#666666">(消隙+三向摆角)</text>
+  <!-- 外筒 -->
+  <rect x="118" y="468" width="150" height="44" rx="5" fill="#f7f7f7" stroke="#444444" stroke-width="2"/>
+  <!-- 导杆 -->
+  <line x1="102" y1="490" x2="272" y2="490" stroke="#444444" stroke-width="4"/>
+  <!-- 碟簧组(4片对合) -->
+  <path d="M 132 480 l 9 -9 l 9 9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8"/>
+  <path d="M 152 480 l 9 9 l 9 -9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8" transform="translate(-10,0)"/>
+  <path d="M 152 480 l 9 -9 l 9 9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8"/>
+  <path d="M 172 480 l 9 9 l 9 -9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8" transform="translate(-10,0)"/>
+  <path d="M 172 480 l 9 -9 l 9 9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8"/>
+  <path d="M 192 480 l 9 9 l 9 -9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8" transform="translate(-10,0)"/>
+  <path d="M 192 480 l 9 -9 l 9 9 z" fill="#f4b28a" stroke="#d95f20" stroke-width="1.8"/>
+  <!-- 摩擦衬片 -->
+  <rect x="124" y="478" width="6" height="24" fill="#00b894" opacity="0.85"/>
+  <rect x="216" y="478" width="6" height="24" fill="#00b894" opacity="0.85"/>
+  <!-- 限位挡圈 -->
+  <rect x="118" y="468" width="5" height="44" fill="#444444"/>
+  <rect x="263" y="468" width="5" height="44" fill="#444444"/>
+  <text x="193" y="452" text-anchor="middle" font-size="10.5" fill="#a34310">碟簧组(4 片对合)+ 杆-筒干摩擦对</text>
+  <text x="193" y="436" text-anchor="middle" font-size="10" fill="#a34310">预压=微幅不松、零游隙</text>
+  <text x="193" y="532" text-anchor="middle" font-size="10" fill="#444444">两端限位挡圈=过行程保护(汽车 bump stop 移植)</text>
+  <!-- 下段杆 -->
+  <rect x="272" y="481" width="150" height="18" fill="#b8c4d0" stroke="#444444" stroke-width="1.8"/>
+  <text x="347" y="468" text-anchor="middle" font-size="10" fill="#666666">下段杆(Ø8 碳杆,流线化)</text>
+  <!-- 锥销 -->
+  <path d="M 422 480 L 462 490 L 422 500 Z" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <!-- 锥销座 -->
+  <rect x="462" y="462" width="26" height="56" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <path d="M 462 480 L 478 490 L 462 500" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <!-- 凸轮 -->
+  <circle cx="475" cy="536" r="13" fill="#f4b28a" stroke="#d95f20" stroke-width="2.5"/>
+  <line x1="475" y1="536" x2="508" y2="558" stroke="#d95f20" stroke-width="4" stroke-linecap="round"/>
+  <text x="520" y="540" font-size="10.5" fill="#a34310">偏心凸轮手柄:锁紧即</text>
+  <text x="520" y="555" font-size="10.5" fill="#a34310">零游隙(快拆/臂锁同款)</text>
+  <!-- 传感器 -->
+  <rect x="466" y="448" width="12" height="10" fill="#00b894"/>
+  <text x="447" y="440" font-size="10" fill="#00775e">霍尔/微动开关</text>
+  <text x="490" y="590" text-anchor="middle" font-size="10" fill="#666666">锥面入座自动定心(倒角导引)→凸轮压紧→"咔哒"到位反馈</text>
+
+  <!-- ============ D 操作时序与互锁 ============ -->
+  <rect x="620" y="378" width="320" height="268" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="636" y="400" font-size="13" font-weight="700" fill="#444444">D · 操作时序(单手,免工具)</text>
+  <!-- 四步 -->
+  <circle cx="652" cy="428" r="10" fill="#00b894"/><text x="652" y="432" text-anchor="middle" font-size="10" fill="#ffffff">1</text>
+  <text x="672" y="425" font-size="10.5" fill="#444444">展开:拉臂到位 → 锥销倒角</text>
+  <text x="672" y="439" font-size="10.5" fill="#444444">自动入座(不需要对孔)</text>
+  <circle cx="652" cy="470" r="10" fill="#f47230"/><text x="652" y="474" text-anchor="middle" font-size="10" fill="#ffffff">2</text>
+  <text x="672" y="467" font-size="10.5" fill="#444444">压下凸轮手柄 → 锥面预紧</text>
+  <text x="672" y="481" font-size="10.5" fill="#444444">零游隙,"咔哒"反馈</text>
+  <circle cx="652" cy="512" r="10" fill="#8a8a8a"/><text x="652" y="516" text-anchor="middle" font-size="10" fill="#ffffff">3</text>
+  <text x="672" y="509" font-size="10.5" fill="#444444">折叠:扳起凸轮 → 锥销弹簧</text>
+  <text x="672" y="523" font-size="10.5" fill="#444444">回缩 → 臂下收,撑杆随动</text>
+  <circle cx="652" cy="554" r="10" fill="#257de0"/><text x="652" y="558" text-anchor="middle" font-size="10" fill="#ffffff">4</text>
+  <text x="672" y="551" font-size="10.5" fill="#444444">运输:磁吸座收拢锥销端,</text>
+  <text x="672" y="565" font-size="10.5" fill="#444444">无晃动、无外凸</text>
+  <!-- 互锁 -->
+  <rect x="636" y="580" width="290" height="52" rx="6" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
+  <text x="648" y="600" font-size="10.5" fill="#14568c" font-weight="700">飞控互锁(与⑤预紧窗口同源):</text>
+  <text x="648" y="616" font-size="10.5" fill="#14568c">臂根锁定 + 撑杆凸轮锁紧 双信号齐 → 才允许上电转桨</text>
+
+  <!-- ============ 底部边界 ============ -->
+  <rect x="40" y="662" width="910" height="54" rx="8" fill="#fff4ec" stroke="#f47230" stroke-width="1"/>
+  <text x="56" y="682" font-size="12" font-weight="700" fill="#b34711">设计边界(评审要点):</text>
+  <text x="56" y="700" font-size="11" fill="#444444">质量预算 20–30 g/臂(仅 M400 级重载机,2 kg 消费级不适用);不搬频只插阻尼(cb≈75 N·s/m@0.5L → ζ+5%,机臂频率仍靠管径);干摩擦宽频宽载荷✓、微幅预压窗口需实测标定;与②(源头)③(路径)⑥(接口)叠加为四层防线;锥销受双剪、凸轮只受预紧——载荷路径干净</text>
+</svg>

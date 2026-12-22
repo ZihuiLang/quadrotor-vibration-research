@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="780" viewBox="0 0 980 780" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="780" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">阻尼杆接地形式 A/B/C 对比(同一种 RC 阻尼芯,三种"怎么接地")</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#666666">判定维度:折叠要不要动手 · 有没有分离面 · 附加并联刚度 · 部件数;三形式共用卡箍/避震器/锤击台,台架同源可并行验证</text>
+
+  <defs>
+    <marker id="eB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/>
+    </marker>
+    <marker id="eO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#f47230"/>
+    </marker>
+    <marker id="eG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#00b894"/>
+    </marker>
+  </defs>
+
+  <!-- ================= PANEL A ================= -->
+  <rect x="40" y="72" width="305" height="568" rx="8" fill="#ffffff" stroke="#00b894" stroke-width="1.5"/>
+  <rect x="40" y="72" width="305" height="30" rx="8" fill="#dff0e8"/>
+  <text x="192" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#00775e">A · 滚轮+软簧接地(推荐)</text>
+  <!-- 侧视 -->
+  <rect x="70" y="110" width="230" height="20" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="185" y="105" text-anchor="middle" font-size="9.5" fill="#666666">臂 @0.5L(拾取点最外)</text>
+  <rect x="178" y="102" width="24" height="38" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <line x1="190" y1="140" x2="190" y2="170" stroke="#444444" stroke-width="4"/>
+  <rect x="177" y="170" width="26" height="60" rx="4" fill="#cfe4fa" stroke="#257de0" stroke-width="2"/>
+  <path d="M 172 168 l 36 6 l -36 9 l 36 9 l -36 9 l 36 9 l -36 9 l 36 6" fill="none" stroke="#00b894" stroke-width="2.2"/>
+  <line x1="182" y1="230" x2="178" y2="248" stroke="#444444" stroke-width="3"/>
+  <line x1="198" y1="230" x2="202" y2="248" stroke="#444444" stroke-width="3"/>
+  <circle cx="190" cy="258" r="11" fill="#cccccc" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="190" cy="258" r="3" fill="#444444"/>
+  <rect x="60" y="270" width="260" height="11" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <text x="190" y="296" text-anchor="middle" font-size="9.5" fill="#444444">机身底板(现有)/不足处补机加弧板</text>
+  <path d="M 214 152 v -14" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#eO)"/>
+  <path d="M 214 152 v 14" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#eO)"/>
+  <text x="252" y="150" font-size="9.5" fill="#b34711">拾取 ±0.3 mm</text>
+  <text x="230" y="188" font-size="9.5" fill="#00775e">软簧预紧 ~10N</text>
+  <text x="230" y="202" font-size="9.5" fill="#00775e">(1 N/mm 级)</text>
+  <path d="M 148 264 h -30" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#eB)"/>
+  <text x="112" y="252" font-size="9.5" fill="#14568c">折叠=轮滚走</text>
+  <!-- 俯视 -->
+  <text x="56" y="330" font-size="11" font-weight="700" fill="#444444">俯视:轮迹绕折叠轴画弧</text>
+  <circle cx="100" cy="385" r="6" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="100" cy="385" r="2" fill="#444444"/>
+  <line x1="106" y1="385" x2="290" y2="385" stroke="#444444" stroke-width="4"/>
+  <path d="M 290 385 A 184 184 0 0 1 195 445" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#eB)"/>
+  <path d="M 240 385 A 140 140 0 0 1 165 425" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="245" cy="385" r="5" fill="#cccccc" stroke="#444444" stroke-width="2"/>
+  <text x="272" y="374" font-size="9" fill="#666666">轮(随臂)</text>
+  <text x="130" y="452" font-size="9.5" fill="#14568c">轮迹=圆弧,始终在板面内(板覆盖扫掠区即可)</text>
+  <!-- 特性 -->
+  <rect x="56" y="470" width="273" height="152" rx="6" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="68" y="492" font-size="10.5" fill="#00775e" font-weight="700">· 折叠动作:零(滚动)</text>
+  <text x="68" y="510" font-size="10.5" fill="#00775e">· 分离面:无</text>
+  <text x="68" y="528" font-size="10.5" fill="#444444">· 附加并联刚度:软簧 1 N/mm 级</text>
+  <text x="68" y="546" font-size="10.5" fill="#444444">  → 占模态刚度 &lt;3%,fn 偏移 &lt;1.5%(已算)</text>
+  <text x="68" y="564" font-size="10.5" fill="#444444">· 部件:轮(轴承)+软簧+阻尼芯+卡箍</text>
+  <text x="68" y="582" font-size="10.5" fill="#b34711">· 注意:底板须盖满折叠扫掠弧;</text>
+  <text x="68" y="600" font-size="10.5" fill="#b34711">  轮缘包胶/滚花防侧滑;竖直拾取无角度税</text>
+
+  <!-- ================= PANEL B ================= -->
+  <rect x="355" y="72" width="300" height="568" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
+  <rect x="355" y="72" width="300" height="30" rx="8" fill="#f0f0f0"/>
+  <text x="505" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">B · 折叠轴线球铰(v4 同款)</text>
+  <!-- 侧视 -->
+  <rect x="385" y="110" width="230" height="20" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="500" y="105" text-anchor="middle" font-size="9.5" fill="#666666">臂 @0.4-0.55L</text>
+  <rect x="505" y="102" width="24" height="38" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <circle cx="517" cy="143" r="5" fill="#00b894" opacity="0.85"/>
+  <line x1="430" y1="96" x2="430" y2="285" stroke="#444444" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="402" y="92" font-size="9.5" fill="#444444">折叠轴(竖直)</text>
+  <rect x="422" y="228" width="16" height="24" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <circle cx="430" cy="257" r="6" fill="#00b894" opacity="0.85"/>
+  <line x1="433" y1="253" x2="514" y2="147" stroke="#444444" stroke-width="3"/>
+  <rect x="455" y="182" width="70" height="16" rx="6" fill="#cfe4fa" stroke="#257de0" stroke-width="2" transform="rotate(-52 490 190)"/>
+  <text x="470" y="282" font-size="9.5" fill="#444444">耳片挂折叠轴正下方</text>
+  <path d="M 540 152 v -14" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#eO)"/>
+  <path d="M 540 152 v 14" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#eO)"/>
+  <text x="556" y="152" font-size="9.5" fill="#b34711">±0.2 mm</text>
+  <path d="M 612 112 A 130 130 0 0 1 585 172" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#eB)"/>
+  <text x="588" y="196" font-size="9.5" fill="#14568c">折叠=杆随臂绕轴</text>
+  <text x="588" y="210" font-size="9.5" fill="#14568c">平转,杆长不变</text>
+  <!-- 俯视 -->
+  <text x="371" y="330" font-size="11" font-weight="700" fill="#444444">俯视:两端同半径等长转动</text>
+  <circle cx="400" cy="385" r="6" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <circle cx="400" cy="385" r="2" fill="#444444"/>
+  <line x1="406" y1="385" x2="570" y2="385" stroke="#444444" stroke-width="4"/>
+  <line x1="406" y1="387" x2="482" y2="452" stroke="#444444" stroke-width="3" stroke-dasharray="7 4"/>
+  <line x1="400" y1="385" x2="568" y2="383" stroke="#cfe4fa" stroke-width="5"/>
+  <line x1="400" y1="385" x2="481" y2="450" stroke="#cfe4fa" stroke-width="5"/>
+  <path d="M 570 385 A 170 170 0 0 1 482 452" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#eB)"/>
+  <text x="470" y="478" font-size="9.5" fill="#14568c">杆两端绕同一轴、同半径 → 转过去长度不变</text>
+  <!-- 特性 -->
+  <rect x="371" y="470" width="268" height="152" rx="6" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="383" y="492" font-size="10.5" fill="#00775e" font-weight="700">· 折叠动作:零(共轴转动)</text>
+  <text x="383" y="510" font-size="10.5" fill="#00775e">· 分离面:无</text>
+  <text x="383" y="528" font-size="10.5" fill="#444444">· 附加刚度:0(纯阻尼,无弹簧)</text>
+  <text x="383" y="546" font-size="10.5" fill="#444444">· 部件:最少(杆+2 球铰+箍+耳片)</text>
+  <text x="383" y="564" font-size="10.5" fill="#b34711">· 注意:斜置 sin²θ 税 → c 需 250-500;</text>
+  <text x="383" y="582" font-size="10.5" fill="#b34711">  只适用直杆拓扑,摇臂放大装不上;</text>
+  <text x="383" y="600" font-size="10.5" fill="#b34711">  耳片下伸 ~90mm 占底部空间</text>
+
+  <!-- ================= PANEL C ================= -->
+  <rect x="665" y="72" width="285" height="568" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
+  <rect x="665" y="72" width="285" height="30" rx="8" fill="#f0f0f0"/>
+  <text x="807" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#444444">C · 磁吸球头(漏斗自找窝)</text>
+  <!-- 侧视 -->
+  <rect x="690" y="110" width="225" height="20" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
+  <text x="802" y="105" text-anchor="middle" font-size="9.5" fill="#666666">臂 @0.5L</text>
+  <rect x="828" y="102" width="24" height="38" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <path d="M 812 150 L 840 180 L 868 150" fill="none" stroke="#444444" stroke-width="3"/>
+  <rect x="832" y="180" width="16" height="12" fill="#b8c4d0" stroke="#444444" stroke-width="1.5"/>
+  <text x="877" y="160" font-size="9.5" fill="#444444">漏斗+磁铁座</text>
+  <text x="877" y="174" font-size="9.5" fill="#00775e">(钕磁,吸力 ≥50N)</text>
+  <circle cx="840" cy="196" r="6" fill="#00b894" opacity="0.85"/>
+  <line x1="738" y1="258" x2="836" y2="200" stroke="#444444" stroke-width="3"/>
+  <rect x="768" y="212" width="64" height="15" rx="6" fill="#cfe4fa" stroke="#257de0" stroke-width="2" transform="rotate(-31 800 220)"/>
+  <circle cx="736" cy="260" r="5" fill="#00b894" opacity="0.85"/>
+  <rect x="712" y="262" width="48" height="11" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <text x="736" y="290" text-anchor="middle" font-size="9.5" fill="#444444">机身下耳片(固定,任意位置)</text>
+  <text x="852" y="205" font-size="11" font-weight="700" fill="#b34711">啪</text>
+  <path d="M 712 150 h -18" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#eB)"/>
+  <text x="680" y="142" font-size="9.5" fill="#14568c">折叠:球脱窝</text>
+  <path d="M 736 265 q -30 20 -12 44" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="678" y="330" font-size="9" fill="#8a8a8a">杆垂挂在下耳片</text>
+  <!-- 俯视 -->
+  <text x="681" y="356" font-size="11" font-weight="700" fill="#444444">俯视:三步自对位</text>
+  <circle cx="710" cy="400" r="6" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <line x1="716" y1="400" x2="880" y2="400" stroke="#444444" stroke-width="4"/>
+  <path d="M 880 400 A 164 164 0 0 1 800 458" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#eB)"/>
+  <text x="700" y="482" font-size="9.5" fill="#444444">①折叠:球被拉出(磁力让位)</text>
+  <text x="700" y="498" font-size="9.5" fill="#444444">②展开:臂转回,漏斗口兜住球</text>
+  <text x="700" y="514" font-size="9.5" fill="#444444">③落座,磁吸锁(免对位动作)</text>
+  <!-- 特性 -->
+  <rect x="681" y="470" width="253" height="152" rx="6" fill="#f7f7f7" stroke="#c2c2c2"/>
+  <text x="693" y="492" font-size="10.5" fill="#00775e" font-weight="700">· 折叠动作:自动一"啪"</text>
+  <text x="693" y="510" font-size="10.5" fill="#b34711">· 分离面:1 处(磁吸)</text>
+  <text x="693" y="528" font-size="10.5" fill="#444444">· 附加刚度:0(纯阻尼)</text>
+  <text x="693" y="546" font-size="10.5" fill="#444444">· 部件:杆+球+带磁漏斗座+耳片</text>
+  <text x="693" y="564" font-size="10.5" fill="#444444">· 下耳片位置自由 → 可竖直布杆,</text>
+  <text x="693" y="582" font-size="10.5" fill="#444444">  无 sin²θ 税,可配摇臂放大</text>
+  <text x="693" y="600" font-size="10.5" fill="#b34711">· 注意:磁吸力须 ≥ 阻尼反力峰值;</text>
+  <text x="693" y="616" font-size="10.5" fill="#b34711">  坠机脱开可当保险丝(因祸得福)</text>
+
+  <!-- 底部对比条 -->
+  <rect x="40" y="660" width="910" height="90" rx="8" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
+  <text x="56" y="684" font-size="12" font-weight="700" fill="#14568c">对比一览:</text>
+  <text x="130" y="684" font-size="11" fill="#00775e">A 零拆装+无分离面,代价=软簧微增刚度(3% 内)与板覆盖要求</text>
+  <text x="130" y="704" font-size="11" fill="#444444">B 零拆装+零刚度+部件最少,代价=sin²θ 税(c 需 250-500)且仅限直杆</text>
+  <text x="130" y="724" font-size="11" fill="#444444">C 布置最自由(可竖直/可配摇臂)、免对位一"啪",代价=一个分离面+磁吸力校核</text>
+  <text x="56" y="744" font-size="11" fill="#444444">组合可能:A 用于纯滚轮直连;C+摇臂=大行程轨的完整形态(竖直拾取×漏斗自对位×行程放大);B 留作最简原型。三种接地共用同一阻尼芯与锤击台。</text>
+</svg>

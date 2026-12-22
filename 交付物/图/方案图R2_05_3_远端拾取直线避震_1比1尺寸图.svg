@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="640" viewBox="0 0 870 640" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="870" height="640" fill="#ffffff"/>
+  <text x="435" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">方案⑩ v5.3 远端拾取直线避震 · 1:1 尺寸图(1 SVG 单位 = 1 mm,等比)</text>
+  <text x="435" y="44" text-anchor="middle" font-size="11" fill="#b34711">按用户包络图改版:拾取点 0.3L→0.6L,机构整体外移;根侧只留折叠轴上一件薄耳片(~18g),重量体积全部移到机臂侧 0.6-0.9L;运动学经增量解缠求解器数值验证</text>
+
+  <defs>
+    <marker id="d7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#555"/>
+    </marker>
+    <marker id="o7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#f47230"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 1:1 侧视图:真实(x,z)→画布(100+x,150+z),z 向下为正 ===== -->
+  <!-- 折叠轴 -->
+  <line x1="100" y1="112" x2="100" y2="292" stroke="#444" stroke-width="1" stroke-dasharray="6 4"/>
+  <circle cx="100" cy="150" r="4" fill="#fff" stroke="#444" stroke-width="1.8"/>
+  <text x="62" y="107" font-size="8" fill="#444">折叠轴 (0,0)</text>
+
+  <!-- 塑胶根座(既有件,示意) -->
+  <rect x="78" y="137" width="22" height="26" fill="#eee9df" stroke="#8a8272" stroke-width="1.2"/>
+  <text x="20" y="132" font-size="8" fill="#8a8272">塑胶根座(既有)</text>
+
+  <!-- 碳管 -->
+  <line x1="100" y1="137.5" x2="500" y2="137.5" stroke="#444" stroke-width="1.4"/>
+  <line x1="100" y1="162.5" x2="500" y2="162.5" stroke="#444" stroke-width="1.4"/>
+  <line x1="100" y1="150" x2="500" y2="150" stroke="#9aa7b5" stroke-width="0.7" stroke-dasharray="10 3 2 3"/>
+  <text x="148" y="133" font-size="8" fill="#666">碳管 Ø25×1.4,长 400(不动)</text>
+
+  <!-- 电机 -->
+  <rect x="500" y="112" width="40" height="76" rx="3" fill="#d6d6d6" stroke="#444" stroke-width="1.5"/>
+  <line x1="488" y1="106" x2="552" y2="106" stroke="#666" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="512" y="200" font-size="8" fill="#666">电机+桨 350g</text>
+
+  <!-- 根侧唯一件:球铰耳片(薄叶片,沿折叠轴下垂至 z=95) -->
+  <polygon points="96,163 104,163 105,240 95,240" fill="#f4b08a" stroke="#b34711" stroke-width="1.4"/>
+  <text x="22" y="215" font-size="8" fill="#b34711">根侧耳片 3mm 6061 ≈18g</text>
+  <line x1="86" y1="212" x2="94" y2="212" stroke="#b34711" stroke-width="0.8"/>
+  <!-- 球铰 G -->
+  <circle cx="100" cy="245" r="5.5" fill="#fff" stroke="#b34711" stroke-width="2"/>
+  <text x="30" y="258" font-size="8" fill="#b34711">球铰 G (0,95) — 根侧全部</text>
+
+  <!-- 拾取卡箍@240 (0.6L) -->
+  <rect x="332" y="134" width="36" height="32" rx="2" fill="#9aa7b5" stroke="#444" stroke-width="1.6"/>
+  <text x="292" y="128" font-size="8" fill="#444">拾取卡箍 (240,0) @0.6L</text>
+
+  <!-- 侧板导轨 240→360,随臂(装在卡箍上,在管上方侧偏15) -->
+  <rect x="334" y="127" width="132" height="6" fill="none" stroke="#257de0" stroke-width="1.2" stroke-dasharray="6 3"/>
+  <text x="352" y="122" font-size="8" fill="#14568c">侧板导轨 3mm 6061,跨 120,随臂,侧偏 15 避管</text>
+
+  <!-- 摇臂:枢轴(240,30),入臂20水平内指,出臂42@45° -->
+  <line x1="340" y1="166" x2="340" y2="172" stroke="#444" stroke-width="4"/>
+  <circle cx="340" cy="180" r="9" fill="none" stroke="#444" stroke-width="2"/>
+  <circle cx="340" cy="180" r="3" fill="#fff" stroke="#444" stroke-width="1.5"/>
+  <text x="352" y="186" font-size="8" fill="#444">枢轴 (240,30) M8滚针</text>
+  <line x1="340" y1="180" x2="320" y2="180" stroke="#f47230" stroke-width="5"/>
+  <text x="296" y="176" font-size="8" fill="#b34711">入臂 20(水平)</text>
+  <line x1="340" y1="180" x2="369.7" y2="209.7" stroke="#f47230" stroke-width="5"/>
+  <text x="356" y="212" font-size="8" fill="#b34711">出臂 42@45°</text>
+
+  <!-- 连杆 229:(220,30)→(0,95) -->
+  <circle cx="320" cy="180" r="4.5" fill="#fff" stroke="#257de0" stroke-width="2"/>
+  <line x1="320" y1="180" x2="100" y2="245" stroke="#257de0" stroke-width="4"/>
+  <text x="150" y="196" font-size="8" fill="#14568c" transform="rotate(16.5 150 196)">连杆 229.4 碳杆Ø6×1 + 双球头</text>
+
+  <!-- 直线阻尼器:(269.7,59.7)→(360,−9),眼距113.5 -->
+  <circle cx="369.7" cy="209.7" r="4.5" fill="#fff" stroke="#008063" stroke-width="2"/>
+  <g transform="translate(369.7,209.7) rotate(-37.25)">
+    <line x1="0" y1="0" x2="113.5" y2="0" stroke="#00b894" stroke-width="3"/>
+    <rect x="48" y="-7" width="60" height="14" rx="4" fill="#d2f5ea" stroke="#008063" stroke-width="1.6"/>
+    <circle cx="113.5" cy="0" r="4" fill="#fff" stroke="#008063" stroke-width="1.8"/>
+  </g>
+  <text x="404" y="196" font-size="8" fill="#008063">直线阻尼器 眼距113.5 行程25(内含限位)</text>
+
+  <!-- 锚 B(360,−9):挂在随臂导轨外端 -->
+  <rect x="452" y="133" width="8" height="8" fill="#9aa7b5" stroke="#444" stroke-width="1.2"/>
+  <text x="446" y="127" font-size="8" fill="#444">锚 B (360,−9) 随臂</text>
+
+  <!-- 折叠扫掠包络 -->
+  <path d="M 460 150 A 360 360 0 0 1 100 510" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="112" y="500" font-size="8" fill="#999">折叠扫掠包络 R≈360(模块随臂刚体转,定理保持)</text>
+
+  <!-- ===== 尺寸标注 ===== -->
+  <line x1="100" y1="290" x2="340" y2="290" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
+  <text x="210" y="286" font-size="9" fill="#333" text-anchor="middle">240(0.6L)</text>
+  <line x1="340" y1="290" x2="500" y2="290" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
+  <text x="420" y="286" font-size="9" fill="#333" text-anchor="middle">160</text>
+  <line x1="100" y1="308" x2="500" y2="308" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
+  <text x="300" y="304" font-size="9" fill="#333" text-anchor="middle">400</text>
+  <line x1="84" y1="150" x2="84" y2="245" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
+  <text x="80" y="200" font-size="9" fill="#333" text-anchor="end">95</text>
+  <line x1="356" y1="150" x2="356" y2="180" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
+  <text x="362" y="168" font-size="9" fill="#333">30</text>
+
+  <!-- ===== 右侧面板 ===== -->
+  <rect x="570" y="60" width="286" height="180" rx="6" fill="#f7f7f7"/>
+  <text x="584" y="80" font-size="11" font-weight="700" fill="#191919">运动量与阻尼条件(守恒,与拾取位置无关)</text>
+  <text x="584" y="100" font-size="9.5" fill="#333">悬停→满推:拾取 Δ7.3mm → 阻尼器行程 ≈20mm</text>
+  <text x="584" y="118" font-size="9.5" fill="#333">振动:拾取 ±0.34mm → 阻尼器 ±0.94mm @0.79m/s</text>
+  <text x="584" y="136" font-size="9.5" fill="#333">阻尼系数 c ≈ 7 N·s/m(Ø14 油阻尼器货架区间)</text>
+  <text x="584" y="154" font-size="9.5" fill="#333">传递比 i ≈ 2.6-3.4(0.26°→2.0° 全程,缓变)</text>
+  <text x="584" y="172" font-size="9.5" fill="#333">有效入臂 R_eff ≈ 15mm(βrel′ 解析式验证)</text>
+  <text x="584" y="190" font-size="9.5" fill="#333">单臂总质量 ≈113g(与 v5.2 持平)</text>
+  <text x="584" y="212" font-size="8.5" fill="#777">c = 2ζ√(KM)/(φ²i²):φ↑ 被 i↓ 抵消,阻尼器侧不变</text>
+  <text x="584" y="226" font-size="8.5" fill="#777">→ 外移是纯包装权衡,不付性能代价</text>
+
+  <rect x="570" y="256" width="286" height="170" rx="6" fill="#f7f7f7" stroke="#f47230" stroke-width="1.2"/>
+  <text x="584" y="276" font-size="11" font-weight="700" fill="#b34711">重量 / 体积分配(本版目标,按手绘包络)</text>
+  <text x="584" y="296" font-size="9.5" fill="#333">根侧:薄耳片 1 件 ≈18g,藏于臂-身夹角阴影内,</text>
+  <text x="584" y="312" font-size="9.5" fill="#333">根部其余全净空(对比 v5.2 根侧跨 140 侧板)</text>
+  <text x="584" y="334" font-size="9.5" fill="#333">臂侧:卡箍 12g + 摇臂 14g + 枢轴 10g</text>
+  <text x="584" y="350" font-size="9.5" fill="#333">+ 连杆 14g + 阻尼器 35g + 导轨 10g ≈ 95g</text>
+  <text x="584" y="368" font-size="9.5" fill="#333">全部位于 0.6-0.9L,机构贴臂下侧布置</text>
+  <text x="584" y="388" font-size="9.5" fill="#333">折叠:锚 B 在随臂导轨上 → 所有锚点/运动件</text>
+  <text x="584" y="404" font-size="9.5" fill="#333">全随臂,折叠 = 绕轴刚体转动,零拆装</text>
+  <text x="584" y="420" font-size="8.5" fill="#777">比 v5.2 更干净的折叠定理满足方式</text>
+
+  <rect x="570" y="442" width="286" height="150" rx="6" fill="#f7f7f7"/>
+  <text x="584" y="462" font-size="11" font-weight="700" fill="#191919">代价与验证</text>
+  <text x="584" y="482" font-size="9.5" fill="#333">连杆 119→229 且变平(水平夹角 16.5°)</text>
+  <text x="584" y="500" font-size="9.5" fill="#333">→ 振动连杆力 ~25→40N(Ø6×1 碳杆许用</text>
+  <text x="584" y="516" font-size="9.5" fill="#333">  &gt;500N,裕度 12×,仍无忧)</text>
+  <text x="584" y="536" font-size="9.5" fill="#333">坠机 600N:绕枢轴矩 ~9N·m → 连杆 ~1.6kN</text>
+  <text x="584" y="552" font-size="9.5" fill="#333">由卡箍滑移 + 阻尼器内限位承接(同 v5.2)</text>
+  <text x="584" y="572" font-size="8.5" fill="#777">几何全部数值验证:增量解缠求解器,杆长全程保持</text>
+
+  <text x="100" y="630" font-size="9" fill="#999">方案⑩ v5.3 · 2026-12 · 拾取外移 0.3L→0.6L(用户包络图) · 阻尼条件守恒不变 · i 由 5.9 降为 2.8,由出臂 80→42 补回</text>
+</svg>

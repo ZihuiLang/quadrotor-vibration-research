@@ -1,104 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="760" viewBox="0 0 980 760" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
   <rect width="980" height="760" fill="#ffffff"/>
-  <text x="490" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑩(v5)轴锚膝式摇臂阻尼机构:摇臂放大行程 + 折叠零拆装</text>
-  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#666666">定理应用:全部固定锚点落在折叠轴线上、全部运动件随臂走 → 折叠=绕轴刚体转动,一切杆长自动保持;已确认代价:起落架加高(耳片下伸 60-80mm)、新增杆件的气动成本(接受)</text>
+  <text x="490" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#191919">方案⑩(v5.1)轴锚膝式摇臂阻尼机构:短阻尼杆版</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#666666">接地件只剩"轴上单球+输入连杆"(地基准);阻尼器两端都锚在臂上(非接地,不受折叠定理约束)→ 100mm 短立杆贴臂;机臂=现有弹簧,零新增自由度;杠杆比 2-4 孔位可调</text>
 
   <defs>
-    <marker id="fB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+    <marker id="gB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
       <path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/>
     </marker>
-    <marker id="fO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+    <marker id="gO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
       <path d="M0,0 L9,4.5 L0,9 z" fill="#f47230"/>
     </marker>
   </defs>
 
   <!-- ============ A 展开态侧视 ============ -->
   <rect x="40" y="72" width="560" height="318" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
-  <text x="56" y="94" font-size="13" font-weight="700" fill="#444444">A · 展开态侧视(臂上一行结构不动,只加一套膝式模块)</text>
+  <text x="56" y="94" font-size="13" font-weight="700" fill="#444444">A · 展开态侧视(唯一接地件=折叠轴上的单球耳片)</text>
   <!-- 中框/根座 -->
   <rect x="60" y="130" width="140" height="100" rx="6" fill="#e9eff7" stroke="#257de0" stroke-width="2"/>
   <rect x="205" y="150" width="58" height="88" rx="4" fill="#e8e2d8" stroke="#8a8272" stroke-width="2"/>
   <text x="234" y="144" text-anchor="middle" font-size="10" fill="#6b6350">塑胶根座(现有)</text>
   <!-- 折叠轴 -->
-  <line x1="268" y1="115" x2="268" y2="348" stroke="#444444" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="268" y1="115" x2="268" y2="332" stroke="#444444" stroke-width="1.5" stroke-dasharray="6 4"/>
   <circle cx="268" cy="192" r="7" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
   <circle cx="268" cy="192" r="2" fill="#444444"/>
   <text x="196" y="112" font-size="10" fill="#444444">折叠轴(竖直,现有)</text>
   <!-- 臂 -->
   <rect x="276" y="178" width="280" height="24" fill="#d9d9d9" stroke="#444444" stroke-width="2"/>
-  <text x="340" y="194" font-size="10" fill="#666666">Ø25×1.4×400 碳管(不动)</text>
+  <text x="320" y="194" font-size="10" fill="#666666">Ø25×1.4×400 碳管(不动)</text>
   <!-- 电机 -->
   <rect x="520" y="138" width="38" height="66" rx="4" fill="#cccccc" stroke="#444444" stroke-width="2"/>
   <line x1="503" y1="130" x2="577" y2="130" stroke="#666666" stroke-width="2.5" stroke-dasharray="9 5"/>
   <text x="539" y="218" text-anchor="middle" font-size="10" fill="#666666">电机+桨 350 g</text>
-  <!-- 卡箍+摇臂模块 -->
+  <!-- 卡箍+支架 -->
   <rect x="412" y="168" width="26" height="44" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
-  <text x="425" y="162" text-anchor="middle" font-size="10" fill="#444444">卡箍@0.45L(随臂)</text>
+  <text x="425" y="162" text-anchor="middle" font-size="10" fill="#444444">卡箍@0.4L(随臂)</text>
+  <rect x="438" y="182" width="10" height="12" fill="#9aa7b5" stroke="#444444" stroke-width="1.5"/>
+  <circle cx="447" cy="190" r="4.5" fill="#00b894" opacity="0.85"/>
+  <!-- 摇臂 -->
   <line x1="425" y1="212" x2="425" y2="228" stroke="#444444" stroke-width="4"/>
   <circle cx="425" cy="236" r="8" fill="#ffffff" stroke="#444444" stroke-width="3"/>
   <circle cx="425" cy="236" r="2.5" fill="#444444"/>
   <line x1="425" y1="236" x2="400" y2="262" stroke="#444444" stroke-width="5"/>
-  <line x1="425" y1="236" x2="468" y2="295" stroke="#444444" stroke-width="5"/>
-  <text x="486" y="250" font-size="10" fill="#444444">摇臂(水平轴枢轴,板件,</text>
-  <text x="486" y="264" font-size="10" fill="#444444">多孔位=杠杆比可调,见 D)</text>
-  <text x="376" y="252" font-size="9.5" fill="#666666">短臂(入)</text>
-  <text x="466" y="304" font-size="9.5" fill="#666666">长臂(出)×</text>
-  <!-- 输入连杆 -->
+  <line x1="425" y1="236" x2="460" y2="292" stroke="#444444" stroke-width="5"/>
+  <text x="372" y="252" font-size="9.5" fill="#666666">短臂(入)</text>
+  <text x="462" y="300" font-size="9.5" fill="#666666">长臂(出)</text>
+  <text x="490" y="252" font-size="10" fill="#444444">摇臂(板件,多孔位,见 D)</text>
+  <!-- 输入连杆(唯一接地路径) -->
   <circle cx="400" cy="262" r="5" fill="#00b894" opacity="0.85"/>
-  <line x1="400" y1="262" x2="272" y2="306" stroke="#666666" stroke-width="3.5"/>
-  <text x="310" y="272" font-size="10" fill="#444444">输入连杆(只受轴力)</text>
-  <!-- 双球耳片 -->
+  <line x1="400" y1="262" x2="270" y2="304" stroke="#666666" stroke-width="3.5"/>
+  <text x="298" y="272" font-size="10" fill="#444444">输入连杆(二力杆=地基准)</text>
+  <!-- 单球耳片 -->
   <rect x="264" y="238" width="9" height="58" fill="#9aa7b5" stroke="#444444" stroke-width="1.5"/>
-  <rect x="258" y="296" width="21" height="42" rx="3" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
+  <rect x="258" y="296" width="21" height="22" rx="3" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
   <circle cx="268" cy="306" r="5" fill="#00b894" opacity="0.85"/>
-  <circle cx="268" cy="330" r="5" fill="#00b894" opacity="0.85"/>
-  <text x="180" y="352" font-size="10" fill="#444444">双球耳片:两个锚点都在折叠轴上</text>
-  <text x="180" y="366" font-size="9.5" fill="#666666">(螺接于根部固定侧,下伸 60-80mm)</text>
-  <!-- 阻尼器 -->
-  <circle cx="468" cy="295" r="5" fill="#00b894" opacity="0.85"/>
-  <line x1="465" y1="298" x2="277" y2="327" stroke="#444444" stroke-width="3"/>
-  <rect x="336" y="305" width="70" height="15" rx="5" fill="#cfe4fa" stroke="#257de0" stroke-width="2" transform="rotate(-10 371 312)"/>
-  <text x="352" y="345" font-size="10" fill="#14568c">阻尼器(RC 避震芯,远端锚在轴上)</text>
+  <text x="176" y="338" font-size="10" fill="#444444">单球耳片(下伸更小,起落架压力减轻)</text>
+  <!-- 短阻尼器(臂上双端) -->
+  <circle cx="460" cy="292" r="5" fill="#00b894" opacity="0.85"/>
+  <line x1="460" y1="290" x2="448" y2="194" stroke="#444444" stroke-width="3"/>
+  <rect x="423" y="234" width="60" height="14" rx="5" fill="#cfe4fa" stroke="#257de0" stroke-width="2" transform="rotate(-98 453 241)"/>
+  <text x="486" y="196" font-size="10" fill="#14568c">阻尼器:~100 mm 短立杆,</text>
+  <text x="486" y="210" font-size="10" fill="#14568c">两端都在臂上(1/8 车避震芯)</text>
   <!-- 运动标注 -->
-  <path d="M 447 150 v -13" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <path d="M 447 150 v 13" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <text x="462" y="148" font-size="10" fill="#b34711">臂端挥 ±z</text>
-  <path d="M 443 226 a 14 14 0 0 1 12 10" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <text x="460" y="230" font-size="9.5" fill="#b34711">摇臂转</text>
-  <path d="M 300 316 l 14 4" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <path d="M 440 292 l -14 -4" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <text x="345" y="298" font-size="9.5" fill="#b34711">阻尼行程 ×3</text>
+  <path d="M 392 150 v -13" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#gO)"/>
+  <path d="M 392 150 v 13" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#gO)"/>
+  <text x="352" y="146" font-size="10" fill="#b34711">臂端挥 ±z</text>
+  <path d="M 443 226 a 14 14 0 0 1 12 10" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#gO)"/>
+  <text x="452" y="228" font-size="9.5" fill="#b34711">摇臂转</text>
+  <path d="M 456 268 l -3 12" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#gO)"/>
+  <path d="M 452 212 l 3 -12" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#gO)"/>
+  <text x="500" y="252" font-size="9.5" fill="#b34711">行程 ×2-4</text>
 
   <!-- ============ B 膝动作两态 ============ -->
   <rect x="620" y="72" width="320" height="318" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
   <text x="636" y="94" font-size="13" font-weight="700" fill="#444444">B · 膝动作两态(夸大示意)</text>
   <!-- 态1 -->
-  <circle cx="660" cy="330" r="5" fill="#00b894" opacity="0.85"/>
-  <circle cx="660" cy="356" r="5" fill="#00b894" opacity="0.85"/>
-  <circle cx="745" cy="200" r="7" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
-  <line x1="745" y1="200" x2="716" y2="228" stroke="#444444" stroke-width="4"/>
-  <line x1="745" y1="200" x2="782" y2="248" stroke="#444444" stroke-width="4"/>
-  <line x1="716" y1="228" x2="660" y2="330" stroke="#666666" stroke-width="3"/>
-  <line x1="782" y1="248" x2="662" y2="356" stroke="#444444" stroke-width="2.5"/>
-  <text x="700" y="376" font-size="10" fill="#444444">① 臂中位(阻尼器长 L0)</text>
+  <line x1="656" y1="186" x2="736" y2="186" stroke="#999999" stroke-width="6" stroke-linecap="round"/>
+  <text x="668" y="176" font-size="9.5" fill="#666666">臂(中位)</text>
+  <circle cx="700" cy="230" r="7" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <line x1="700" y1="230" x2="672" y2="258" stroke="#444444" stroke-width="4"/>
+  <line x1="700" y1="230" x2="748" y2="286" stroke="#444444" stroke-width="4"/>
+  <line x1="672" y1="258" x2="628" y2="330" stroke="#666666" stroke-width="3"/>
+  <circle cx="672" cy="258" r="4" fill="#00b894" opacity="0.85"/>
+  <circle cx="628" cy="330" r="5" fill="#00b894" opacity="0.85"/>
+  <path d="M 616 338 l 24 0 M 616 338 l 5 -5 M 640 338 l -5 -5 M 622 338 l 4 -6 M 634 338 l -4 -6" stroke="#8a8a8a" stroke-width="1.5" fill="none"/>
+  <circle cx="737" cy="199" r="4.5" fill="#00b894" opacity="0.85"/>
+  <line x1="748" y1="284" x2="738" y2="203" stroke="#444444" stroke-width="2.5"/>
+  <rect x="732" y="224" width="22" height="12" rx="4" fill="#cfe4fa" stroke="#257de0" stroke-width="1.8"/>
+  <text x="700" y="362" font-size="10" fill="#444444">① 中位(阻尼器长 L0)</text>
+  <text x="640" y="348" font-size="9" fill="#00775e">固定球(轴上)</text>
   <!-- 态2 -->
-  <circle cx="860" cy="330" r="5" fill="#00b894" opacity="0.85"/>
-  <circle cx="860" cy="356" r="5" fill="#00b894" opacity="0.85"/>
-  <circle cx="905" cy="168" r="7" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
-  <line x1="905" y1="168" x2="884" y2="204" stroke="#444444" stroke-width="4"/>
-  <line x1="905" y1="168" x2="912" y2="222" stroke="#444444" stroke-width="4"/>
-  <line x1="884" y1="204" x2="860" y2="330" stroke="#666666" stroke-width="3"/>
-  <line x1="912" y1="222" x2="862" y2="356" stroke="#444444" stroke-width="2.5"/>
-  <path d="M 918 128 v 12" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#fO)"/>
-  <text x="925" y="136" font-size="9.5" fill="#b34711">臂上挥</text>
-  <text x="900" y="376" font-size="10" fill="#444444">② 臂上挥(阻尼器压短)</text>
-  <text x="648" y="398" font-size="9.5" fill="#666666">实际量级:臂端 ±0.25 mm → 阻尼器 ±0.7 mm(比 3);</text>
-  <text x="648" y="412" font-size="9.5" fill="#666666">锚球不动,连杆拽短臂 → 摇臂转 → 长臂压阻尼器</text>
-  <text x="648" y="426" font-size="9.5" fill="#666666">唯一 Z 向受力路径=阻尼器,无刚性旁路</text>
-  <text x="648" y="440" font-size="9.5" fill="#666666">(耳片/连杆只受轴力,无压杆失稳构型)</text>
-  <text x="648" y="460" font-size="10" fill="#666666"></text>
-  <text x="648" y="474" font-size="10" fill="#666666"></text>
-  <text x="648" y="382" font-size="10" fill="#666666"></text>
+  <line x1="816" y1="160" x2="896" y2="160" stroke="#999999" stroke-width="6" stroke-linecap="round"/>
+  <text x="828" y="150" font-size="9.5" fill="#666666">臂(上挥)</text>
+  <circle cx="860" cy="205" r="7" fill="#ffffff" stroke="#444444" stroke-width="2.5"/>
+  <line x1="860" y1="205" x2="836" y2="236" stroke="#444444" stroke-width="4"/>
+  <line x1="860" y1="205" x2="900" y2="255" stroke="#444444" stroke-width="4"/>
+  <line x1="836" y1="236" x2="788" y2="330" stroke="#666666" stroke-width="3"/>
+  <circle cx="836" cy="236" r="4" fill="#00b894" opacity="0.85"/>
+  <circle cx="788" cy="330" r="5" fill="#00b894" opacity="0.85"/>
+  <path d="M 776 338 l 24 0 M 776 338 l 5 -5 M 800 338 l -5 -5 M 782 338 l 4 -6 M 794 338 l -4 -6" stroke="#8a8a8a" stroke-width="1.5" fill="none"/>
+  <circle cx="897" cy="173" r="4.5" fill="#00b894" opacity="0.85"/>
+  <line x1="900" y1="253" x2="898" y2="177" stroke="#444444" stroke-width="2.5"/>
+  <rect x="892" y="198" width="22" height="12" rx="4" fill="#cfe4fa" stroke="#257de0" stroke-width="1.8"/>
+  <text x="900" y="362" font-size="10" fill="#444444">② 上挥(阻尼器压短)</text>
+  <text x="648" y="384" font-size="9.5" fill="#666666">地=固定球不动;连杆拽短臂→摇臂转→长臂把短阻尼器压短;</text>
+  <text x="648" y="398" font-size="9.5" fill="#666666">实际量级:臂端 ±0.25 mm → 阻尼器 ±0.9 mm(比 4);唯一 Z 传力路径=阻尼器</text>
 
   <!-- ============ C 折叠验证(俯视) ============ -->
   <rect x="40" y="408" width="560" height="232" rx="8" fill="#ffffff" stroke="#c2c2c2"/>
@@ -110,17 +115,15 @@
   <line x1="107" y1="530" x2="440" y2="530" stroke="#444444" stroke-width="5"/>
   <rect x="290" y="518" width="22" height="24" fill="#9aa7b5" stroke="#444444" stroke-width="2"/>
   <line x1="100" y1="530" x2="292" y2="522" stroke="#666666" stroke-width="2.5"/>
-  <line x1="100" y1="530" x2="296" y2="540" stroke="#257de0" stroke-width="2.5"/>
-  <text x="330" y="556" font-size="9.5" fill="#666666">模块(卡箍+摇臂+连杆+阻尼,全随臂)</text>
+  <text x="330" y="556" font-size="9.5" fill="#666666">模块(卡箍+摇臂+连杆+短阻尼器,全随臂)</text>
   <!-- 折叠态 -->
   <line x1="100" y1="530" x2="205" y2="636" stroke="#444444" stroke-width="4" stroke-dasharray="9 5"/>
   <rect x="158" y="596" width="20" height="22" fill="#9aa7b5" stroke="#444444" stroke-width="1.5" stroke-dasharray="4 3"/>
   <line x1="100" y1="530" x2="160" y2="592" stroke="#666666" stroke-width="2" stroke-dasharray="5 4"/>
-  <line x1="100" y1="530" x2="166" y2="606" stroke="#257de0" stroke-width="2" stroke-dasharray="5 4"/>
-  <path d="M 436 522 A 330 330 0 0 1 218 618" fill="none" stroke="#f47230" stroke-width="2.5" stroke-dasharray="9 5" marker-end="url(#fO)"/>
+  <path d="M 436 522 A 330 330 0 0 1 218 618" fill="none" stroke="#f47230" stroke-width="2.5" stroke-dasharray="9 5" marker-end="url(#gO)"/>
   <text x="262" y="486" font-size="10" fill="#b34711">折叠:整套机构绕轴转过去</text>
   <rect x="56" y="608" width="528" height="26" rx="4" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
-  <text x="68" y="625" font-size="10.5" fill="#14568c">定理:锚点全在轴上 + 运动件全在臂上 → 绕轴转动中每个"半径+高度"不变 → 所有杆长保持,零拆装零对位</text>
+  <text x="68" y="625" font-size="10.5" fill="#14568c">定理:接地锚点全在轴上(本版仅 1 个)+ 运动件全在臂上 → 绕轴转动中杆长不变,零拆装零对位</text>
 
   <!-- ============ D 摇臂件与数字 ============ -->
   <rect x="620" y="408" width="320" height="232" rx="8" fill="#f7f7f7" stroke="#c2c2c2"/>
@@ -138,18 +141,18 @@
   <circle cx="748" cy="540" r="3" fill="#ffffff" stroke="#257de0" stroke-width="1.8"/>
   <text x="620" y="530" font-size="9.5" fill="#a34310">入孔位×3</text>
   <text x="760" y="548" font-size="9.5" fill="#14568c">出孔位×3</text>
-  <text x="770" y="470" font-size="10" fill="#444444">杠杆比 2/2.5/3/3.5/4 孔位</text>
-  <text x="770" y="486" font-size="10" fill="#444444">(先装 3,台架不够往 4 挪)</text>
+  <text x="766" y="470" font-size="10" fill="#444444">比 2/2.5/3/3.5/4 孔位</text>
+  <text x="766" y="486" font-size="10" fill="#444444">(先装 3,不够往 4 挪)</text>
   <!-- 数字 -->
   <rect x="636" y="556" width="290" height="76" rx="6" fill="#ffffff" stroke="#c2c2c2"/>
-  <text x="648" y="576" font-size="10.5" fill="#444444">· 阻尼器需求:比例 4 时 c ≈ 6 N·s/m(轻油即达)</text>
-  <text x="648" y="594" font-size="10.5" fill="#444444">· 行程预算(比例 4):振动 ±0.9 mm + 准静态 22 mm</text>
-  <text x="648" y="612" font-size="10.5" fill="#444444">  → 选 1/8 车避震芯(行程 25-35 mm);摇臂摆角 ±16°</text>
-  <text x="648" y="630" font-size="10.5" fill="#444444">· ζ 目标 15-20% → Q 50→2.5-3.3,80G→4-5G;机臂=现有弹簧,零新增自由度</text>
+  <text x="648" y="576" font-size="10.5" fill="#444444">· 比例 4 时:c ≈ 6 N·s/m;振动行程 ±0.9 mm</text>
+  <text x="648" y="594" font-size="10.5" fill="#444444">· 准静态 22 mm → 1/8 车芯(眼距 100-120,</text>
+  <text x="648" y="612" font-size="10.5" fill="#444444">  行程 25-35);摇臂摆角 ±16°(几何按此校核)</text>
+  <text x="648" y="630" font-size="10.5" fill="#444444">· ζ 15-20% → 80G→4-5G;零新增自由度</text>
 
   <!-- 底部 -->
   <rect x="40" y="660" width="910" height="80" rx="8" fill="#eef6ff" stroke="#257de0" stroke-width="1"/>
-  <text x="56" y="684" font-size="12" font-weight="700" fill="#14568c">v5 = 摇臂放大 + 折叠定理:4 类件(卡箍摇臂板/标准杆端连杆/RC避震芯/双球耳片),零开模;</text>
-  <text x="56" y="702" font-size="11" fill="#444444">无底板依赖(锚点=折叠轴正下方耳片)、无磁吸、无滚动接触、无细长压杆;几何修正因子由锤击台标定(多孔位即为此留);</text>
-  <text x="56" y="720" font-size="11" fill="#444444">已确认代价:起落架加高(耳片 60-80mm 下伸)、新增杆件气动成本;坠机最弱环节=球铰(当保险丝设计)</text>
+  <text x="56" y="684" font-size="12" font-weight="700" fill="#14568c">v5.1 = 短阻尼杆版:接地件仅"轴上单球+输入连杆"(连杆=地基准/二力杆/长度动力学自由);阻尼器双端随臂→100mm 短立杆贴臂;</text>
+  <text x="56" y="702" font-size="11" fill="#444444">耳片单球下伸更小(起落架压力减轻);机臂=现有弹簧,摇臂只做放大,孔位 2-4 离散可调;零开模,RC 货架件+两件机加</text>
+  <text x="56" y="720" font-size="11" fill="#444444">已确认代价:起落架加高、新增杆件气动成本;坠机最弱环节=球铰(保险丝设计)</text>
 </svg>

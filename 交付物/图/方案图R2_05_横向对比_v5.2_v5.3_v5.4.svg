@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="730" viewBox="0 0 980 730" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="730" fill="#ffffff"/>
+  <text x="490" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">方案⑩ 三版横向对比 · v5.2 近端随臂 / v5.3 远端随臂 / v5.4 机身侧机构</text>
+  <text x="490" y="44" text-anchor="middle" font-size="11" fill="#b34711">三版均满足折叠定理(跨界连杆的机身端在折叠轴线上,零拆装);下方小图等比 0.58:1,坐标同族(x 沿臂,z 向下)</text>
+
+  <!-- ============ 三个小图 ============ -->
+  <!-- v5.2 -->
+  <g>
+    <rect x="20" y="58" width="300" height="272" rx="6" fill="#fbfbfb" stroke="#e2e2e2"/>
+    <text x="32" y="76" font-size="11" font-weight="700" fill="#14568c">v5.2 近端随臂</text>
+    <text x="32" y="90" font-size="8.5" fill="#777">机构挂在臂上 0.07-0.65L,根侧仅 G 耳片</text>
+    <line x1="40" y1="148" x2="272" y2="148" stroke="#444" stroke-width="4"/>
+    <rect x="266" y="132" width="16" height="32" fill="#d6d6d6" stroke="#444"/>
+    <polygon points="36,154 44,154 43,200 37,200" fill="#f4b08a" stroke="#b34711"/>
+    <circle cx="40" cy="145.1" r="3" fill="#fff" stroke="#b34711" stroke-width="1.6"/>
+    <rect x="81" y="140" width="16" height="22" fill="#9aa7b5" stroke="#444"/>
+    <line x1="83" y1="162" x2="40" y2="145.1" stroke="#257de0" stroke-width="2.5"/>
+    <line x1="89" y1="162" x2="40" y2="145.1" stroke="#257de0" stroke-width="2.5"/>
+    <line x1="89" y1="162" x2="117" y2="190" stroke="#f47230" stroke-width="3"/>
+    <line x1="117" y1="190" x2="161" y2="142" stroke="#00b894" stroke-width="2.5"/>
+    <text x="180" y="200" font-size="8" fill="#666">摇臂+阻尼器随臂</text>
+    <text x="32" y="250" font-size="8.5" fill="#333">· 根部体积:侧板跨 140 从根伸出</text>
+    <text x="32" y="266" font-size="8.5" fill="#333">· 已被用户判"根部拥挤"</text>
+    <text x="32" y="282" font-size="8.5" fill="#333">· 数值:见下表(2026-12-23 修正版)</text>
+    <text x="32" y="316" font-size="8.5" fill="#999">保留作对照基准</text>
+  </g>
+  <!-- v5.3 -->
+  <g>
+    <rect x="340" y="58" width="300" height="272" rx="6" fill="#fbfbfb" stroke="#f4b08a"/>
+    <text x="352" y="76" font-size="11" font-weight="700" fill="#b34711">v5.3 远端随臂(现行)</text>
+    <text x="352" y="90" font-size="8.5" fill="#777">机构挂在臂上 0.6-0.9L,根侧仅 G 耳片(18g)</text>
+    <line x1="360" y1="148" x2="592" y2="148" stroke="#444" stroke-width="4"/>
+    <rect x="586" y="132" width="16" height="32" fill="#d6d6d6" stroke="#444"/>
+    <polygon points="356,154 364,154 363,200 357,200" fill="#f4b08a" stroke="#b34711"/>
+    <circle cx="360" cy="145.1" r="3" fill="#fff" stroke="#b34711" stroke-width="1.6"/>
+    <rect x="494" y="140" width="18" height="22" fill="#9aa7b5" stroke="#444"/>
+    <line x1="487" y1="140" x2="592" y2="140" stroke="#257de0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="487" y1="164.4" x2="360" y2="145.1" stroke="#257de0" stroke-width="2.5"/>
+    <line x1="503" y1="162" x2="529" y2="184" stroke="#f47230" stroke-width="3"/>
+    <line x1="529" y1="184" x2="589" y2="142" stroke="#00b894" stroke-width="2.5"/>
+    <text x="470" y="200" font-size="8" fill="#666">摇臂+阻尼器随臂(远端)</text>
+    <text x="352" y="250" font-size="8.5" fill="#333">· 根部净空 ✓(按用户包络图)</text>
+    <text x="352" y="266" font-size="8.5" fill="#333">· 代价:臂上 95g@0.6L + 下洗暴露</text>
+    <text x="352" y="282" font-size="8.5" fill="#333">· 折叠:整体随臂刚体转,最干净</text>
+    <text x="352" y="316" font-size="8.5" fill="#999">配套:1:1 图 + 作动/折叠动画已交付</text>
+  </g>
+  <!-- v5.4 -->
+  <g>
+    <rect x="660" y="58" width="300" height="272" rx="6" fill="#fbfbfb" stroke="#00b894"/>
+    <text x="672" y="76" font-size="11" font-weight="700" fill="#008063">v5.4 机身侧机构(按用户手绘)</text>
+    <text x="672" y="90" font-size="8.5" fill="#777">摇臂+阻尼器在角隅;臂上仅拾取卡箍 16g</text>
+    <line x1="735" y1="148" x2="967" y2="148" stroke="#444" stroke-width="4"/>
+    <rect x="961" y="132" width="16" height="32" fill="#d6d6d6" stroke="#444"/>
+    <rect x="700" y="148" width="42" height="60" fill="#eee9df" stroke="#8a8272"/>
+    <text x="672" y="230" font-size="8" fill="#8a8272">机身角隅</text>
+    <circle cx="735" cy="170" r="3.5" fill="#fff" stroke="#b34711" stroke-width="2"/>
+    <text x="676" y="166" font-size="8" fill="#b34711">球销(轴上)</text>
+    <rect x="879" y="140" width="18" height="16" fill="#9aa7b5" stroke="#444"/>
+    <line x1="735" y1="170" x2="888" y2="148" stroke="#257de0" stroke-width="2.5"/>
+    <line x1="733" y1="171" x2="724" y2="196" stroke="#f47230" stroke-width="3"/>
+    <line x1="724" y1="196" x2="676" y2="218" stroke="#00b894" stroke-width="2.5"/>
+    <text x="672" y="250" font-size="8.5" fill="#333">· 臂上零附加 → 惯量/模态/下洗全免 ✓</text>
+    <text x="672" y="266" font-size="8.5" fill="#333">· 折叠:连杆绕球销偏航,机构不动 ✓</text>
+    <text x="672" y="282" font-size="8.5" fill="#333">· 代价:坠机 4kN 进角隅 + 四角共位布置</text>
+    <text x="672" y="316" font-size="8.5" fill="#999">连杆更平(8.3°)→ 坠机连杆力高于 v5.3</text>
+  </g>
+
+  <!-- ============ 对比表 ============ -->
+  <text x="25" y="356" font-size="12" font-weight="700" fill="#191919">横向对比表(2026-12-23 修正数值,圆-圆求解器验证)</text>
+  <g font-size="9.5">
+    <rect x="25" y="366" width="145" height="26" fill="#efefef"/><text x="33" y="383" font-weight="700">项目</text>
+    <rect x="170" y="366" width="230" height="26" fill="#e8f1fb"/><text x="180" y="383" font-weight="700" fill="#14568c">v5.2 近端随臂</text>
+    <rect x="400" y="366" width="230" height="26" fill="#fdeee3"/><text x="410" y="383" font-weight="700" fill="#b34711">v5.3 远端随臂</text>
+    <rect x="630" y="366" width="325" height="26" fill="#e2f5ee"/><text x="640" y="383" font-weight="700" fill="#008063">v5.4 机身侧机构</text>
+
+    <text x="33" y="409" fill="#333">拾取点</text><text x="180" y="409" fill="#333">0.3L(120mm)</text><text x="410" y="409" fill="#333">0.6L(240mm)</text><text x="640" y="409" fill="#333">0.65L(260mm)</text>
+    <text x="33" y="433" fill="#333">机构位置</text><text x="180" y="433" fill="#333">随臂·近根(0.07-0.65L)</text><text x="410" y="433" fill="#333">随臂·远端(0.6-0.9L)</text><text x="640" y="433" fill="#333">机身侧角隅(根下)</text>
+    <text x="33" y="457" fill="#333">根侧留存</text><text x="180" y="457" fill="#333">G 耳片 18g + 跨140侧板</text><text x="410" y="457" fill="#333">G 耳片 18g(其余净空)</text><text x="640" y="457" fill="#333">摇臂+阻尼器+连杆+球销 ≈75g</text>
+    <text x="33" y="481" fill="#333">臂侧附加质量</text><text x="180" y="481" fill="#333">≈95g @0.3L</text><text x="410" y="481" fill="#333">≈95g @0.6L</text><text x="640" y="481" fill="#333">≈16g(仅拾取卡箍)</text>
+    <text x="33" y="505" fill="#333">俯仰/滚转惯量代价</text><text x="180" y="505" fill="#333">≈0</text><text x="410" y="505" fill="#333">+0.022 kg·m²</text><text x="640" y="505" fill="#333">≈0</text>
+    <text x="33" y="529" fill="#333">臂一阶弯曲模态</text><text x="180" y="529" fill="#333">不变</text><text x="410" y="529" fill="#333">fn ≈ −2.5%(附加模态质量)</text><text x="640" y="529" fill="#333">不变</text>
+    <text x="33" y="553" fill="#333">桨下洗暴露</text><text x="180" y="553" fill="#333">无</text><text x="410" y="553" fill="#333">有(0.6-0.9L 在桨盘内)</text><text x="640" y="553" fill="#333">无</text>
+    <text x="33" y="577" fill="#333">i_vib / c 需求</text><text x="180" y="577" fill="#333">4.55 / ≈10 N·s/m</text><text x="410" y="577" fill="#333">2.60 / ≈7.9 N·s/m</text><text x="640" y="577" fill="#333">2.37 / ≈8.1 N·s/m</text>
+    <text x="33" y="601" fill="#333">悬停→满推阻尼行程</text><text x="180" y="601" fill="#333">≈14.3mm</text><text x="410" y="601" fill="#333">13.5mm</text><text x="640" y="601" fill="#333">15.7mm(缩短向)</text>
+    <text x="33" y="625" fill="#333">振动连杆力</text><text x="180" y="625" fill="#333">≈30N</text><text x="410" y="625" fill="#333">≈33N</text><text x="640" y="625" fill="#333">≈72N(连杆更平 8.3°)</text>
+    <text x="33" y="649" fill="#333">坠机载荷路径</text><text x="180" y="649" fill="#333">臂上滑移+阻尼内限位</text><text x="410" y="649" fill="#333">同左(臂上消化)</text><text x="640" y="649" fill="#333">连杆 ~4kN → 剪切销+限位 → 机身角隅</text>
+    <text x="33" y="673" fill="#333">轴共轴公差</text><text x="180" y="673" fill="#333">G 耳片 ±0.3mm</text><text x="410" y="673" fill="#333">G 耳片 ±0.3mm</text><text x="640" y="673" fill="#333">球销 ±0.3mm(共享铰衬套可消)</text>
+    <text x="33" y="697" fill="#333" font-weight="700">折叠</text><text x="180" y="697" fill="#008063" font-weight="700">零拆装 ✓</text><text x="410" y="697" fill="#008063" font-weight="700">零拆装 ✓(整体随臂转)</text><text x="640" y="697" fill="#008063" font-weight="700">零拆装 ✓(连杆绕球销偏航)</text>
+    <line x1="25" y1="392" x2="955" y2="392" stroke="#ddd"/><line x1="25" y1="416" x2="955" y2="416" stroke="#eee"/>
+    <line x1="25" y1="440" x2="955" y2="440" stroke="#eee"/><line x1="25" y1="464" x2="955" y2="464" stroke="#eee"/>
+    <line x1="25" y1="488" x2="955" y2="488" stroke="#eee"/><line x1="25" y1="512" x2="955" y2="512" stroke="#eee"/>
+    <line x1="25" y1="536" x2="955" y2="536" stroke="#eee"/><line x1="25" y1="560" x2="955" y2="560" stroke="#eee"/>
+    <line x1="25" y1="584" x2="955" y2="584" stroke="#eee"/><line x1="25" y1="608" x2="955" y2="608" stroke="#eee"/>
+    <line x1="25" y1="632" x2="955" y2="632" stroke="#eee"/><line x1="25" y1="656" x2="955" y2="656" stroke="#eee"/>
+    <line x1="25" y1="680" x2="955" y2="680" stroke="#eee"/>
+  </g>
+  <text x="25" y="722" font-size="9" fill="#999">选型要点:三版阻尼条件同货架档(c≈8-10);v5.3 赢在折叠最干净+坠机在臂上消化,v5.4 赢在臂零附加(惯量/模态/下洗);决定项是"坠机载荷进角隅"与"四角共位布置"是否可接受</text>
+</svg>

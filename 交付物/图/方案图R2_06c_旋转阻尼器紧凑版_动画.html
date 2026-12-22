@@ -94,7 +94,7 @@ el('path',{d:`M ${px(-14)} ${py(100)} L ${px(14)} ${py(100)} M ${px(-10)} ${py(1
 const tG=el('text',{x:px(4),y:py(100)+18,'font-size':9,fill:'#444'});tG.textContent='地 G(0,95)';
 const tP=el('text',{x:0,y:0,'font-size':9,fill:'#14568c'});
 const tT=el('text',{x:0,y:0,'font-size':9,fill:'#444'});
-let prevT=null, betaRel0=null;
+let prevT=null, prevRaw=null, relAcc=0, betaRel0=null;
 function solve(alphaDeg){
   const a=alphaDeg*Math.PI/180;
   const d={x:Math.cos(a),z:Math.sin(a)}, n={x:-Math.sin(a),z:Math.cos(a)};
@@ -108,10 +108,11 @@ function solve(alphaDeg){
   const T=(prevT&&Math.hypot(T1.x-prevT.x,T1.z-prevT.z)<Math.hypot(T2.x-prevT.x,T2.z-prevT.z))?T1:T2;
   if(!prevT) prevT={x:T0.x,z:T0.z};
   prevT=T;
-  const betaWorld=Math.atan2(T.z-P.z, -(T.x-P.x));  // 以 −x 轴为基准,避免 π 绕圈
-  const betaRel=betaWorld-a;              // 杠杆相对模块(阻尼器视角)
-  if(betaRel0===null) betaRel0=betaRel;
-  return {d,n,C,P,T,beta:betaRel};
+  const raw=Math.atan2(T.z-P.z, T.x-P.x)-a;   // 世界角−模块角
+  if(prevRaw===null){ relAcc=raw; } else { let dd=raw-prevRaw; dd-=2*Math.PI*Math.round(dd/(2*Math.PI)); relAcc+=dd; }
+  prevRaw=raw;
+  if(betaRel0===null) betaRel0=relAcc;
+  return {d,n,C,P,T,beta:relAcc};
 }
 function render(alphaDeg){
   const {d,C,P,T,beta}=solve(alphaDeg);
@@ -146,7 +147,7 @@ function render(alphaDeg){
   document.getElementById('tipmm').textContent=tipz.toFixed(1);
   document.getElementById('pickz').textContent=pickz.toFixed(2);
   document.getElementById('bdeg').textContent=(dbeta*180/Math.PI).toFixed(2)+'°';
-  document.getElementById('effR').textContent=(Math.abs(dbeta)>1e-4)?(pickz/(dbeta)).toFixed(1)+' mm(设计点≈94)':'—';
+  document.getElementById('effR').textContent=(Math.abs(dbeta)>1e-4)?(pickz/(dbeta)).toFixed(1)+' mm(设计点≈97)':'—';
   // 振动力矩:真实振动 ±0.22mm@133Hz → β̇=(0.22/0.094)*2π*133
   const bdot=(0.22/0.094)*2*Math.PI*133;
   document.getElementById('tq').textContent=(1.9*bdot).toFixed(2)+' N·m(c_θ=1.9)';

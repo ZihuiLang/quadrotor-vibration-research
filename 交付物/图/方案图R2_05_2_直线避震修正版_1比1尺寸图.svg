@@ -2,6 +2,7 @@
   <rect width="870" height="640" fill="#ffffff"/>
   <text x="435" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">方案⑩ v5.2 直线避震修正版 · 1:1 尺寸图(1 SVG 单位 = 1 mm,等比)</text>
   <text x="435" y="44" text-anchor="middle" font-size="11" fill="#b34711">替代已作废的 v5.1 图:输入臂水平⊥挥舞(修正规则);实测传递比 i≈5.3-6.2(数值解),比旧声称的 4 还高;数值经增量解缠求解器验证</text>
+  <text x="435" y="60" text-anchor="middle" font-size="10.5" fill="#c0392b">【2026-12-23 修正】锚 B 随臂(挂随臂导轨)重算:振动段 i≈4.6,悬停→满推行程≈14mm,c 需求≈10 N·s/m(本图原值按 B 固定点高估)— 已被 v5.3(0.6L 外移,R48,c≈7.9)取代,保留作对照</text>
 
   <defs>
     <marker id="d7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">

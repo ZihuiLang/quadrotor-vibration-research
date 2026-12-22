@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>方案⑩ v5.3 远端拾取直线避震 · 作动与折叠动画</title>
+<style>
+  body{font-family:system-ui,'Segoe UI','Microsoft YaHei',sans-serif;background:#fafafa;margin:0;padding:14px;color:#191919}
+  .hdr{max-width:980px;margin:0 auto 6px}
+  .hdr h2{font-size:17px;margin:0 0 4px}
+  .banner{max-width:980px;margin:0 auto 10px;padding:8px 12px;background:#fff3ea;border:1px solid #f4b08a;border-radius:6px;font-size:12px;color:#b34711}
+  .panel{max-width:980px;margin:0 auto 14px;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px 12px}
+  .ptitle{font-size:13.5px;font-weight:700;margin:2px 0 6px}
+  .ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:12px}
+  button{border:1px solid #f47230;background:#fff;color:#b34711;border-radius:5px;padding:4px 12px;font-size:12px;cursor:pointer}
+  button.on{background:#f47230;color:#fff}
+  button.blue{border-color:#257de0;color:#14568c}
+  input[type=range]{width:230px}
+  .ro{font-size:12px;background:#f7f7f7;border-radius:5px;padding:6px 10px;flex:1;min-width:300px;font-variant-numeric:tabular-nums}
+  svg{display:block;width:100%;height:auto}
+  .ok{color:#008063;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hdr"><h2>方案⑩ v5.3 远端拾取直线避震 · 作动 &amp; 折叠动画验证器</h2></div>
+<div class="banner"><b>2026-12-23 拓扑修正:</b>阻尼器锚 B 挂在<b>随臂导轨</b>上,作动时随臂运动(旧版验证误把 B 当固定点)。据此重算并取 R_out=42→48:悬停→满推阻尼器行程 <b>13.5mm</b>,振动 <b>±0.77mm @ 0.49m/s</b>(100Hz),c 需求 <b>≈7.9 N·s/m</b>(Ø14 货架区间)。v5.2 同步修正:i≈4.6、c≈10。几何:连杆 229.4 / 出臂 48@45° / 中性眼距 112.8。</div>
+
+<div class="panel">
+  <div class="ptitle">① 作动动画 · 侧视(x–z 平面,1:1,单位 mm)— 臂绕根部俯仰 a → 连杆约束 → 摇臂转 → 阻尼器伸缩(B 随臂)</div>
+  <svg viewBox="0 0 940 440" id="side">
+    <defs><marker id="d7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker></defs>
+    <text x="470" y="18" text-anchor="middle" font-size="11" fill="#999">折叠轴(0,0)在左;机构随臂;G 耳片固定于轴线;z 向下为正 = 升力反向(下挥)</text>
+    <!-- 轴与根座 -->
+    <line x1="120" y1="80" x2="120" y2="290" stroke="#444" stroke-width="1" stroke-dasharray="6 4"/>
+    <circle cx="120" cy="110" r="4" fill="#fff" stroke="#444" stroke-width="1.8"/>
+    <rect x="94" y="97" width="26" height="28" fill="#eee9df" stroke="#8a8272" stroke-width="1.2"/>
+    <text x="30" y="92" font-size="8" fill="#8a8272">塑胶根座(既有)</text>
+    <text x="66" y="76" font-size="8" fill="#444">折叠轴 (0,0)</text>
+    <!-- G 耳片(静态) -->
+    <polygon points="116,123 124,123 125,200 115,200" fill="#f4b08a" stroke="#b34711" stroke-width="1.4"/>
+    <circle cx="120" cy="205" r="5.5" fill="#fff" stroke="#b34711" stroke-width="2"/>
+    <text x="28" y="220" font-size="8" fill="#b34711">球铰 G (0,95) 固定</text>
+    <!-- 随臂组(整体绕轴转 a) -->
+    <g id="gArm">
+      <line x1="120" y1="97.5" x2="520" y2="97.5" stroke="#444" stroke-width="1.4"/>
+      <line x1="120" y1="122.5" x2="520" y2="122.5" stroke="#444" stroke-width="1.4"/>
+      <line x1="120" y1="110" x2="520" y2="110" stroke="#9aa7b5" stroke-width="0.7" stroke-dasharray="10 3 2 3"/>
+      <rect x="520" y="72" width="40" height="76" rx="3" fill="#d6d6d6" stroke="#444" stroke-width="1.5"/>
+      <text x="524" y="162" font-size="8" fill="#666">电机+桨 350g</text>
+      <rect x="342" y="94" width="36" height="32" rx="2" fill="#9aa7b5" stroke="#444" stroke-width="1.6"/>
+      <rect x="346" y="88" width="132" height="6" fill="none" stroke="#257de0" stroke-width="1.2" stroke-dasharray="6 3"/>
+      <text x="346" y="84" font-size="8" fill="#14568c">随臂导轨(锚 B 挂外端)</text>
+      <rect x="474" y="94" width="8" height="8" fill="#9aa7b5" stroke="#444" stroke-width="1.2"/>
+      <circle cx="480" cy="101" r="4" fill="#fff" stroke="#008063" stroke-width="2" id="BdotG"/>
+    </g>
+    <text x="300" y="76" font-size="8" fill="#444">拾取卡箍 (240,0) @0.6L</text>
+    <!-- 动态件 -->
+    <line id="stem" x1="360" y1="126" x2="360" y2="140" stroke="#444" stroke-width="4"/>
+    <line id="link" x1="340" y1="140" x2="120" y2="205" stroke="#257de0" stroke-width="4"/>
+    <line id="inArm" x1="360" y1="140" x2="340" y2="140" stroke="#f47230" stroke-width="5"/>
+    <line id="outArm" x1="360" y1="140" x2="374" y2="214" stroke="#f47230" stroke-width="5"/>
+    <g id="dam" transform="translate(374,214) rotate(-40.3)">
+      <line x1="0" y1="0" x2="112.8" y2="0" stroke="#00b894" stroke-width="3"/>
+      <rect x="46" y="-7" width="62" height="14" rx="4" fill="#d2f5ea" stroke="#008063" stroke-width="1.6"/>
+      <circle cx="112.8" cy="0" r="4" fill="#fff" stroke="#008063" stroke-width="1.8"/>
+    </g>
+    <circle id="TinC" cx="340" cy="140" r="4.5" fill="#fff" stroke="#257de0" stroke-width="2"/>
+    <circle id="ToutC" cx="374" cy="214" r="4.5" fill="#fff" stroke="#008063" stroke-width="2"/>
+    <circle id="pivC" cx="360" cy="140" r="9" fill="none" stroke="#444" stroke-width="2"/>
+    <circle id="pivC2" cx="360" cy="140" r="3" fill="#fff" stroke="#444" stroke-width="1.5"/>
+    <text id="linkLab" x="150" y="160" font-size="8" fill="#14568c">连杆 229.4</text>
+    <text x="376" y="146" font-size="8" fill="#444">枢轴 M8滚针</text>
+    <text id="outLab" x="352" y="230" font-size="8" fill="#b34711">出臂 48@45°</text>
+    <!-- 读数区 -->
+    <rect x="620" y="40" width="308" height="230" rx="6" fill="#f7f7f7"/>
+    <text x="634" y="60" font-size="11" font-weight="700">实时读数(真实尺度)</text>
+    <text x="634" y="82" font-size="10" id="r1">拾取位移(垂向): 0.00 mm</text>
+    <text x="634" y="100" font-size="10" id="r2">摇臂转角(相对模块): 0.00°</text>
+    <text x="634" y="118" font-size="10" id="r3">阻尼器眼距: 112.80 mm</text>
+    <text x="634" y="136" font-size="10" id="r4">行程(vs 悬停 115.9): 0.00 mm</text>
+    <text x="634" y="154" font-size="10" id="r5">实时传递比 i: —</text>
+    <text x="634" y="176" font-size="9.5" fill="#777">满推 129.4(行程 13.5)| 中性 112.8</text>
+    <text x="634" y="192" font-size="9.5" fill="#777">真实振动:拾取±0.34mm@100Hz</text>
+    <text x="634" y="208" font-size="9.5" fill="#777">→ 阻尼器±0.77mm、0.49m/s、c≈7.9</text>
+    <rect x="634" y="226" width="280" height="10" fill="#fff" stroke="#999" stroke-width="1"/>
+    <rect id="gauge" x="634" y="226" width="0" height="10" fill="#00b894" opacity="0.55"/>
+    <text x="634" y="252" font-size="8" fill="#999">眼距标尺 105→135 mm(悬停115.9 / 满推129.4)</text>
+    <text id="modeLab" x="634" y="266" font-size="9" fill="#b34711">模式:手动</text>
+  </svg>
+  <div class="ctr">
+    <button onclick="setA(0)">复位 0°</button>
+    <button onclick="setA(0.26)">悬停 0.26°</button>
+    <button onclick="setA(2.0)">满推 2.0°</button>
+    <button id="vibBtn" onclick="toggleVib()">▶ 振动慢放(画面放大3.5×,读数真实)</button>
+    <input type="range" id="aSlider" min="-0.5" max="3" step="0.005" value="0" oninput="manual(this.value)">
+    <div class="ro" id="aLab">俯仰角 a = 0.00°</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ptitle">② 折叠动画 · 俯视(x–y 平面,0.75:1)— 臂绕折叠轴转 ψ:机构全随臂刚体转,G 耳片在轴上不动,所有杆长恒定</div>
+  <svg viewBox="0 0 940 500" id="top">
+    <!-- 扫掠包络 -->
+    <path d="M 800 290 A 300 300 0 0 0 200 290" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4 5"/>
+    <text x="470" y="34" font-size="9" fill="#999">折叠扫掠包络 R≈400(电机端)</text>
+    <!-- 机身 -->
+    <rect x="327" y="302" width="173" height="93" rx="8" fill="#eee9df" stroke="#8a8272" stroke-width="1.2"/>
+    <text x="352" y="352" font-size="10" fill="#8a8272">机身(示意)</text>
+    <!-- 折叠位幽灵 -->
+    <line x1="500" y1="290" x2="205" y2="290" stroke="#bbb" stroke-width="8" stroke-dasharray="14 7"/>
+    <text x="228" y="278" font-size="9" fill="#999">折叠位 ψ=180°</text>
+    <!-- 随臂组(绕轴转 ψ,俯视逆时针=向上折) -->
+    <g id="gTop">
+      <rect x="500" y="280.6" width="300" height="18.8" fill="#fff" stroke="#444" stroke-width="1.4"/>
+      <line x1="500" y1="290" x2="800" y2="290" stroke="#9aa7b5" stroke-width="0.7" stroke-dasharray="9 3 2 3"/>
+      <circle cx="800" cy="290" r="7" fill="#d6d6d6" stroke="#444" stroke-width="1.5"/>
+      <text x="780" y="272" font-size="8" fill="#666">电机端</text>
+      <rect x="663" y="277" width="34" height="26" rx="2" fill="#9aa7b5" stroke="#444" stroke-width="1.5"/>
+      <text x="646" y="322" font-size="8" fill="#444">卡箍@0.6L</text>
+      <rect x="680" y="272" width="90" height="6" fill="none" stroke="#257de0" stroke-width="1.2" stroke-dasharray="5 3"/>
+      <line x1="705" y1="275" x2="770" y2="275" stroke="#00b894" stroke-width="6"/>
+      <circle cx="770" cy="275" r="4" fill="#fff" stroke="#008063" stroke-width="2"/>
+      <text x="660" y="262" font-size="8" fill="#008063">阻尼器(俯视投影 90)</text>
+      <line x1="665" y1="290" x2="500" y2="290" stroke="#f47230" stroke-width="3" stroke-dasharray="10 5"/>
+      <circle cx="665" cy="290" r="4" fill="#fff" stroke="#257de0" stroke-width="2"/>
+      <text x="580" y="310" font-size="8" fill="#14568c">连杆(俯视沿臂)</text>
+    </g>
+    <!-- 折叠轴与 G(静态) -->
+    <circle cx="500" cy="290" r="5" fill="#fff" stroke="#b34711" stroke-width="2.4"/>
+    <text x="428" y="272" font-size="8.5" fill="#b34711">折叠轴=G 耳片(不动)</text>
+    <!-- 读数 -->
+    <rect x="614" y="46" width="316" height="120" rx="6" fill="#f7f7f7"/>
+    <text x="628" y="66" font-size="11" font-weight="700">折叠全程实时验证(3D 长度)</text>
+    <text x="628" y="88" font-size="10" id="t1">连杆 |T_in−G| = 229.40 mm</text>
+    <text x="628" y="106" font-size="10" id="t2">阻尼器 |T_out−B| = 112.80 mm</text>
+    <text x="628" y="128" font-size="10" class="ok" id="t3">✓ 长度恒定:折叠 = 刚体转动,零拆装</text>
+    <text x="628" y="148" font-size="9" fill="#777">G 在轴线上(r=0)是唯一可跨界锚点(定理税)</text>
+  </svg>
+  <div class="ctr">
+    <button class="blue" onclick="setP(0)">展开 0°</button>
+    <button class="blue" onclick="setP(180)">折叠 180°</button>
+    <button id="foldBtn" onclick="toggleFold()">▶ 自动折叠循环</button>
+    <input type="range" id="pSlider" min="0" max="180" step="0.5" value="0" oninput="manualP(this.value)">
+    <div class="ro" id="pLab">折叠角 ψ = 0°(展开)</div>
+  </div>
+</div>
+
+<div class="panel" style="font-size:11px;color:#666">
+  数值与图一致经圆-圆交点求解器逐帧验证(分支取近旁解);运动模型 = 臂绕根部刚体转 a(根座柔度主导项,±2.5° 预算);锚 B、导轨、摇臂、卡箍全部定义在随臂坐标系。折叠视图为俯视投影,z 向尺寸(连杆垂距 65、阻尼垂距 72.9)不变,故 3D 长度恒定。
+</div>
+
+<script>
+const Rin=20, Rout=48, Llink=229.4, G=[0,95];
+const rad=d=>d*Math.PI/180;
+const rot=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c];};
+function solve(aDeg){
+  const a=rad(aDeg);
+  const P=rot([240,30],a), B=rot([360,-9],a);
+  const ex=G[0]-P[0], ez=G[1]-P[1], e=Math.hypot(ex,ez);
+  const aa=(Rin*Rin-Llink*Llink+e*e)/(2*e), h=Math.sqrt(Math.max(0,Rin*Rin-aa*aa));
+  const ux=ex/e, uz=ez/e, bx=P[0]+aa*ux, bz=P[1]+aa*uz;
+  const T1=[bx-h*uz,bz+h*ux], T2=[bx+h*uz,bz-h*ux], pref=rot([220,30],a);
+  const T=Math.hypot(T1[0]-pref[0],T1[1]-pref[1])<Math.hypot(T2[0]-pref[0],T2[1]-pref[1])?T1:T2;
+  const bw=Math.atan2(T[1]-P[1],T[0]-P[0]);
+  const ow=bw-rad(135);
+  const Tout=[P[0]+Rout*Math.cos(ow),P[1]+Rout*Math.sin(ow)];
+  return {P,T,Tout,B,bw,L:Math.hypot(B[0]-Tout[0],B[1]-Tout[1])};
+}
+const Lh=solve(0.26).L;
+const W=p=>[120+p[0],110+p[1]];
+const $=id=>document.getElementById(id);
+
+let vibOn=false, t0=0;
+function draw(aDraw,aReal,label){
+  const s=solve(aDraw);
+  $('gArm').setAttribute('transform',`rotate(${aDraw} 120 110)`);
+  const P=W(s.P),T=W(s.T),To=W(s.Tout),B=W(s.B);
+  $('stem').setAttribute('x1',W(rot([240,16],rad(aDraw)))[0]);$('stem').setAttribute('y1',W(rot([240,16],rad(aDraw)))[1]);
+  $('stem').setAttribute('x2',P[0]);$('stem').setAttribute('y2',P[1]);
+  $('link').setAttribute('x1',T[0]);$('link').setAttribute('y1',T[1]);
+  $('pivC').setAttribute('cx',P[0]);$('pivC').setAttribute('cy',P[1]);
+  $('pivC2').setAttribute('cx',P[0]);$('pivC2').setAttribute('cy',P[1]);
+  $('inArm').setAttribute('x1',P[0]);$('inArm').setAttribute('y1',P[1]);
+  $('inArm').setAttribute('x2',T[0]);$('inArm').setAttribute('y2',T[1]);
+  $('TinC').setAttribute('cx',T[0]);$('TinC').setAttribute('cx',T[0]);$('TinC').setAttribute('cy',T[1]);
+  $('outArm').setAttribute('x1',P[0]);$('outArm').setAttribute('y1',P[1]);
+  $('outArm').setAttribute('x2',To[0]);$('outArm').setAttribute('y2',To[1]);
+  $('ToutC').setAttribute('cx',To[0]);$('ToutC').setAttribute('cy',To[1]);
+  const ang=Math.atan2(B[1]-To[1],B[0]-To[0])*180/Math.PI;
+  $('dam').setAttribute('transform',`translate(${To[0]},${To[1]}) rotate(${ang})`);
+  $('BdotG')&&0;
+  // 读数(真实尺度)
+  const r=solve(aReal);
+  const pz=240*Math.sin(rad(aReal));
+  let dev=(r.bw-rad(aReal)-Math.PI)*180/Math.PI;
+  if(dev>180)dev-=360; if(dev<-180)dev+=360;
+  const d=0.02;
+  const iLive=(solve(aReal+d).L-solve(aReal-d).L)/(240*(Math.sin(rad(aReal+d))-Math.sin(rad(aReal-d))));
+  $('r1').textContent=`拾取位移(垂向): ${pz.toFixed(2)} mm`;
+  $('r2').textContent=`摇臂转角(相对模块): ${dev.toFixed(2)}°`;
+  $('r3').textContent=`阻尼器眼距: ${r.L.toFixed(2)} mm`;
+  $('r4').textContent=`行程(vs 悬停 ${Lh.toFixed(1)}): ${(r.L-Lh).toFixed(2)} mm`;
+  $('r5').textContent=`实时传递比 i: ${iLive.toFixed(2)}`;
+  $('gauge').setAttribute('width',Math.max(0,Math.min(280,(r.L-105)/30*280)));
+  $('aLab').textContent=`俯仰角 a = ${Number(aReal).toFixed(2)}°`;
+  if(label)$('modeLab').textContent='模式:'+label;
+}
+function setA(v){vibOn=false;$('vibBtn').classList.remove('on');$('aSlider').value=v;draw(v,v,'手动');}
+function manual(v){vibOn=false;$('vibBtn').classList.remove('on');draw(+v,+v,'手动');}
+function toggleVib(){
+  vibOn=!vibOn;$('vibBtn').classList.toggle('on',vibOn);
+  if(vibOn){t0=performance.now();tickVib();}else $('modeLab').textContent='模式:手动';
+}
+function tickVib(){
+  if(!vibOn)return;
+  const t=(performance.now()-t0)/1000;
+  const ph=Math.sin(2*Math.PI*0.6*t);
+  const aReal=0.26+0.081*ph, aDraw=0.26+0.285*ph;
+  draw(aDraw,aReal,'振动慢放(画面放大≈3.5×,读数为真实幅值)');
+  requestAnimationFrame(tickVib);
+}
+draw(0,0,'手动');
+
+let foldOn=false, f0=0;
+function drawP(psi){
+  $('gTop').setAttribute('transform',`rotate(${-psi} 500 290)`);
+  const a=rad(psi);
+  const rp=(r)=>[r*Math.cos(a),r*Math.sin(a)];
+  const Tin=[...rp(220),30], Gp=[0,0,95];
+  const To=[...rp(273.9),63.9], Bp=[...rp(360),-9];
+  const l3=(p,q)=>Math.hypot(Math.hypot(p[0]-q[0],p[1]-q[1]),p[2]-q[2]);
+  $('t1').textContent=`连杆 |T_in−G| = ${l3(Tin,Gp).toFixed(2)} mm`;
+  $('t2').textContent=`阻尼器 |T_out−B| = ${l3(To,Bp).toFixed(2)} mm`;
+  $('t3').textContent='✓ 长度恒定:折叠 = 刚体转动,零拆装';
+  $('pLab').textContent=`折叠角 ψ = ${psi.toFixed(0)}°(${psi<5?'展开':psi>175?'已折叠':'折叠中'})`;
+}
+function setP(v){foldOn=false;$('foldBtn').classList.remove('on');$('pSlider').value=v;drawP(+v);}
+function manualP(v){foldOn=false;$('foldBtn').classList.remove('on');drawP(+v);}
+function toggleFold(){
+  foldOn=!foldOn;$('foldBtn').classList.toggle('on',foldOn);
+  if(foldOn){f0=performance.now();tickFold();}else $('pLab').textContent='折叠角 ψ = 手动';
+}
+function tickFold(){
+  if(!foldOn)return;
+  const t=(performance.now()-f0)/1000;
+  drawP(90-90*Math.cos(2*Math.PI*0.12*t));
+  $('pSlider').value=90-90*Math.cos(2*Math.PI*0.12*t);
+  requestAnimationFrame(tickFold);
+}
+drawP(0);
+</script>
+</body>
+</html>

@@ -108,7 +108,7 @@ function solve(alphaDeg){
   const T=(prevT&&Math.hypot(T1.x-prevT.x,T1.z-prevT.z)<Math.hypot(T2.x-prevT.x,T2.z-prevT.z))?T1:T2;
   if(!prevT) prevT={x:T0.x,z:T0.z};
   prevT=T;
-  const betaWorld=Math.atan2(T.z-P.z, T.x-P.x);
+  const betaWorld=Math.atan2(T.z-P.z, -(T.x-P.x));  // 以 −x 轴为基准,避免 π 绕圈
   const betaRel=betaWorld-a;              // 杠杆相对模块(阻尼器视角)
   if(betaRel0===null) betaRel0=betaRel;
   return {d,n,C,P,T,beta:betaRel};
@@ -129,7 +129,8 @@ function render(alphaDeg){
   // 阻尼器(枢轴) + 转子标记
   dDam.setAttribute('cx',px(P.x)); dDam.setAttribute('cy',py(P.z));
   dDamIn.setAttribute('cx',px(P.x)); dDamIn.setAttribute('cy',py(P.z));
-  line(dRotor,{x:P.x,z:P.z},{x:P.x+16*Math.cos(beta+aRad+2.6),z:P.z+16*Math.sin(beta+aRad+2.6)});
+  const uxr=(T.x-P.x)/R, uzr=(T.z-P.z)/R;
+  line(dRotor,{x:P.x+4*uxr,z:P.z+4*uzr},{x:P.x+18*uxr,z:P.z+18*uzr});
   // 杠杆 + 连杆
   line(dLever,P,T); line(dLink,T,G);
   bA.setAttribute('cx',px(P.x)); bA.setAttribute('cy',py(P.z));

@@ -128,7 +128,15 @@ function box(p0,p1,col,alpha){
   const A=[x0,y0,z0],B=[x1,y0,z0],C=[x1,y1,z0],D=[x0,y1,z0],E=[x0,y0,z1],F=[x1,y0,z1],G=[x1,y1,z1],H=[x0,y1,z1];
   pushQuad(A,B,F,E,col,alpha);pushQuad(B,C,G,F,col,alpha);pushQuad(C,D,H,G,col,alpha);pushQuad(D,A,E,H,col,alpha);pushQuad(E,F,G,H,col,alpha);pushQuad(A,B,C,D,col,alpha);
 }
-function tube(p0,p1,r,col){
+function tube(p0,p1,r,col,maxSeg){
+  const segs=maxSeg?Math.ceil(Math.hypot(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2])/maxSeg):1;
+  for(let i=0;i<segs;i++){
+    const t0=i/segs,t1=(i+1)/segs;
+    tube1([p0[0]+(p1[0]-p0[0])*t0,p0[1]+(p1[1]-p0[1])*t0,p0[2]+(p1[2]-p0[2])*t0],
+          [p0[0]+(p1[0]-p0[0])*t1,p0[1]+(p1[1]-p0[1])*t1,p0[2]+(p1[2]-p0[2])*t1],r,col);
+  }
+}
+function tube1(p0,p1,r,col){
   let ax=p1[0]-p0[0],ay=p1[1]-p0[1],az=p1[2]-p0[2];
   const al=Math.hypot(ax,ay,az)||1;ax/=al;ay/=al;az/=al;
   let ux,uy,uz;
@@ -173,12 +181,10 @@ function renderPass(){
 function buildScene(showInsetLabels){
   faces=[];labels=[];
   const s=solve(aDeg);
-  // 机身角隅(半透明示意)
-  box([-125,-70,-45],[-18,70,85],COL.body,0.5);
   // 塑胶根座
   box([-26,-20,-13],[0,20,13],COL.root);
   // 折叠铰支架(机身件,含竖轴)
-  box([-9,-7,50],[4,-2.2,66],COL.hinge); box([-9,2.2,50],[4,7,66],COL.hinge); box([-9,-7,66],[4,7,72],COL.hinge);
+  box([-9,-8.5,50],[3,-5.5,66],COL.hinge); box([-9,5.5,50],[3,8.5,66],COL.hinge); box([-9,-8.5,66],[3,8.5,72],COL.hinge);
   tube([0,0,-16],[0,0,49],3,COL.hinge); // 竖直铰螺栓(下半段;上半让位曲柄销轨道)
   // 楔形托板(z15-23,y±2,x0-100)
   box([0,-2,30],[100,2,38],COL.shelf); box([96,-2,19],[102,2,38],COL.shelf);
@@ -186,6 +192,7 @@ function buildScene(showInsetLabels){
   tri([V[0],1.8,V[1]],[s.I[0],1.8,s.I[1]],[s.To[0],1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
   tri([V[0],-1.8,V[1]],[s.I[0],-1.8,s.I[1]],[s.To[0],-1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
   ball([V[0],0,V[1]],4.5,COL.rocker);
+  tube([V[0],-4.5,V[1]],[V[0],4.5,V[1]],3.2,COL.rocker);
   ball([s.To[0],0,s.To[1]],4,COL.rocker);
   // 深球销(在轴上)
   ball([s.I[0],0,s.I[1]],5,COL.pin);
@@ -193,26 +200,21 @@ function buildScene(showInsetLabels){
   const T3=[s.To[0],0,s.To[1]],E3=[Shelf[0],0,Shelf[1]];
   const dv=[E3[0]-T3[0],0,E3[2]-T3[2]],dl=Math.hypot(dv[0],dv[2]),dn=[dv[0]/dl,0,dv[2]/dl];
   const rodEnd=[T3[0]+dn[0]*58,0,T3[2]+dn[2]*58];
-  tube(T3,rodEnd,2.5,COL.damR);
+  tube(T3,rodEnd,2.5,COL.damR,60);
   const cyl0=[T3[0]+dn[0]*22,0,T3[2]+dn[2]*22],cyl1=[T3[0]+dn[0]*70,0,T3[2]+dn[2]*70];
   tube(cyl0,cyl1,5.5,COL.damC);
   ball(E3,4,COL.damR);
-  // 楔形区着色(y=0 面):机臂下缘 与 连杆投影线 之间
-  const Q2=[rPick*Math.cos(rad(aDeg)),rPick*Math.sin(rad(aDeg))];
-  const linkPt2=t=>[s.I[0]+(Q2[0]-s.I[0])*t, s.I[1]+(Q2[1]-s.I[1])*t];
-  const lw=[linkPt2(0.12),linkPt2(0.55),linkPt2(0.92)];
-  tri([lw[0][0],0,lw[0][1]],[lw[1][0],0,lw[1][1]],[lw[0][0],0,12.5],['rgba(120,170,220,0.30)'],1);
-  tri([lw[1][0],0,lw[1][1]],[lw[1][0],0,12.5],[lw[0][0],0,12.5],['rgba(120,170,220,0.30)'],1);
+  // (楔形区面片已移除:3D 中穿过零件造成视觉穿透,概念见 1:1 图)
   // 随臂件:碳管、电机、卡箍、拾取球头
   const A0=armXform([0,0,0]),A1=armXform([400,0,0]);
-  tube(A0,A1,12.5,COL.tube);
+  tube(A0,A1,12.5,COL.tube,55);
   tube(armXform([400,0,0]),armXform([432,0,0]),15,COL.motor);
   tube(armXform([405,0,0]),armXform([421,0,0]),5.5,COL.motor);
   boxA([378,-16,-16],[402,16,16],COL.clamp);
   const Q3=armXform([390,16,0]);
   ball(Q3,4.5,COL.pin);
   // 连杆:深球销→拾取球头(斜杆,3D 长度恒定)
-  tube([s.I[0],0,s.I[1]],Q3,3,COL.link);
+  tube([s.I[0],0,s.I[1]],Q3,3,COL.link,70);
   // 标注
   if(showInsetLabels){
     label([s.I[0],0,s.I[1]],'曲柄销(轴上)','#b34711');
@@ -230,9 +232,21 @@ function buildScene(showInsetLabels){
   }
   return s;
 }
+function drawBodyUnderlay(){
+  const saved=faces;faces=[];
+  box([-125,-70,-45],[-18,70,85],COL.body,0.5);
+  faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){
+    ctx.beginPath();ctx.moveTo(f.pts[0][0],f.pts[0][1]);
+    for(let i=1;i<f.pts.length;i++)ctx.lineTo(f.pts[i][0],f.pts[i][1]);
+    ctx.closePath();ctx.globalAlpha=0.35;ctx.fillStyle=f.fill;ctx.fill();ctx.globalAlpha=1;
+  }
+  faces=saved;
+}
 function draw(){
   ctx.clearRect(0,0,cv.width,cv.height);
   VP={cx:430,cy:330,s:scale};
+  drawBodyUnderlay();
   const s=buildScene(false);
   renderPass();
   // 根部放大窗(4×,同步旋转)
@@ -241,19 +255,19 @@ function draw(){
     ctx.save();
     ctx.beginPath();ctx.rect(ix,iy,iw,ih);ctx.clip();
     ctx.fillStyle='rgba(255,255,255,0.92)';ctx.fillRect(ix,iy,iw,ih);
-    const zoomC=[14,0,32];
+    const zoomC=[8,0,36];
     const cy2=Math.cos(yaw),sy2=Math.sin(yaw);
     const x1=zoomC[0]*cy2 - zoomC[1]*sy2, y1=zoomC[0]*sy2 + zoomC[1]*cy2;
     const ce=Math.cos(el),se=Math.sin(el);
     const z2=y1*se + zoomC[2]*ce;
-    VP={cx:ix+iw/2 - x1*scale*4.2, cy:iy+ih/2 - z2*scale*4.2, s:scale*4.2};
+    VP={cx:ix+iw/2 - x1*scale*4.2, cy:iy+ih/2 - z2*scale*4.2, s:scale*5};
     buildScene(true);
     ctx.font='10px system-ui';
     renderPass();
     ctx.restore();
     ctx.strokeStyle='#bbb';ctx.lineWidth=1;ctx.strokeRect(ix,iy,iw,ih);
     ctx.fillStyle='#555';ctx.font='11px system-ui';
-    ctx.fillText('根部放大 4.2×(零件仍为1:1尺寸)',ix+8,iy+15);
+    ctx.fillText('根部放大 5×(零件仍为1:1尺寸)',ix+8,iy+15);
   }
   // 读数
   const Qz=rPick*Math.sin(rad(aDeg));

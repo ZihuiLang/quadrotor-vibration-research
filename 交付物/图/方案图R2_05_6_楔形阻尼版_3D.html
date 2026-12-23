@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>方案⑩ v5.6 楔形阻尼版 · 1:1 3D 查看器</title>
+<style>
+  body{font-family:system-ui,'Segoe UI','Microsoft YaHei',sans-serif;background:#fafafa;margin:0;padding:12px;color:#191919}
+  .hdr{max-width:1180px;margin:0 auto 6px}
+  .hdr h2{font-size:16px;margin:0 0 3px}
+  .sub{font-size:11.5px;color:#777}
+  .wrap{max-width:1180px;margin:0 auto;display:flex;gap:10px}
+  .panelL{flex:1;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:6px}
+  canvas{display:block;width:100%;height:640px;border-radius:6px;cursor:grab;background:linear-gradient(#fdfeff,#eef3f8)}
+  .side{width:250px;display:flex;flex-direction:column;gap:8px}
+  .card{background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:8px 10px;font-size:12px}
+  .card h3{font-size:12.5px;margin:0 0 6px}
+  button{border:1px solid #257de0;background:#fff;color:#14568c;border-radius:5px;padding:3px 10px;font-size:11.5px;cursor:pointer;margin:0 4px 4px 0}
+  button.o{border-color:#f47230;color:#b34711}
+  button.on{background:#257de0;color:#fff}
+  input[type=range]{width:100%}
+  .ro{font-variant-numeric:tabular-nums;color:#333;line-height:1.55}
+  .ok{color:#008063;font-weight:700}
+  .lbl{color:#888;font-size:10.5px}
+</style>
+</head>
+<body>
+<div class="hdr"><h2>方案⑩ v5.6 楔形阻尼版 · 1:1 三维查看器(拖动旋转 · 滚轮缩放)</h2>
+<div class="sub">所有零件按真实毫米尺寸建模(投影正交,1px≈1mm 级可缩放)。坐标系:x 沿臂 / z 向下 / y 横向。机构工作平面 y=0;连杆为斜杆(拾取端 y=+16,球销端 y=0),折叠长度恒定。</div></div>
+<div class="wrap">
+  <div class="panelL"><canvas id="cv" width="900" height="640"></canvas></div>
+  <div class="side">
+    <div class="card"><h3>视角</h3>
+      <button onclick="view(0.62,0.42)">等轴</button><button onclick="view(0,0.02)">侧视</button>
+      <button onclick="view(0,1.45)">俯视</button><button onclick="view(-0.9,0.5)">看根部</button>
+    </div>
+    <div class="card"><h3>作动(臂俯仰 a)</h3>
+      <input type="range" id="aS" min="-0.5" max="3" step="0.005" value="0.26" oninput="manualA(this.value)">
+      <button class="o" onclick="setA(0.26)">悬停</button><button class="o" onclick="setA(2.0)">满推</button>
+      <button class="o" id="vibB" onclick="toggleVib()">▶ 振动慢放</button>
+      <div class="ro" id="aLab">a = 0.26°</div>
+    </div>
+    <div class="card"><h3>折叠(绕竖直轴 ψ)</h3>
+      <input type="range" id="pS" min="0" max="180" step="0.5" value="0" oninput="manualP(this.value)">
+      <button onclick="setP(0)">展开</button><button onclick="setP(180)">折叠</button>
+      <button id="fB" onclick="toggleFold()">▶ 自动折叠</button>
+    </div>
+    <div class="card ro"><h3>实时读数(真实尺度)</h3>
+      <div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4" class="ok"></div>
+    </div>
+    <div class="card"><h3>零件(1:1)</h3>
+      <div class="lbl">碳管 Ø25×1.4×400 · 电机+桨(350g)<br>
+      拾取球头 @390(电机座内侧,y+16)<br>
+      连杆 Ø6×1 斜杆 395(球头×2)<br>
+      深球销 (0,60) 挂铰衬套(y=0,在轴上)<br>
+      摇臂:枢轴 V(-1.9,56.9) · 曲柄 Rc3.6 · 出臂36↑<br>
+      直线阻尼器 眼距102(悬停99.1→满推82.5)<br>
+      楔形托板 100×8×4 肋(z15-23)<br>
+      折叠铰支架(机身件,竖轴)</div>
+    </div>
+    <div class="card lbl">验证:圆-圆求解器逐帧;死点裕度&gt;58°;耦合全程≥0.61;折叠全程连杆 3D 长度恒定(球销 r=0)。</div>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let yaw=0.62,el=0.42,scale=1.35,cx=430,cy0=330;
+const rad=d=>d*Math.PI/180;
+function view(y,e){yaw=y;el=e;draw();}
+cv.onmousedown=e=>{let px=e.clientX,py=e.clientY;
+  const mv=ev=>{yaw+=(ev.clientX-px)*0.008;el=Math.max(-0.2,Math.min(1.55,el+(ev.clientY-py)*0.006));px=ev.clientX;py=ev.clientY;draw();};
+  const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);};
+  addEventListener('mousemove',mv);addEventListener('mouseup',up);};
+cv.onwheel=e=>{e.preventDefault();scale=Math.max(0.4,Math.min(4,scale*(e.deltaY<0?1.12:0.89)));draw();},{passive:false};
+
+// ---- 运动学(与 1:1 图同源) ----
+const Pin=[0,60],Lu=394.59,rPick=390,Rc=3.6,Rout=36,Shelf=[100,17];
+const u0=[rPick/Lu,-60/Lu],th0=rad(67);
+const cdir=[Math.cos(th0)*u0[0]-Math.sin(th0)*u0[1],Math.sin(th0)*u0[0]+Math.cos(th0)*u0[1]];
+const V=[-Rc*cdir[0],Pin[1]-Rc*cdir[1]];
+const b0=Math.atan2(Pin[1]-V[1],Pin[0]-V[0]),gOff=rad(-90)-b0;
+function solve(aDeg){
+  const a=rad(aDeg);
+  const Q=[rPick*Math.cos(a),rPick*Math.sin(a)];
+  const ex=Q[0]-V[0],ez=Q[1]-V[1],e=Math.hypot(ex,ez);
+  const aa=(Rc*Rc-Lu*Lu+e*e)/(2*e),h=Math.sqrt(Math.max(0,Rc*Rc-aa*aa));
+  const ux=ex/e,uz=ez/e,bx=V[0]+aa*ux,bz=V[1]+aa*uz;
+  const I1=[bx-h*uz,bz+h*ux],I2=[bx+h*uz,bz-h*ux];
+  const I=Math.hypot(I1[0]-Pin[0],I1[1]-Pin[1])<Math.hypot(I2[0]-Pin[0],I2[1]-Pin[1])?I1:I2;
+  const b=Math.atan2(I[1]-V[1],I[0]-V[0]),ob=b+gOff;
+  const To=[V[0]+Rout*Math.cos(ob),V[1]+Rout*Math.sin(ob)];
+  return {I,To,eye:Math.hypot(Shelf[0]-To[0],Shelf[1]-To[1])};
+}
+const eyeHover=solve(0.26).eye;
+// 折叠+俯仰变换
+let aDeg=0.26,psi=0;
+function armXform(p){ // p=[x,y,z]
+  const ca=Math.cos(rad(aDeg)),sa=Math.sin(rad(aDeg));
+  let x=p[0]*ca - p[2]*sa, z=p[0]*sa + p[2]*ca, y=p[1];
+  const cp=Math.cos(rad(psi)),sp=Math.sin(rad(psi));
+  return [x*cp - y*sp, x*sp + y*cp, z];
+}
+
+// ---- 渲染 ----
+let faces=[];
+const COL={tube:['#b9c4cf','#8f9dab'],motor:['#8d9aa6','#66727d'],root:['#d9d2bf','#b3a98d'],
+ hinge:['#9db3a8','#6f8a7e'],link:['#257de0','#14568c'],pin:['#f47230','#b34711'],
+ rocker:['#f47230','#b34711'],damC:['#d2f5ea','#008063'],damR:['#00b894','#008063'],
+ shelf:['#c9bfa5','#9a8f70'],clamp:['#9aa7b5','#6c7885'],ball:['#ffffff','#888'],body:['#e7e2d4','#b9b19a']};
+function proj(p){
+  const cy2=Math.cos(yaw),sy2=Math.sin(yaw);
+  const x1=p[0]*cy2 - p[1]*sy2, y1=p[0]*sy2 + p[1]*cy2, z1=p[2];
+  const ce=Math.cos(el),se=Math.sin(el);
+  const y2=y1*ce - z1*se, z2=y1*se + z1*ce;
+  return {x:cx+x1*scale,y:cy0+z2*scale,d:-y2};
+}
+function pushQuad(a,b,c,d,col,alpha){
+  const pa=proj(a),pb=proj(b),pc=proj(c),pd=proj(d);
+  const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];
+  let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+  const lt=Math.max(0,-(nx*0.35+ny*0.5+nz*0.79));
+  const c0=col[0],c1=col[1];
+  const mix=(h1,h2,t)=>{const p1=[parseInt(h1.slice(1,3),16),parseInt(h1.slice(3,5),16),parseInt(h1.slice(5,7),16)],p2=[parseInt(h2.slice(1,3),16),parseInt(h2.slice(3,5),16),parseInt(h2.slice(5,7),16)];return `rgb(${p1.map((v,i)=>Math.round(v+(p2[i]-v)*t)).join(',')})`;};
+  faces.push({pts:[[pa.x,pa.y],[pb.x,pb.y],[pc.x,pc.y],[pd.x,pd.y]],d:(pa.d+pb.d+pc.d+pd.d)/4,fill:mix(c0,c1,0.25+0.75*lt),alpha:alpha||1});
+}
+function box(p0,p1,col,alpha){
+  const [x0,y0,z0]=p0,[x1,y1,z1]=p1;
+  const A=[x0,y0,z0],B=[x1,y0,z0],C=[x1,y1,z0],D=[x0,y1,z0],E=[x0,y0,z1],F=[x1,y0,z1],G=[x1,y1,z1],H=[x0,y1,z1];
+  pushQuad(A,B,F,E,col,alpha);pushQuad(B,C,G,F,col,alpha);pushQuad(C,D,H,G,col,alpha);pushQuad(D,A,E,H,col,alpha);pushQuad(E,F,G,H,col,alpha);pushQuad(A,B,C,D,col,alpha);
+}
+function tube(p0,p1,r,col){
+  let ax=p1[0]-p0[0],ay=p1[1]-p0[1],az=p1[2]-p0[2];
+  const al=Math.hypot(ax,ay,az)||1;ax/=al;ay/=al;az/=al;
+  let ux,uy,uz;
+  if(Math.abs(az)<0.9){ux=-ay;uy=ax;uz=0;}else{ux=1;uy=0;uz=0;}
+  let ul=Math.hypot(ux,uy,uz);ux/=ul;uy/=ul;uz/=ul;
+  const vx=ay*uz-az*uy,vy=az*ux-ax*uz,vz=ax*uy-ay*ux;
+  const N=8,P0=[],P1=[];
+  for(let s=0;s<N;s++){
+    const t=s/N*2*Math.PI,c=Math.cos(t),s2=Math.sin(t);
+    const dx=(c*ux+s2*vx)*r,dy=(c*uy+s2*vy)*r,dz=(c*uz+s2*vz)*r;
+    P0.push([p0[0]+dx,p0[1]+dy,p0[2]+dz]);P1.push([p1[0]+dx,p1[1]+dy,p1[2]+dz]);
+  }
+  for(let s=0;s<N;s++){const s2=(s+1)%N;pushQuad(P0[s],P1[s],P1[s2],P0[s2],col);}
+}
+function ball(p,r,col){const q=proj(p);faces.push({ball:true,x:q.x,y:q.y,r:r*scale,d:q.d,fill:col[0],stroke:col[1]});}
+function tri(a,b,c,col,alpha){
+  const pa=proj(a),pb=proj(b),pc=proj(c);
+  faces.push({pts:[[pa.x,pa.y],[pb.x,pb.y],[pc.x,pc.y]],d:(pa.d+pb.d+pc.d)/3,fill:Array.isArray(col)?col[0]:col,alpha:alpha||1});
+}
+function boxA(p0,p1,col){ // 随臂变换的盒
+  const T=p=>armXform(p);
+  const [x0,y0,z0]=p0,[x1,y1,z1]=p1;
+  const A=T([x0,y0,z0]),B=T([x1,y0,z0]),C=T([x1,y1,z0]),D=T([x0,y1,z0]),E=T([x0,y0,z1]),F=T([x1,y0,z1]),G=T([x1,y1,z1]),H=T([x0,y1,z1]);
+  const q=(a,b,c,d)=>{const pa=proj(a),pb=proj(b),pc=proj(c),pd=proj(d);faces.push({pts:[[pa.x,pa.y],[pb.x,pb.y],[pc.x,pc.y],[pd.x,pd.y]],d:(pa.d+pb.d+pc.d+pd.d)/4,fill:col[1]});};
+  q(A,B,F,E);q(B,C,G,F);q(C,D,H,G);q(D,A,E,H);q(E,F,G,H);q(A,B,C,D);
+}
+let labels=[];
+function label(p,txt,col){const q=proj(p);labels.push({x:q.x,y:q.y,txt,c:col||'#555'});}
+
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);faces=[];labels=[];
+  const s=solve(aDeg);
+  // 机身角隅(半透明示意)
+  box([-125,-70,-45],[-18,70,85],COL.body,0.5);
+  // 塑胶根座
+  box([-26,-20,-13],[0,20,13],COL.root);
+  // 折叠铰支架(机身件,含竖轴)
+  box([-9,-7,46],[5,7,74],COL.hinge);
+  tube([-2,0,-16],[-2,0,78],3.2,COL.hinge); // 竖直铰螺栓=折叠轴
+  // 楔形托板(z15-23,y±2,x0-100)
+  box([0,-2,15],[100,2,23],COL.shelf);
+  // 摇臂(枢轴V、曲柄、出臂)
+  ball([V[0],0,V[1]],4.5,COL.rocker);
+  tube([V[0],0,V[1]],[s.I[0],0,s.I[1]],1.8,COL.rocker);
+  tube([V[0],0,V[1]],[s.To[0],0,s.To[1]],2.6,COL.rocker);
+  ball([s.To[0],0,s.To[1]],4,COL.rocker);
+  // 深球销(在轴上)
+  ball([s.I[0],0,s.I[1]],5,COL.pin);
+  // 阻尼器:To→托板眼,眼距 = s.eye
+  const T3=[s.To[0],0,s.To[1]],E3=[Shelf[0],0,Shelf[1]];
+  const dv=[E3[0]-T3[0],0,E3[2]-T3[2]],dl=Math.hypot(dv[0],dv[2]),dn=[dv[0]/dl,0,dv[2]/dl];
+  const rodEnd=[T3[0]+dn[0]*58,0,T3[2]+dn[2]*58];
+  tube(T3,rodEnd,2.5,COL.damR);
+  const cyl0=[T3[0]+dn[0]*22,0,T3[2]+dn[2]*22],cyl1=[T3[0]+dn[0]*70,0,T3[2]+dn[2]*70];
+  tube(cyl0,cyl1,6.5,COL.damC);
+  ball(E3,4,COL.damR);
+  // 楔形区着色(y=0 面):机臂下缘 与 连杆投影线 之间
+  const Q2=[rPick*Math.cos(rad(aDeg)),rPick*Math.sin(rad(aDeg))];
+  const linkPt2=t=>[s.I[0]+(Q2[0]-s.I[0])*t, s.I[1]+(Q2[1]-s.I[1])*t];
+  const lw=[linkPt2(0.12),linkPt2(0.55),linkPt2(0.92)];
+  tri([lw[0][0],0,lw[0][1]],[lw[1][0],0,lw[1][1]],[lw[0][0],0,12.5],['rgba(120,170,220,0.30)'],1);
+  tri([lw[1][0],0,lw[1][1]],[lw[1][0],0,12.5],[lw[0][0],0,12.5],['rgba(120,170,220,0.30)'],1);
+  // 随臂件:碳管、电机、卡箍、拾取球头
+  const A0=armXform([0,0,0]),A1=armXform([400,0,0]);
+  tube(A0,A1,12.5,COL.tube);
+  tube(armXform([400,0,0]),armXform([432,0,0]),15,COL.motor);
+  tube(armXform([405,0,0]),armXform([421,0,0]),5.5,COL.motor);
+  boxA([378,-16,-16],[402,16,16],COL.clamp);
+  const Q3=armXform([390,16,0]);
+  ball(Q3,4.5,COL.pin);
+  // 连杆:深球销→拾取球头(斜杆,3D 长度恒定)
+  tube([s.I[0],0,s.I[1]],Q3,3,COL.link);
+  // 标注
+  label([s.I[0],0,s.I[1]],'深球销(轴上)','#b34711');
+  label(E3,'托板眼','#777');
+  label([50,0,19],'托板','#777');
+  label([T3[0]+30,0,T3[2]+14],'阻尼器(楔形内)','#008063');
+  label([armXform([200,0,-20])[0],armXform([200,0,-20])[1],armXform([200,0,-20])[2]],'碳管','#555');
+  label([V[0],0,V[1]+16],'摇臂','#b34711');
+  label([Q3[0],Q3[1],Q3[2]],'拾取球头@390','#14568c');
+  // 排序绘制
+  faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){
+    if(f.ball){ctx.beginPath();ctx.arc(f.x,f.y,Math.max(2,f.r),0,7);ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.stroke;ctx.lineWidth=1.2;ctx.stroke();continue;}
+    ctx.beginPath();ctx.moveTo(f.pts[0][0],f.pts[0][1]);
+    for(let i=1;i<f.pts.length;i++)ctx.lineTo(f.pts[i][0],f.pts[i][1]);
+    ctx.closePath();ctx.globalAlpha=f.alpha;ctx.fillStyle=f.fill;ctx.fill();
+    ctx.globalAlpha=Math.min(1,f.alpha+0.15);ctx.strokeStyle='rgba(40,40,40,0.35)';ctx.lineWidth=0.6;ctx.stroke();ctx.globalAlpha=1;
+  }
+  ctx.font='11px system-ui';
+  for(const l of labels){ctx.fillStyle='#fff';ctx.fillText(l.txt,l.x+5,l.y-5);ctx.fillStyle=l.c;ctx.fillText(l.txt,l.x+4,l.y-6);}
+  // 读数
+  const Qz=rPick*Math.sin(rad(aDeg));
+  document.getElementById('r1').textContent=`阻尼器眼距 ${s.eye.toFixed(1)} mm(悬停 ${eyeHover.toFixed(1)})`;
+  document.getElementById('r2').textContent=`行程 ${(s.eye-eyeHover).toFixed(2)} mm · 拾取位移 ${Qz.toFixed(2)} mm`;
+  document.getElementById('r3').textContent=`连杆3D长度 ${(Math.hypot(Q3[0]-s.I[0],Q3[1]-0,Q3[2]-s.I[1])).toFixed(1)} mm(折叠全程恒定)`;
+  document.getElementById('aLab').textContent=`a = ${aDeg.toFixed(2)}° · ψ = ${psi.toFixed(0)}°`;
+}
+function setA(v){aDeg=+v;stopAnims();document.getElementById('aS').value=v;draw();}
+function manualA(v){aDeg=+v;stopAnims();draw();}
+function setP(v){psi=+v;stopAnims();document.getElementById('pS').value=v;draw();}
+function manualP(v){psi=+v;stopAnims();draw();}
+let vibOn=false,foldOn=false,t0=0;
+function stopAnims(){vibOn=false;foldOn=false;document.getElementById('vibB').classList.remove('on');document.getElementById('fB').classList.remove('on');}
+function toggleVib(){const w=!vibOn;stopAnims();vibOn=w;if(w){t0=performance.now();document.getElementById('vibB').classList.add('on');loop();}}
+function toggleFold(){const w=!foldOn;stopAnims();foldOn=w;if(w){t0=performance.now();document.getElementById('fB').classList.add('on');loop();}}
+function loop(){
+  if(!vibOn&&!foldOn)return;
+  const t=(performance.now()-t0)/1000;
+  if(vibOn){aDeg=0.26+0.28*Math.sin(2*Math.PI*0.6*t);document.getElementById('aS').value=aDeg;}
+  if(foldOn){psi=90-90*Math.cos(2*Math.PI*0.12*t);document.getElementById('pS').value=psi;}
+  draw();requestAnimationFrame(loop);
+}
+draw();
+</script>
+</body>
+</html>

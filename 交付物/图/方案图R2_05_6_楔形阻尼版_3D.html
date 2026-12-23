@@ -260,14 +260,14 @@ function draw(){
     const x1=zoomC[0]*cy2 - zoomC[1]*sy2, y1=zoomC[0]*sy2 + zoomC[1]*cy2;
     const ce=Math.cos(el),se=Math.sin(el);
     const z2=y1*se + zoomC[2]*ce;
-    VP={cx:ix+iw/2 - x1*scale*4.2, cy:iy+ih/2 - z2*scale*4.2, s:scale*5};
+    VP={cx:ix+iw/2 - x1*scale*4.2, cy:iy+ih/2 - z2*scale*4.2, s:scale*3.5};
     buildScene(true);
     ctx.font='10px system-ui';
     renderPass();
     ctx.restore();
     ctx.strokeStyle='#bbb';ctx.lineWidth=1;ctx.strokeRect(ix,iy,iw,ih);
     ctx.fillStyle='#555';ctx.font='11px system-ui';
-    ctx.fillText('根部放大 5×(零件仍为1:1尺寸)',ix+8,iy+15);
+    ctx.fillText('根部放大 3.5×(零件仍为1:1尺寸)',ix+8,iy+15);
   }
   // 读数
   const Qz=rPick*Math.sin(rad(aDeg));

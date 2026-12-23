@@ -53,8 +53,8 @@
       连杆 Ø6×1 斜杆 395(球头×2)<br>
       深球销 (0,60) 挂铰衬套(y=0,在轴上)<br>
       摇臂:枢轴 V(-1.9,56.9) · 曲柄 Rc3.6 · 出臂36↑<br>
-      直线阻尼器 眼距102(悬停99.1→满推82.5)<br>
-      楔形托板 100×8×4 肋(z15-23)<br>
+      直线阻尼器 Ø11 眼距102(悬停99.0→满推81.9)<br>
+      L形托板:肋100×8×4(z30-38)+立柱(眼z24)<br>
       折叠铰支架(机身件,竖轴)</div>
     </div>
     <div class="card lbl">验证:圆-圆求解器逐帧;死点裕度&gt;58°;耦合全程≥0.61;折叠全程连杆 3D 长度恒定(球销 r=0)。</div>
@@ -73,7 +73,7 @@ cv.onmousedown=e=>{let px=e.clientX,py=e.clientY;
 cv.onwheel=e=>{e.preventDefault();scale=Math.max(0.4,Math.min(4,scale*(e.deltaY<0?1.12:0.89)));draw();},{passive:false};
 
 // ---- 运动学(与 1:1 图同源) ----
-const Pin=[0,60],Lu=394.59,rPick=390,Rc=3.6,Rout=36,Shelf=[100,17];
+const Pin=[0,60],Lu=394.59,rPick=390,Rc=3.6,Rout=36,Shelf=[100,24];
 const u0=[rPick/Lu,-60/Lu],th0=rad(67);
 const cdir=[Math.cos(th0)*u0[0]-Math.sin(th0)*u0[1],Math.sin(th0)*u0[0]+Math.cos(th0)*u0[1]];
 const V=[-Rc*cdir[0],Pin[1]-Rc*cdir[1]];
@@ -178,10 +178,10 @@ function buildScene(showInsetLabels){
   // 塑胶根座
   box([-26,-20,-13],[0,20,13],COL.root);
   // 折叠铰支架(机身件,含竖轴)
-  box([-9,-7,46],[5,7,74],COL.hinge);
-  tube([-2,0,-16],[-2,0,78],3.2,COL.hinge); // 竖直铰螺栓=折叠轴
+  box([-9,-7,50],[4,-2.2,66],COL.hinge); box([-9,2.2,50],[4,7,66],COL.hinge); box([-9,-7,66],[4,7,72],COL.hinge);
+  tube([0,0,-16],[0,0,49],3,COL.hinge); // 竖直铰螺栓(下半段;上半让位曲柄销轨道)
   // 楔形托板(z15-23,y±2,x0-100)
-  box([0,-2,15],[100,2,23],COL.shelf);
+  box([0,-2,30],[100,2,38],COL.shelf); box([96,-2,19],[102,2,38],COL.shelf);
   // 摇臂:三角板(枢轴V-曲柄销-出臂端)
   tri([V[0],1.8,V[1]],[s.I[0],1.8,s.I[1]],[s.To[0],1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
   tri([V[0],-1.8,V[1]],[s.I[0],-1.8,s.I[1]],[s.To[0],-1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
@@ -195,7 +195,7 @@ function buildScene(showInsetLabels){
   const rodEnd=[T3[0]+dn[0]*58,0,T3[2]+dn[2]*58];
   tube(T3,rodEnd,2.5,COL.damR);
   const cyl0=[T3[0]+dn[0]*22,0,T3[2]+dn[2]*22],cyl1=[T3[0]+dn[0]*70,0,T3[2]+dn[2]*70];
-  tube(cyl0,cyl1,6.5,COL.damC);
+  tube(cyl0,cyl1,5.5,COL.damC);
   ball(E3,4,COL.damR);
   // 楔形区着色(y=0 面):机臂下缘 与 连杆投影线 之间
   const Q2=[rPick*Math.cos(rad(aDeg)),rPick*Math.sin(rad(aDeg))];
@@ -219,7 +219,7 @@ function buildScene(showInsetLabels){
     label([V[0],0,V[1]-10],'摇臂枢轴V','#b34711');
     label([s.To[0],0,s.To[1]-8],'出臂端','#b34711');
     label([T3[0]+40,0,T3[2]],'阻尼器','#008063');
-    label([50,0,19],'托板','#777');
+    label([50,0,34],'L形托板','#777');
   }else{
     label([s.I[0],0,s.I[1]],'深球销(轴上)','#b34711');
     label(E3,'托板眼','#777');

@@ -38,9 +38,10 @@
   <text x="30" y="216" font-size="8" fill="#b34711" font-weight="700">深球销 (0,60)</text>
   <text x="30" y="226" font-size="8" fill="#b34711">挂铰衬套,在轴上</text>
 
-  <!-- 楔形托板(从铰耳外伸100,20高肋,z12-20) -->
-  <rect x="130" y="162.5" width="100" height="8" fill="#ddd6c4" stroke="#8a8272" stroke-width="1.2"/>
-  <text x="140" y="158" font-size="8" fill="#8a8272">楔形托板(20 肋,从铰耳外伸 100)</text>
+  <!-- L形托板:肋z30-38 + 立柱到锚眼z24 -->
+  <rect x="130" y="180" width="100" height="8" fill="#ddd6c4" stroke="#8a8272" stroke-width="1.2"/>
+  <rect x="226" y="169" width="6" height="19" fill="#ddd6c4" stroke="#8a8272" stroke-width="1.2"/>
+  <text x="140" y="177" font-size="8" fill="#8a8272">L形托板(肋 z30-38,立柱升起托锚眼)</text>
 
   <!-- 摇臂:枢轴V(-1.9,56.9),曲柄Rc3.6→深球销,出臂36竖直向上 -->
   <circle cx="128.1" cy="206.9" r="7.5" fill="none" stroke="#444" stroke-width="2"/>
@@ -51,12 +52,12 @@
 
   <!-- 阻尼器:平躺楔形内 tip(-1.9,20.9)→托板眼(100,17) -->
   <circle cx="128.1" cy="170.9" r="4.5" fill="#fff" stroke="#008063" stroke-width="2"/>
-  <g transform="translate(128.1,170.9) rotate(-2.2)">
+  <g transform="translate(128.1,170.9) rotate(1.7)">
     <line x1="0" y1="0" x2="102" y2="0" stroke="#00b894" stroke-width="3.5"/>
-    <rect x="40" y="-6.5" width="45" height="13" rx="4" fill="#d2f5ea" stroke="#008063" stroke-width="1.6"/>
+    <rect x="40" y="-5.5" width="45" height="11" rx="4" fill="#d2f5ea" stroke="#008063" stroke-width="1.6"/>
     <circle cx="102" cy="0" r="4" fill="#fff" stroke="#008063" stroke-width="1.8"/>
   </g>
-  <text x="196" y="184" font-size="8.5" fill="#008063" font-weight="700">直线阻尼器(平躺于楔形,不进机身)</text>
+  <text x="196" y="168" font-size="8.5" fill="#008063" font-weight="700">直线阻尼器 Ø11(平躺于楔形,不进机身)</text>
 
   <!-- 尺寸 -->
   <line x1="130" y1="296" x2="520" y2="296" stroke="#555" stroke-width="0.9" marker-start="url(#d7)" marker-end="url(#d7)"/>
@@ -111,8 +112,8 @@
   <!-- ===== 右下:关键数 ===== -->
   <rect x="590" y="414" width="266" height="212" rx="6" fill="#fff" stroke="#e2e2e2"/>
   <text x="602" y="434" font-size="10" font-weight="700">本图配置(求解器验证)</text>
-  <text x="602" y="454" font-size="9.5" fill="#333">眼距 102(悬停99→满推82,行程16.6)</text>
-  <text x="602" y="472" font-size="9.5" fill="#333">传递比 1.58 · 阻尼系数 8.2(货架档)</text>
+  <text x="602" y="454" font-size="9.5" fill="#333">眼距 102(悬停99.0→满推81.9,行程17.2)</text>
+  <text x="602" y="472" font-size="9.5" fill="#333">传递比 1.61 · 阻尼系数 7.8(货架档)</text>
   <text x="602" y="490" font-size="9.5" fill="#333">死点裕度 &gt;58° · 耦合全程 ≥0.61</text>
   <text x="602" y="508" font-size="9.5" fill="#333">臂上仅端部球头 ≈16g</text>
   <text x="602" y="526" font-size="9.5" fill="#333">根侧:摇臂+阻尼器+托板+连杆 ≈80g</text>

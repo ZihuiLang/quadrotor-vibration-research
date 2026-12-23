@@ -31,7 +31,7 @@
   <div class="side">
     <div class="card"><h3>视角</h3>
       <button onclick="view(0.62,0.42)">等轴</button><button onclick="view(0,0.02)">侧视</button>
-      <button onclick="view(0,1.45)">俯视</button><button onclick="view(-0.9,0.5)">看根部</button>
+      <button onclick="view(0,1.45)">俯视</button><button onclick="view(-0.9,0.5)">看根部</button><button id="insB" class="on" onclick="toggleIns()">放大窗</button>
     </div>
     <div class="card"><h3>作动(臂俯仰 a)</h3>
       <input type="range" id="aS" min="-0.5" max="3" step="0.005" value="0.26" oninput="manualA(this.value)">
@@ -45,7 +45,7 @@
       <button id="fB" onclick="toggleFold()">▶ 自动折叠</button>
     </div>
     <div class="card ro"><h3>实时读数(真实尺度)</h3>
-      <div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4" class="ok"></div>
+      <div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r5"></div><div id="r4" class="ok"></div>
     </div>
     <div class="card"><h3>零件(1:1)</h3>
       <div class="lbl">碳管 Ø25×1.4×400 · 电机+桨(350g)<br>
@@ -62,7 +62,8 @@
 </div>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-let yaw=0.62,el=0.42,scale=1.35,cx=430,cy0=330;
+let yaw=0.62,el=0.42,scale=1.35;
+let VP={cx:430,cy:330,s:1.35};let insetOn=true;
 const rad=d=>d*Math.PI/180;
 function view(y,e){yaw=y;el=e;draw();}
 cv.onmousedown=e=>{let px=e.clientX,py=e.clientY;
@@ -110,7 +111,7 @@ function proj(p){
   const x1=p[0]*cy2 - p[1]*sy2, y1=p[0]*sy2 + p[1]*cy2, z1=p[2];
   const ce=Math.cos(el),se=Math.sin(el);
   const y2=y1*ce - z1*se, z2=y1*se + z1*ce;
-  return {x:cx+x1*scale,y:cy0+z2*scale,d:-y2};
+  return {x:VP.cx+x1*VP.s,y:VP.cy+z2*VP.s,d:-y2};
 }
 function pushQuad(a,b,c,d,col,alpha){
   const pa=proj(a),pb=proj(b),pc=proj(c),pd=proj(d);
@@ -142,7 +143,7 @@ function tube(p0,p1,r,col){
   }
   for(let s=0;s<N;s++){const s2=(s+1)%N;pushQuad(P0[s],P1[s],P1[s2],P0[s2],col);}
 }
-function ball(p,r,col){const q=proj(p);faces.push({ball:true,x:q.x,y:q.y,r:r*scale,d:q.d,fill:col[0],stroke:col[1]});}
+function ball(p,r,col){const q=proj(p);faces.push({ball:true,x:q.x,y:q.y,r:r*VP.s,d:q.d,fill:col[0],stroke:col[1]});}
 function tri(a,b,c,col,alpha){
   const pa=proj(a),pb=proj(b),pc=proj(c);
   faces.push({pts:[[pa.x,pa.y],[pb.x,pb.y],[pc.x,pc.y]],d:(pa.d+pb.d+pc.d)/3,fill:Array.isArray(col)?col[0]:col,alpha:alpha||1});
@@ -157,8 +158,20 @@ function boxA(p0,p1,col){ // 随臂变换的盒
 let labels=[];
 function label(p,txt,col){const q=proj(p);labels.push({x:q.x,y:q.y,txt,c:col||'#555'});}
 
-function draw(){
-  ctx.clearRect(0,0,cv.width,cv.height);faces=[];labels=[];
+function renderPass(){
+  faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){
+    if(f.ball){ctx.beginPath();ctx.arc(f.x,f.y,Math.max(2,f.r),0,7);ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.stroke;ctx.lineWidth=1.2;ctx.stroke();continue;}
+    ctx.beginPath();ctx.moveTo(f.pts[0][0],f.pts[0][1]);
+    for(let i=1;i<f.pts.length;i++)ctx.lineTo(f.pts[i][0],f.pts[i][1]);
+    ctx.closePath();ctx.globalAlpha=f.alpha;ctx.fillStyle=f.fill;ctx.fill();
+    ctx.globalAlpha=Math.min(1,f.alpha+0.15);ctx.strokeStyle='rgba(40,40,40,0.35)';ctx.lineWidth=0.6;ctx.stroke();ctx.globalAlpha=1;
+  }
+  ctx.font='11px system-ui';
+  for(const l of labels){ctx.fillStyle='#fff';ctx.fillText(l.txt,l.x+5,l.y-5);ctx.fillStyle=l.c;ctx.fillText(l.txt,l.x+4,l.y-6);}
+}
+function buildScene(showInsetLabels){
+  faces=[];labels=[];
   const s=solve(aDeg);
   // 机身角隅(半透明示意)
   box([-125,-70,-45],[-18,70,85],COL.body,0.5);
@@ -169,10 +182,10 @@ function draw(){
   tube([-2,0,-16],[-2,0,78],3.2,COL.hinge); // 竖直铰螺栓=折叠轴
   // 楔形托板(z15-23,y±2,x0-100)
   box([0,-2,15],[100,2,23],COL.shelf);
-  // 摇臂(枢轴V、曲柄、出臂)
+  // 摇臂:三角板(枢轴V-曲柄销-出臂端)
+  tri([V[0],1.8,V[1]],[s.I[0],1.8,s.I[1]],[s.To[0],1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
+  tri([V[0],-1.8,V[1]],[s.I[0],-1.8,s.I[1]],[s.To[0],-1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
   ball([V[0],0,V[1]],4.5,COL.rocker);
-  tube([V[0],0,V[1]],[s.I[0],0,s.I[1]],1.8,COL.rocker);
-  tube([V[0],0,V[1]],[s.To[0],0,s.To[1]],2.6,COL.rocker);
   ball([s.To[0],0,s.To[1]],4,COL.rocker);
   // 深球销(在轴上)
   ball([s.I[0],0,s.I[1]],5,COL.pin);
@@ -201,31 +214,58 @@ function draw(){
   // 连杆:深球销→拾取球头(斜杆,3D 长度恒定)
   tube([s.I[0],0,s.I[1]],Q3,3,COL.link);
   // 标注
-  label([s.I[0],0,s.I[1]],'深球销(轴上)','#b34711');
-  label(E3,'托板眼','#777');
-  label([50,0,19],'托板','#777');
-  label([T3[0]+30,0,T3[2]+14],'阻尼器(楔形内)','#008063');
-  label([armXform([200,0,-20])[0],armXform([200,0,-20])[1],armXform([200,0,-20])[2]],'碳管','#555');
-  label([V[0],0,V[1]+16],'摇臂','#b34711');
-  label([Q3[0],Q3[1],Q3[2]],'拾取球头@390','#14568c');
-  // 排序绘制
-  faces.sort((a,b)=>a.d-b.d);
-  for(const f of faces){
-    if(f.ball){ctx.beginPath();ctx.arc(f.x,f.y,Math.max(2,f.r),0,7);ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.stroke;ctx.lineWidth=1.2;ctx.stroke();continue;}
-    ctx.beginPath();ctx.moveTo(f.pts[0][0],f.pts[0][1]);
-    for(let i=1;i<f.pts.length;i++)ctx.lineTo(f.pts[i][0],f.pts[i][1]);
-    ctx.closePath();ctx.globalAlpha=f.alpha;ctx.fillStyle=f.fill;ctx.fill();
-    ctx.globalAlpha=Math.min(1,f.alpha+0.15);ctx.strokeStyle='rgba(40,40,40,0.35)';ctx.lineWidth=0.6;ctx.stroke();ctx.globalAlpha=1;
+  if(showInsetLabels){
+    label([s.I[0],0,s.I[1]],'曲柄销(轴上)','#b34711');
+    label([V[0],0,V[1]-10],'摇臂枢轴V','#b34711');
+    label([s.To[0],0,s.To[1]-8],'出臂端','#b34711');
+    label([T3[0]+40,0,T3[2]],'阻尼器','#008063');
+    label([50,0,19],'托板','#777');
+  }else{
+    label([s.I[0],0,s.I[1]],'深球销(轴上)','#b34711');
+    label(E3,'托板眼','#777');
+    label([T3[0]+30,0,T3[2]+14],'阻尼器(楔形内)','#008063');
+    label([armXform([200,0,-20])[0],armXform([200,0,-20])[1],armXform([200,0,-20])[2]],'碳管','#555');
+    label([V[0],0,V[1]+16],'摇臂(见左下放大)','#b34711');
+    label([Q3[0],Q3[1],Q3[2]],'拾取球头@390','#14568c');
   }
-  ctx.font='11px system-ui';
-  for(const l of labels){ctx.fillStyle='#fff';ctx.fillText(l.txt,l.x+5,l.y-5);ctx.fillStyle=l.c;ctx.fillText(l.txt,l.x+4,l.y-6);}
+  return s;
+}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  VP={cx:430,cy:330,s:scale};
+  const s=buildScene(false);
+  renderPass();
+  // 根部放大窗(4×,同步旋转)
+  if(insetOn){
+    const ix=14,iy=cv.height-234,iw=330,ih=220;
+    ctx.save();
+    ctx.beginPath();ctx.rect(ix,iy,iw,ih);ctx.clip();
+    ctx.fillStyle='rgba(255,255,255,0.92)';ctx.fillRect(ix,iy,iw,ih);
+    const zoomC=[14,0,32];
+    const cy2=Math.cos(yaw),sy2=Math.sin(yaw);
+    const x1=zoomC[0]*cy2 - zoomC[1]*sy2, y1=zoomC[0]*sy2 + zoomC[1]*cy2;
+    const ce=Math.cos(el),se=Math.sin(el);
+    const z2=y1*se + zoomC[2]*ce;
+    VP={cx:ix+iw/2 - x1*scale*4.2, cy:iy+ih/2 - z2*scale*4.2, s:scale*4.2};
+    buildScene(true);
+    ctx.font='10px system-ui';
+    renderPass();
+    ctx.restore();
+    ctx.strokeStyle='#bbb';ctx.lineWidth=1;ctx.strokeRect(ix,iy,iw,ih);
+    ctx.fillStyle='#555';ctx.font='11px system-ui';
+    ctx.fillText('根部放大 4.2×(零件仍为1:1尺寸)',ix+8,iy+15);
+  }
   // 读数
   const Qz=rPick*Math.sin(rad(aDeg));
   document.getElementById('r1').textContent=`阻尼器眼距 ${s.eye.toFixed(1)} mm(悬停 ${eyeHover.toFixed(1)})`;
   document.getElementById('r2').textContent=`行程 ${(s.eye-eyeHover).toFixed(2)} mm · 拾取位移 ${Qz.toFixed(2)} mm`;
   document.getElementById('r3').textContent=`连杆3D长度 ${(Math.hypot(Q3[0]-s.I[0],Q3[1]-0,Q3[2]-s.I[1])).toFixed(1)} mm(折叠全程恒定)`;
+  const dd=0.02;
+  const iLive=(solve(aDeg+dd).eye-solve(aDeg-dd).eye)/(rPick*(Math.sin(rad(aDeg+dd))-Math.sin(rad(aDeg-dd))));
+  document.getElementById('r5').textContent=`行程放大比 i = ${iLive.toFixed(2)}(阻尼器/拾取)`;
   document.getElementById('aLab').textContent=`a = ${aDeg.toFixed(2)}° · ψ = ${psi.toFixed(0)}°`;
 }
+function toggleIns(){insetOn=!insetOn;document.getElementById('insB').classList.toggle('on',insetOn);draw();}
 function setA(v){aDeg=+v;stopAnims();document.getElementById('aS').value=v;draw();}
 function manualA(v){aDeg=+v;stopAnims();draw();}
 function setP(v){psi=+v;stopAnims();document.getElementById('pS').value=v;draw();}

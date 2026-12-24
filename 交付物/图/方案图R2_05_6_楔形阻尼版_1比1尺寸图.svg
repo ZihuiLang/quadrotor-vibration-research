@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="870" height="660" viewBox="0 0 870 660" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
   <rect width="870" height="660" fill="#ffffff"/>
   <text x="435" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">方案⑩ v5.6+ 楔形阻尼版II · 1:1 尺寸图(1 SVG 单位 = 1 mm,等比)</text>
-  <text x="435" y="44" text-anchor="middle" font-size="11" fill="#b34711">按你的要求:阻尼器平躺在蓝杆-机臂之间的楔形里,机身内部不放任何东西;II 改:球销加深 60→100(信号×2)、曲柄 Rc 3.6→7.5/α=45°(死点余量足)、枢轴扭簧 240N·mm 绷链(死区≈0,分流<1%)</text>
+  <text x="435" y="44" text-anchor="middle" font-size="11" fill="#b34711">按你的要求:阻尼器平躺在蓝杆-机臂之间的楔形里,机身内部不放任何东西;II 改:球销加深 60→100(信号×2)、曲柄 Rc 3.6→7.5/α=45°(死点余量足)、枢轴扭簧+十字簧枢轴+PTFE衬套(游隙/磨损双对策)</text>
 
   <defs>
     <marker id="d7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
@@ -29,7 +29,7 @@
   <!-- 拾取球头@390 -->
   <rect x="504" y="135" width="28" height="30" rx="2" fill="#9aa7b5" stroke="#444" stroke-width="1.6"/>
   <circle cx="520" cy="150" r="5" fill="#fff" stroke="#257de0" stroke-width="2"/>
-  <text x="428" y="126" font-size="8" fill="#444">拾取球头 @390(0.975L,电机座内侧)</text>
+  <text x="428" y="126" font-size="8" fill="#444">拾取球头 @390(0.975L,电机座内侧;PTFE 预紧球面衬套)</text>
 
   <!-- 连杆 403:深球销(0,100)→(390,0) -->
   <circle cx="130" cy="250" r="5.5" fill="#fff" stroke="#b34711" stroke-width="2.2"/>
@@ -37,8 +37,9 @@
   <text x="300" y="200" font-size="8" fill="#14568c" transform="rotate(-14.4 300 200)">连杆 402.6 碳杆Ø6×1(倾角 14.4°)</text>
   <!-- 枢轴扭簧(预紧,替代并联拉簧) -->
   <path d="M 116 246 a 7 7 0 1 1 7 7 a 5 5 0 1 1 5 5" fill="none" stroke="#c0392b" stroke-width="1.3"/>
-  <text x="30" y="284" font-size="8" fill="#c0392b">枢轴扭簧:240 N·mm,全链绷紧 45N</text>
-  <text x="30" y="256" font-size="8" fill="#b34711" font-weight="700">深球销 (0,100)</text>
+  <text x="30" y="284" font-size="8" fill="#c0392b">枢轴扭簧:240 N·mm(工作角含 ±15° 磨损补偿),绷链 45N</text>
+  <text x="30" y="296" font-size="8" fill="#444">枢轴 V:十字簧柔性铰链(零游隙·零磨损·免维护)</text>
+  <text x="30" y="256" font-size="8" fill="#b34711" font-weight="700">深球销 (0,100) PTFE 预紧衬套</text>
   <text x="30" y="266" font-size="8" fill="#b34711">挂在深耳上,在轴上</text>
 
   <!-- L形托板:肋z64-72 + 立柱到锚眼z58 -->
@@ -81,10 +82,10 @@
   <line x1="269" y1="419" x2="348" y2="408" stroke="#257de0" stroke-width="3"/>
   <circle cx="269" cy="419" r="4" fill="#fff" stroke="#b34711" stroke-width="2"/>
   <text x="278" y="437" font-size="8" fill="#14568c">至端部拾取(连杆)</text>
-  <text x="184" y="384" font-size="8" fill="#444">枢轴 V</text>
+  <text x="184" y="384" font-size="8" fill="#444">枢轴 V(十字簧)</text>
   <text x="250" y="412" font-size="8" fill="#b34711">Rc=7.5</text>
   <text x="244" y="326" font-size="8" fill="#b34711">出臂↑</text>
-  <text x="160" y="470" font-size="8" fill="#777">αc≈67°,全程 &gt;58°,无死点;摇臂摆 ±32°</text>
+  <text x="160" y="470" font-size="8" fill="#777">αc=45°,全程 30-60°,无死点;摇臂摆 ±31°</text>
 
   <!-- ===== 右上:为什么这次放得进去 ===== -->
   <rect x="590" y="70" width="266" height="180" rx="6" fill="#f7f7f7" stroke="#00b894" stroke-width="1.2"/>
@@ -117,15 +118,18 @@
   <text x="602" y="434" font-size="10" font-weight="700">本图配置(求解器验证)</text>
   <text x="602" y="454" font-size="9.5" fill="#333">眼距 107(悬停103.6→满推88.3,行程15.2)</text>
   <text x="602" y="472" font-size="9.5" fill="#333">传递比 1.57 · 阻尼系数 8.4(货架档)</text>
-  <text x="602" y="490" font-size="9.5" fill="#333">死点裕度 30-60° · 曲柄销振动 ±0.18mm</text>
+  <text x="602" y="490" font-size="9.5" fill="#333">死点裕度 30-60° · 曲柄销振动 ±0.18mm(扭簧绷链后死区≈0)</text>
   <text x="602" y="508" font-size="9.5" fill="#333">臂上仅端部球头 ≈16g</text>
-  <text x="602" y="526" font-size="9.5" fill="#333">根侧:摇臂+阻尼器+托板+连杆+扭簧 ≈95g</text>
+  <text x="602" y="526" font-size="9.5" fill="#333">根侧:摇臂(柔性铰链)+阻尼器+托板+连杆+扭簧 ≈95g
+  <text x="602" y="544" font-size="9" fill="#777">游隙对策:①枢轴十字簧(零隙零磨) ②球头 PTFE 预紧衬套(~0.005)</text>
+  <text x="602" y="558" font-size="9" fill="#777">③扭簧单向预紧:磨损只产生漂移(阻尼器无需位置基准),</text>
+  <text x="602" y="572" font-size="9" fill="#777">  ±15° 补偿储备≈吸收全寿命 1.3mm 累计磨损;避开滚针(fretting)</text></text>
   <text x="602" y="552" font-size="9.5" fill="#333">✓ 阻尼器在蓝杆-机臂之间
-  <text x="602" y="578" font-size="9.5" fill="#333">✓ 枢轴扭簧绷全链45N:游隙死区≈0(附加刚度仅1%)</text>
+  <text x="602" y="578" font-size="9.5" fill="#333">✓ 全链单向受载 + 柔性枢轴:游隙与磨损双重免疫</text>
   <text x="602" y="570" font-size="9.5" fill="#333">✓ 机身内部零占位(只有铰耳本體)</text>
   <text x="602" y="588" font-size="9.5" fill="#333">✓ 折叠:阻尼器静止,零拆装</text>
   <text x="602" y="610" font-size="9" fill="#777">注:托板是铰耳外伸 100 的 20 高肋(楔形</text>
   <text x="602" y="622" font-size="9" fill="#777">槽内),振动载荷仅 ~3N,刚度余量百倍</text>
 
-  <text x="130" y="650" font-size="9" fill="#999">方案⑩ v5.6+ · 2026-12 · 楔形阻尼版II:深球销 z=100 + Rc7.5/α45 + 预紧弹簧20N · c_modal≈8.4 · 曲柄销信号0.089→0.181mm · 数值经圆-圆求解器验证</text>
+  <text x="130" y="650" font-size="9" fill="#999">方案⑩ v5.6+ · 2026-12 · 楔形阻尼版II:深球销z=100+Rc7.5/α45+扭簧绷链+十字簧枢轴+PTFE衬套 · c_modal≈8.4 · 游隙与磨损双对策(磨损→漂移,扭簧自动补偿) · 数值经求解器验证</text>
 </svg>

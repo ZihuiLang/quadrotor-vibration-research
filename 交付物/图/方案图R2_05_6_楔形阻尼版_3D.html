@@ -57,7 +57,7 @@
       L形托板:肋100×8×4(z64-72)+立柱(眼z58)<br>
       折叠铰支架(机身件,竖轴)</div>
     </div>
-    <div class="card lbl">验证:圆-圆求解器逐帧;死点裕度30-60°;曲柄销振动±0.18mm;预紧弹簧消游隙;折叠全程连杆 3D 长度恒定(球销 r=0)。</div>
+    <div class="card lbl">折叠时只有臂+连杆+拾取球头在动,阻尼器一套静止(设计如此)。连杆3D长度折叠全程恒定。注:折叠角>170°时连杆贴摇臂角(0.1mm级),建议限位160°。</div>
   </div>
 </div>
 <script>
@@ -214,9 +214,16 @@ function buildScene(showInsetLabels){
   tube(armXform([405,0,0]),armXform([421,0,0]),5.5,COL.motor);
   boxA([378,-16,-16],[402,16,16],COL.clamp);
   const Q3=armXform([390,16,0]);
-  ball(Q3,4.5,COL.pin);
+  tube(armXform([390,11,0]),Q3,2.2,COL.clamp);
+  ball(Q3,5,COL.pin);
   // 连杆:深球销→拾取球头(斜杆,3D 长度恒定)
   tube([s.I[0],0,s.I[1]],Q3,3,COL.link,70);
+  // 臂端折叠轨迹(参照弧)
+  for(let k=1;k<12;k++){
+    const ph=k/12*Math.PI;
+    ball([390*Math.cos(ph),390*Math.sin(ph),0],1.6,['#c7cdd4','#98a2ac']);
+  }
+  if(!showInsetLabels) label([390*Math.cos(1.9),390*Math.sin(1.9),26],'臂端折叠轨迹(机构簇静止=设计)','#888');
   // 标注
   if(showInsetLabels){
     label([s.I[0],0,s.I[1]],'曲柄销(轴上)','#b34711');

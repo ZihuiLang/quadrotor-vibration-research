@@ -120,12 +120,12 @@
   <text x="602" y="472" font-size="9.5" fill="#333">传递比 1.57 · 阻尼系数 8.4(货架档)</text>
   <text x="602" y="490" font-size="9.5" fill="#333">死点裕度 30-60° · 曲柄销振动 ±0.18mm(扭簧绷链后死区≈0)</text>
   <text x="602" y="508" font-size="9.5" fill="#333">臂上仅端部球头 ≈16g</text>
-  <text x="602" y="526" font-size="9.5" fill="#333">根侧:摇臂(柔性铰链)+阻尼器+托板+连杆+扭簧 ≈95g
-  <text x="602" y="544" font-size="9" fill="#777">游隙对策:①枢轴十字簧(零隙零磨) ②球头 PTFE 预紧衬套(~0.005)</text>
-  <text x="602" y="558" font-size="9" fill="#777">③扭簧单向预紧:磨损只产生漂移(阻尼器无需位置基准),</text>
-  <text x="602" y="572" font-size="9" fill="#777">  ±15° 补偿储备≈吸收全寿命 1.3mm 累计磨损;避开滚针(fretting)</text></text>
-  <text x="602" y="552" font-size="9.5" fill="#333">✓ 阻尼器在蓝杆-机臂之间
-  <text x="602" y="578" font-size="9.5" fill="#333">✓ 全链单向受载 + 柔性枢轴:游隙与磨损双重免疫</text>
+  <text x="602" y="526" font-size="9.5" fill="#333">根侧:摇臂(柔性铰链)+阻尼器+托板+连杆+扭簧 ≈95g</text>
+  <text x="602" y="540" font-size="9" fill="#777">游隙对策:①枢轴十字簧(零隙零磨) ②球头 PTFE 预紧衬套(~0.005)</text>
+  <text x="602" y="556" font-size="9" fill="#777">③扭簧单向预紧:磨损只产生漂移(阻尼器无需位置基准),</text>
+  <text x="602" y="570" font-size="9" fill="#777">  ±15° 补偿储备≈吸收全寿命 1.3mm 累计磨损;避开滚针(fretting)</text>
+  <text x="602" y="552" font-size="9.5" fill="#333">✓ 阻尼器在蓝杆-机臂之间</text>
+  <text x="602" y="588" font-size="9.5" fill="#333">✓ 全链单向受载 + 柔性枢轴:游隙与磨损双重免疫</text>
   <text x="602" y="570" font-size="9.5" fill="#333">✓ 机身内部零占位(只有铰耳本體)</text>
   <text x="602" y="588" font-size="9.5" fill="#333">✓ 折叠:阻尼器静止,零拆装</text>
   <text x="602" y="610" font-size="9" fill="#777">注:托板是铰耳外伸 100 的 20 高肋(楔形</text>

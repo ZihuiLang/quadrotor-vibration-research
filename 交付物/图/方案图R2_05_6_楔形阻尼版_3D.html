@@ -50,14 +50,14 @@
     <div class="card"><h3>零件(1:1)</h3>
       <div class="lbl">碳管 Ø25×1.4×400 · 电机+桨(350g)<br>
       拾取球头 @390(电机座内侧,y+16)<br>
-      连杆 Ø6×1 斜杆 395(球头×2)<br>
-      深球销 (0,60) 挂铰衬套(y=0,在轴上)<br>
+      连杆 Ø6×1 斜杆 403(球头×2)+ 预紧弹簧20N并联<br>
+      深球销 (0,100) 挂深耳(y=0,在轴上)<br>
       摇臂:枢轴 V(-1.9,56.9) · 曲柄 Rc3.6 · 出臂36↑<br>
-      直线阻尼器 Ø11 眼距102(悬停99.0→满推81.9)<br>
-      L形托板:肋100×8×4(z30-38)+立柱(眼z24)<br>
+      直线阻尼器 Ø11 眼距107(悬停103.6→满推88.3)<br>
+      L形托板:肋100×8×4(z64-72)+立柱(眼z58)<br>
       折叠铰支架(机身件,竖轴)</div>
     </div>
-    <div class="card lbl">验证:圆-圆求解器逐帧;死点裕度&gt;58°;耦合全程≥0.61;折叠全程连杆 3D 长度恒定(球销 r=0)。</div>
+    <div class="card lbl">验证:圆-圆求解器逐帧;死点裕度30-60°;曲柄销振动±0.18mm;预紧弹簧消游隙;折叠全程连杆 3D 长度恒定(球销 r=0)。</div>
   </div>
 </div>
 <script>
@@ -73,8 +73,8 @@ cv.onmousedown=e=>{let px=e.clientX,py=e.clientY;
 cv.onwheel=e=>{e.preventDefault();scale=Math.max(0.4,Math.min(4,scale*(e.deltaY<0?1.12:0.89)));draw();},{passive:false};
 
 // ---- 运动学(与 1:1 图同源) ----
-const Pin=[0,60],Lu=394.59,rPick=390,Rc=3.6,Rout=36,Shelf=[100,24];
-const u0=[rPick/Lu,-60/Lu],th0=rad(67);
+const Pin=[0,100],Lu=402.62,rPick=390,Rc=7.5,Rout=36,Shelf=[100,58];
+const u0=[rPick/Lu,-100/Lu],th0=rad(45);
 const cdir=[Math.cos(th0)*u0[0]-Math.sin(th0)*u0[1],Math.sin(th0)*u0[0]+Math.cos(th0)*u0[1]];
 const V=[-Rc*cdir[0],Pin[1]-Rc*cdir[1]];
 const b0=Math.atan2(Pin[1]-V[1],Pin[0]-V[0]),gOff=rad(-90)-b0;
@@ -184,10 +184,10 @@ function buildScene(showInsetLabels){
   // 塑胶根座
   box([-26,-20,-13],[0,20,13],COL.root);
   // 折叠铰支架(机身件,含竖轴)
-  box([-9,-8.5,50],[3,-5.5,66],COL.hinge); box([-9,5.5,50],[3,8.5,66],COL.hinge); box([-9,-8.5,66],[3,8.5,72],COL.hinge);
+  box([-6,-2.2,55],[6,2.2,108],COL.hinge); box([-9,-8.5,88],[3,-5.5,104],COL.hinge); box([-9,5.5,88],[3,8.5,104],COL.hinge); box([-9,-8.5,104],[3,8.5,110],COL.hinge);
   tube([0,0,-16],[0,0,49],3,COL.hinge); // 竖直铰螺栓(下半段;上半让位曲柄销轨道)
   // 楔形托板(z15-23,y±2,x0-100)
-  box([0,-2,30],[100,2,38],COL.shelf); box([96,-2,19],[102,2,38],COL.shelf);
+  box([0,-2,64],[100,2,72],COL.shelf); box([96,-2,54],[102,2,72],COL.shelf);
   // 摇臂:三角板(枢轴V-曲柄销-出臂端)
   tri([V[0],1.8,V[1]],[s.I[0],1.8,s.I[1]],[s.To[0],1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
   tri([V[0],-1.8,V[1]],[s.I[0],-1.8,s.I[1]],[s.To[0],-1.8,s.To[1]],'rgba(244,114,48,0.55)',1);
@@ -196,6 +196,8 @@ function buildScene(showInsetLabels){
   ball([s.To[0],0,s.To[1]],4,COL.rocker);
   // 深球销(在轴上)
   ball([s.I[0],0,s.I[1]],5,COL.pin);
+  // 并联预紧弹簧(消除关节游隙)
+  tube([s.I[0],9,s.I[1]],armXform([390,9,0]),0.8,['#e74c3c','#922b21'],80);
   // 阻尼器:To→托板眼,眼距 = s.eye
   const T3=[s.To[0],0,s.To[1]],E3=[Shelf[0],0,Shelf[1]];
   const dv=[E3[0]-T3[0],0,E3[2]-T3[2]],dl=Math.hypot(dv[0],dv[2]),dn=[dv[0]/dl,0,dv[2]/dl];
@@ -221,7 +223,7 @@ function buildScene(showInsetLabels){
     label([V[0],0,V[1]-10],'摇臂枢轴V','#b34711');
     label([s.To[0],0,s.To[1]-8],'出臂端','#b34711');
     label([T3[0]+40,0,T3[2]],'阻尼器','#008063');
-    label([50,0,34],'L形托板','#777');
+    label([50,0,68],'L形托板','#777');
   }else{
     label([s.I[0],0,s.I[1]],'深球销(轴上)','#b34711');
     label(E3,'托板眼','#777');
